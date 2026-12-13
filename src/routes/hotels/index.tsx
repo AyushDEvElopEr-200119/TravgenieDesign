@@ -44,11 +44,13 @@ function Cell({
   trailing?: React.ReactNode;
 }) {
   return (
-    <button className="flex min-w-0 flex-1 flex-col justify-center gap-1 px-5 py-4 text-left transition-colors hover:bg-gold-50/60">
-      <span className="text-[14px] text-secondary-foreground">{label}</span>
+    <button className="flex min-w-0 flex-1 flex-col justify-center gap-1.5 bg-card px-5 py-4 text-left transition-colors hover:bg-surface">
+      <span className="eyebrow flex items-center gap-1.5 text-[10px] text-muted-foreground [&>svg]:size-3.5">
+        {icon}
+        {label}
+      </span>
       <span className="flex items-center gap-2.5">
-        <span className="text-gold-600">{icon}</span>
-        <span className="truncate text-[16px] font-semibold">{value}</span>
+        <span className="truncate text-[18px] font-bold tracking-[-0.02em]">{value}</span>
         {trailing}
       </span>
     </button>
@@ -79,7 +81,7 @@ function HotelSearchPage() {
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <PillTabs
-          style="outline"
+          style="solid"
           value={mode}
           onChange={setMode}
           options={[
@@ -88,43 +90,31 @@ function HotelSearchPage() {
             { value: "multi", label: "Multiple Cities" },
           ]}
         />
-        <div className="flex items-center gap-5">
-          <button className="flex items-center gap-2 text-[15px] text-secondary-foreground hover:text-foreground">
-            Travel Policy <Info className="size-4" />
-          </button>
-        </div>
+        <button className="flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-[13px] font-semibold text-secondary-foreground transition-colors hover:border-ink hover:text-ink">
+          Travel Policy <Info className="size-4" />
+        </button>
       </div>
 
-      <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:items-stretch">
-        <div className="flex flex-1 flex-col divide-y divide-border rounded-lg border border-border lg:flex-row lg:divide-x lg:divide-y-0">
+      <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-stretch">
+        <div className="grid flex-1 gap-px overflow-hidden rounded-[20px] border border-border bg-border lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <Cell
             label="Destination"
-            icon={<MapPin className="size-[18px]" />}
+            icon={<MapPin />}
             value="Dubai, United Arab Emirates"
-            trailing={
-              <X className="size-4 shrink-0 text-muted-foreground hover:text-foreground" />
-            }
+            trailing={<X className="size-4 shrink-0 text-muted-foreground hover:text-foreground" />}
           />
-          <Cell
-            label="Check-in"
-            icon={<CalendarDays className="size-[18px]" />}
-            value="Tue, 12 Nov 2026"
-          />
-          <Cell
-            label="Check-out"
-            icon={<CalendarDays className="size-[18px]" />}
-            value="Fri, 15 Nov 2026"
-          />
+          <Cell label="Check-in" icon={<CalendarDays />} value="Tue, 12 Nov 2026" />
+          <Cell label="Check-out" icon={<CalendarDays />} value="Fri, 15 Nov 2026" />
           <Cell
             label="Rooms & Guests"
-            icon={<User className="size-[18px]" />}
+            icon={<User />}
             value="1 Room, 1 Guest"
             trailing={<ChevronDown className="size-4 text-secondary-foreground" />}
           />
         </div>
         <Button
           size="lg"
-          className="h-[56px] w-full shrink-0 lg:w-[220px]"
+          className="h-auto min-h-[56px] w-full shrink-0 rounded-[20px] lg:w-[200px]"
           icon={<ArrowRight className="size-5" />}
           onClick={() => navigate({ to: "/hotels/results" })}
         >
@@ -132,21 +122,13 @@ function HotelSearchPage() {
         </Button>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-5">
-        <div className="flex flex-wrap items-center gap-8">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-5">
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
           <Checkbox checked={business} onChange={setBusiness} label="Business trip" />
-          <Checkbox
-            checked={preferred}
-            onChange={setPreferred}
-            label="Company preferred hotels"
-          />
-          <Checkbox
-            checked={inPolicy}
-            onChange={setInPolicy}
-            label="Show hotels within policy"
-          />
+          <Checkbox checked={preferred} onChange={setPreferred} label="Company preferred hotels" />
+          <Checkbox checked={inPolicy} onChange={setInPolicy} label="Show hotels within policy" />
         </div>
-        <button className="flex items-center gap-1.5 text-[15px] font-medium text-link hover:underline">
+        <button className="flex items-center gap-1.5 text-[14px] font-semibold text-ink underline decoration-lime-500 decoration-2 underline-offset-4 hover:decoration-ink">
           Advanced Search <ChevronDown className="size-4" />
         </button>
       </div>

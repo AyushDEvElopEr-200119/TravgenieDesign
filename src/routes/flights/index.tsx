@@ -6,7 +6,6 @@ import {
   CalendarDays,
   ChevronDown,
   Info,
-  Plane,
   PlaneLanding,
   PlaneTakeoff,
   User,
@@ -51,19 +50,17 @@ function FieldCell({
 }) {
   return (
     <button
-      className={`flex min-w-0 flex-1 flex-col justify-center gap-1 px-5 py-4 text-left transition-colors hover:bg-gold-50/60 ${className ?? ""}`}
+      className={`group flex min-w-0 flex-1 flex-col justify-center gap-1.5 bg-card px-5 py-4 text-left transition-colors hover:bg-surface ${className ?? ""}`}
     >
-      <span className="flex items-center gap-2 text-[14px] text-secondary-foreground">
+      <span className="eyebrow flex items-center gap-1.5 text-[10px] text-muted-foreground [&>svg]:size-3.5">
         {icon}
         {label}
       </span>
       <span className="flex items-center gap-2.5">
-        <span className="truncate text-[16px] font-semibold">{value}</span>
+        <span className="truncate text-[18px] font-bold tracking-[-0.02em]">{value}</span>
         {trailing}
       </span>
-      {sub ? (
-        <span className="truncate text-[12px] text-muted-foreground">{sub}</span>
-      ) : null}
+      {sub ? <span className="truncate text-[12px] text-muted-foreground">{sub}</span> : null}
     </button>
   );
 }
@@ -100,7 +97,7 @@ function FlightSearchPage() {
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <PillTabs
-          style="outline"
+          style="solid"
           value={trip}
           onChange={setTrip}
           options={[
@@ -109,77 +106,56 @@ function FlightSearchPage() {
             { value: "multi", label: "Multi City" },
           ]}
         />
-        <div className="flex items-center gap-5">
-          <button className="flex items-center gap-2 text-[15px] text-secondary-foreground hover:text-foreground">
-            Travel Policy <Info className="size-4" />
-          </button>
-        </div>
+        <button className="flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-[13px] font-semibold text-secondary-foreground transition-colors hover:border-ink hover:text-ink">
+          Travel Policy <Info className="size-4" />
+        </button>
       </div>
 
-      <div className="relative mt-5 flex flex-col divide-y divide-border rounded-lg border border-border lg:flex-row lg:divide-x lg:divide-y-0">
+      <div className="relative mt-5 grid gap-px overflow-hidden rounded-[20px] border border-border bg-border lg:grid-cols-[1fr_1fr_1fr_1fr_1.1fr]">
         <FieldCell
           label="From"
-          icon={<PlaneTakeoff className="size-4" />}
+          icon={<PlaneTakeoff />}
           value={from.city}
           sub={from.airport}
+          className="lg:pr-8"
         />
-        <div className="relative hidden w-0 lg:block">
-          <button
-            onClick={() => setSwapped((s) => !s)}
-            aria-label="Swap origin and destination"
-            className="absolute top-1/2 left-1/2 z-10 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gold-50 text-gold-600 transition-transform duration-[250ms] ease-out hover:bg-gold-100"
-            style={{ transform: `translate(-50%,-50%) rotate(${swapped ? 180 : 0}deg)` }}
-          >
-            <ArrowLeftRight className="size-4" />
-          </button>
-        </div>
-        <FieldCell
-          label="To"
-          icon={<PlaneLanding className="size-4" />}
-          value={to.city}
-          sub={to.airport}
-        />
-        <FieldCell
-          label="Departure"
-          value="Tue, 12 Nov 2026"
-          icon={<CalendarDays className="size-4" />}
-        />
+        <FieldCell label="To" icon={<PlaneLanding />} value={to.city} sub={to.airport} className="lg:pl-8" />
+        <FieldCell label="Departure" value="Tue, 12 Nov 2026" icon={<CalendarDays />} />
         <FieldCell
           label="Return"
           value="Fri, 15 Nov 2026"
-          icon={<CalendarDays className="size-4" />}
-          className={trip === "one-way" ? "opacity-60" : ""}
+          icon={<CalendarDays />}
+          className={trip === "one-way" ? "opacity-45" : ""}
         />
         <FieldCell
           label="Travellers & Class"
           value="1 Traveller"
           sub="Economy"
-          icon={<User className="size-4" />}
+          icon={<User />}
           trailing={<ChevronDown className="size-4 text-secondary-foreground" />}
         />
+        <button
+          onClick={() => setSwapped((s) => !s)}
+          aria-label="Swap origin and destination"
+          className="absolute top-1/2 left-[20%] z-10 hidden size-11 items-center justify-center rounded-full border-4 border-card bg-lime-400 text-ink transition-transform duration-300 ease-out hover:bg-lime-300 lg:flex"
+          style={{ transform: `translate(-50%,-50%) rotate(${swapped ? 180 : 0}deg)` }}
+        >
+          <ArrowLeftRight className="size-4" />
+        </button>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-5">
-        <div className="flex flex-wrap items-center gap-8">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-5">
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
           <Checkbox checked={direct} onChange={setDirect} label="Direct flights only" />
-          <Checkbox
-            checked={corporate}
-            onChange={setCorporate}
-            label="Show corporate fares only"
-          />
-          <Checkbox
-            checked={nearby}
-            onChange={setNearby}
-            label="Include nearby airports"
-          />
+          <Checkbox checked={corporate} onChange={setCorporate} label="Show corporate fares only" />
+          <Checkbox checked={nearby} onChange={setNearby} label="Include nearby airports" />
         </div>
         <Button
           size="lg"
-          className="w-full sm:w-[320px]"
+          className="w-full sm:w-[260px]"
           icon={<ArrowRight className="size-5" />}
           onClick={() => navigate({ to: "/flights/results" })}
         >
-          <Plane className="mr-1 hidden size-0" />
           Search Flights
         </Button>
       </div>

@@ -9,7 +9,7 @@ import {
   Plane,
 } from "lucide-react";
 import { AirlineLogo } from "@/components/brand/AirlineLogo";
-import { TopNav } from "@/components/layout/TopNav";
+import { AppShell, PageHeader } from "@/components/layout/AppShell";
 import { Stepper } from "@/components/layout/Stepper";
 import {
   Button,
@@ -55,10 +55,10 @@ function LegRow({
   arriveCode: string;
 }) {
   return (
-    <div className="rounded-lg border border-border">
-      <div className="flex items-center gap-2.5 px-5 py-3">
+    <div className="overflow-hidden rounded-2xl border border-border">
+      <div className="flex items-center gap-2.5 bg-surface px-5 py-3">
         <Plane className="size-4" />
-        <span className="text-[15px] font-bold">{label}</span>
+        <span className="eyebrow text-[11px]">{label}</span>
         <span className="text-muted-foreground">·</span>
         <span className="text-[15px] text-secondary-foreground">{date}</span>
       </div>
@@ -69,24 +69,24 @@ function LegRow({
           <p className="text-[13px] text-muted-foreground">WY</p>
         </div>
         <div>
-          <p className="text-[21px] leading-tight font-bold">{depart}</p>
+          <p className="text-[26px] leading-tight font-extrabold tracking-[-0.03em]">{depart}</p>
           <p className="text-[13px] text-secondary-foreground">{departCode}</p>
         </div>
         <div className="flex min-w-[110px] flex-col items-center">
           <span className="text-[13px] text-muted-foreground">1h 30m</span>
           <span className="my-1 flex w-full items-center gap-1">
-            <span className="h-px flex-1 bg-border" />
+            <span className="h-0 flex-1 border-t-2 border-dashed border-ink/20" />
             <Plane className="size-3 rotate-90 text-muted-foreground" />
-            <span className="h-px flex-1 bg-border" />
+            <span className="h-0 flex-1 border-t-2 border-dashed border-ink/20" />
           </span>
-          <span className="text-[13px] font-medium text-success">Direct</span>
+          <span className="rounded-full bg-success-bg px-2 py-0.5 text-[11px] font-bold text-success-text">Direct</span>
         </div>
         <div>
-          <p className="text-[21px] leading-tight font-bold">{arrive}</p>
+          <p className="text-[26px] leading-tight font-extrabold tracking-[-0.03em]">{arrive}</p>
           <p className="text-[13px] text-secondary-foreground">{arriveCode}</p>
         </div>
         <span className="hidden h-12 w-px bg-divider sm:block" />
-        <button className="flex items-center gap-1.5 text-[14px] font-medium text-gold-700 hover:underline">
+        <button className="flex items-center gap-1.5 text-[13.5px] font-semibold text-ink underline decoration-lime-500 decoration-2 underline-offset-4 hover:decoration-ink">
           Fare Rules <ChevronDown className="size-4" />
         </button>
         <span className="hidden h-12 w-px bg-divider sm:block" />
@@ -125,10 +125,9 @@ function FlightBookPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <TopNav active="flight" user={{ initials: "RP", name: "Richard" }} />
-
-      <div className="mx-auto max-w-[1340px] px-4 pb-10">
+    <AppShell active="flights" service="flight" user={{ initials: "RP", name: "Richard" }}>
+      <PageHeader eyebrow="Flight Booking" title={<>Muscat <em className="text-muted-foreground">to</em> Dubai</>} />
+      <div className="pb-6">
         <Stepper
           current={1}
           steps={[
@@ -138,16 +137,17 @@ function FlightBookPage() {
             "Review & Pay",
           ]}
         />
+      </div>
 
-        <div className="flex flex-col gap-5 xl:flex-row">
+        <div className="flex flex-col gap-6 xl:flex-row">
           <div className="min-w-0 flex-1 space-y-5">
             <Card className="p-5">
               <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 className="flex items-center gap-2.5 text-[19px] font-bold">
-                  <CheckCircle2 className="size-6 text-gold-500" />
+                <h2 className="flex items-center gap-2.5 font-display text-[30px] leading-none tracking-[-0.01em]">
+                  <CheckCircle2 className="size-6 text-ink" />
                   Flight Details
                 </h2>
-                <button className="text-[15px] font-medium text-link hover:underline">
+                <button className="rounded-full border border-border px-4 py-2 text-[13px] font-semibold text-ink transition-colors hover:border-ink">
                   Change Flight
                 </button>
               </div>
@@ -172,12 +172,12 @@ function FlightBookPage() {
             </Card>
 
             <Card className="p-5">
-              <h2 className="mb-4 flex items-center gap-2.5 text-[19px] font-bold">
-                <CheckCircle2 className="size-6 text-gold-500" />
+              <h2 className="mb-4 flex items-center gap-2.5 font-display text-[30px] leading-none tracking-[-0.01em]">
+                <CheckCircle2 className="size-6 text-ink" />
                 Traveller Details
               </h2>
-              <div className="rounded-lg border border-border p-5">
-                <p className="mb-4 text-[16px] font-medium">Traveller 1 (Adult)</p>
+              <div className="rounded-2xl bg-surface p-5">
+                <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1 text-[12.5px] font-bold text-white"><span className="size-1.5 rounded-full bg-lime-400" />Traveller 1 (Adult)</p>
 
                 <div className="grid gap-4 sm:grid-cols-[110px_1fr_1fr]">
                   <Field label="Title">
@@ -275,38 +275,38 @@ function FlightBookPage() {
             </Card>
           </div>
 
-          <div className="w-full shrink-0 space-y-5 xl:sticky xl:top-4 xl:h-fit xl:w-[400px]">
-            <Card className="p-5">
-              <h2 className="text-[19px] font-bold">Fare Summary</h2>
-              <p className="text-[14px] text-secondary-foreground">
+          <div className="w-full shrink-0 space-y-5 xl:sticky xl:top-24 xl:h-fit xl:w-[380px]">
+            <Card className="border-ink bg-ink p-6 text-white">
+              <h2 className="font-display text-[30px] leading-none tracking-[-0.01em]">Fare Summary</h2>
+              <p className="mt-1 text-[13px] text-white/55">
                 1 Traveller (Economy)
               </p>
               <dl className="mt-4 space-y-2.5 text-[15px]">
                 <div className="flex justify-between">
-                  <dt className="text-secondary-foreground">Base Fare</dt>
+                  <dt className="text-white/60">Base Fare</dt>
                   <dd>USD 196.00</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-secondary-foreground">Taxes &amp; Fees</dt>
+                  <dt className="text-white/60">Taxes &amp; Fees</dt>
                   <dd>USD 58.40</dd>
                 </div>
-                <div className="h-px bg-divider" />
-                <div className="flex justify-between text-[18px] font-bold">
-                  <dt>Total Amount</dt>
-                  <dd>USD 254.40</dd>
+                <div className="h-0 border-t border-dashed border-white/20" />
+                <div className="flex items-baseline justify-between text-[24px] font-extrabold tracking-[-0.02em]">
+                  <dt className="text-[14px] font-semibold text-white/70">Total Amount</dt>
+                  <dd className="text-lime-400">USD 254.40</dd>
                 </div>
               </dl>
-              <div className="mt-4 flex items-start gap-3 rounded-md bg-success-bg p-3.5">
-                <CheckCircle2 className="size-5 shrink-0 text-success" />
-                <p className="text-[14px] text-success-text">
+              <div className="mt-5 flex items-start gap-3 rounded-2xl bg-white/[0.07] p-3.5">
+                <CheckCircle2 className="size-5 shrink-0 text-lime-400" />
+                <p className="text-[13.5px] text-white/80">
                   This booking is within your company travel policy.
                 </p>
               </div>
             </Card>
 
             <Card className="p-5">
-              <h2 className="text-[19px] font-bold">Fare Rules</h2>
-              <ul className="mt-4 space-y-3 text-[14px]">
+              <h2 className="font-display text-[30px] leading-none tracking-[-0.01em]">Fare Rules</h2>
+              <ul className="mt-5 space-y-3 text-[14px] font-medium">
                 {[
                   ["Cancellation", "Charges apply"],
                   ["Date Change", "Charges apply"],
@@ -314,14 +314,14 @@ function FlightBookPage() {
                 ].map(([k, v]) => (
                   <li key={k} className="flex items-start justify-between gap-4">
                     <span className="flex items-center gap-2.5">
-                      <Plane className="size-4 text-secondary-foreground" />
+                      <span className="flex size-7 items-center justify-center rounded-lg bg-muted"><Plane className="size-3.5" /></span>
                       {k}
                     </span>
                     <span className="text-right text-secondary-foreground">{v}</span>
                   </li>
                 ))}
               </ul>
-              <button className="mt-4 flex items-center gap-2 text-[14px] font-medium text-gold-700 hover:underline">
+              <button className="mt-4 flex items-center gap-2 text-[13.5px] font-semibold text-ink underline decoration-lime-500 decoration-2 underline-offset-4 hover:decoration-ink">
                 <ExternalLink className="size-4" /> View Full Fare Rules
               </button>
             </Card>
@@ -336,7 +336,6 @@ function FlightBookPage() {
             </Button>
           </div>
         </div>
-      </div>
-    </div>
+    </AppShell>
   );
 }

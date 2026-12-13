@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AllNotificationsRouteImport } from './routes/all-notifications'
+import { Route as ApprovalsRouteImport } from './routes/approvals'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as MyProfileRouteImport } from './routes/my-profile'
@@ -18,6 +19,7 @@ import { Route as MyTripsRouteImport } from './routes/my-trips'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as PoliciesRouteImport } from './routes/policies'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as TravelPoliciesRouteImport } from './routes/travel-policies'
 import { Route as TripsRouteImport } from './routes/trips'
 import { Route as FlightsIndexRouteImport } from './routes/flights/index'
@@ -35,6 +37,11 @@ const IndexRoute = IndexRouteImport.update({
 const AllNotificationsRoute = AllNotificationsRouteImport.update({
   id: '/all-notifications',
   path: '/all-notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApprovalsRoute = ApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -70,6 +77,11 @@ const PoliciesRoute = PoliciesRouteImport.update({
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TravelPoliciesRoute = TravelPoliciesRouteImport.update({
@@ -116,6 +128,7 @@ const HotelsResultsRoute = HotelsResultsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/all-notifications': typeof AllNotificationsRoute
+  '/approvals': typeof ApprovalsRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
   '/my-profile': typeof MyProfileRoute
@@ -123,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/notifications': typeof NotificationsRoute
   '/policies': typeof PoliciesRoute
   '/profile': typeof ProfileRoute
+  '/reports': typeof ReportsRoute
   '/travel-policies': typeof TravelPoliciesRoute
   '/trips': typeof TripsRoute
   '/flights/book': typeof FlightsBookRoute
@@ -135,6 +149,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/all-notifications': typeof AllNotificationsRoute
+  '/approvals': typeof ApprovalsRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
   '/my-profile': typeof MyProfileRoute
@@ -142,6 +157,7 @@ export interface FileRoutesByTo {
   '/notifications': typeof NotificationsRoute
   '/policies': typeof PoliciesRoute
   '/profile': typeof ProfileRoute
+  '/reports': typeof ReportsRoute
   '/travel-policies': typeof TravelPoliciesRoute
   '/trips': typeof TripsRoute
   '/flights/book': typeof FlightsBookRoute
@@ -155,6 +171,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/all-notifications': typeof AllNotificationsRoute
+  '/approvals': typeof ApprovalsRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
   '/my-profile': typeof MyProfileRoute
@@ -162,6 +179,7 @@ export interface FileRoutesById {
   '/notifications': typeof NotificationsRoute
   '/policies': typeof PoliciesRoute
   '/profile': typeof ProfileRoute
+  '/reports': typeof ReportsRoute
   '/travel-policies': typeof TravelPoliciesRoute
   '/trips': typeof TripsRoute
   '/flights/book': typeof FlightsBookRoute
@@ -176,6 +194,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/all-notifications'
+    | '/approvals'
     | '/dashboard'
     | '/login'
     | '/my-profile'
@@ -183,6 +202,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/policies'
     | '/profile'
+    | '/reports'
     | '/travel-policies'
     | '/trips'
     | '/flights/book'
@@ -195,6 +215,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/all-notifications'
+    | '/approvals'
     | '/dashboard'
     | '/login'
     | '/my-profile'
@@ -202,6 +223,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/policies'
     | '/profile'
+    | '/reports'
     | '/travel-policies'
     | '/trips'
     | '/flights/book'
@@ -214,6 +236,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/all-notifications'
+    | '/approvals'
     | '/dashboard'
     | '/login'
     | '/my-profile'
@@ -221,6 +244,7 @@ export interface FileRouteTypes {
     | '/notifications'
     | '/policies'
     | '/profile'
+    | '/reports'
     | '/travel-policies'
     | '/trips'
     | '/flights/book'
@@ -234,6 +258,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AllNotificationsRoute: typeof AllNotificationsRoute
+  ApprovalsRoute: typeof ApprovalsRoute
   DashboardRoute: typeof DashboardRoute
   LoginRoute: typeof LoginRoute
   MyProfileRoute: typeof MyProfileRoute
@@ -241,6 +266,7 @@ export interface RootRouteChildren {
   NotificationsRoute: typeof NotificationsRoute
   PoliciesRoute: typeof PoliciesRoute
   ProfileRoute: typeof ProfileRoute
+  ReportsRoute: typeof ReportsRoute
   TravelPoliciesRoute: typeof TravelPoliciesRoute
   TripsRoute: typeof TripsRoute
   FlightsBookRoute: typeof FlightsBookRoute
@@ -265,6 +291,13 @@ declare module '@tanstack/react-router' {
       path: '/all-notifications'
       fullPath: '/all-notifications'
       preLoaderRoute: typeof AllNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/approvals': {
+      id: '/approvals'
+      path: '/approvals'
+      fullPath: '/approvals'
+      preLoaderRoute: typeof ApprovalsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -314,6 +347,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/travel-policies': {
@@ -378,6 +418,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AllNotificationsRoute: AllNotificationsRoute,
+  ApprovalsRoute: ApprovalsRoute,
   DashboardRoute: DashboardRoute,
   LoginRoute: LoginRoute,
   MyProfileRoute: MyProfileRoute,
@@ -385,6 +426,7 @@ const rootRouteChildren: RootRouteChildren = {
   NotificationsRoute: NotificationsRoute,
   PoliciesRoute: PoliciesRoute,
   ProfileRoute: ProfileRoute,
+  ReportsRoute: ReportsRoute,
   TravelPoliciesRoute: TravelPoliciesRoute,
   TripsRoute: TripsRoute,
   FlightsBookRoute: FlightsBookRoute,
