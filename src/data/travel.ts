@@ -225,8 +225,8 @@ export const bookingTrend = [
 ];
 
 export const spendBreakdown = [
-  { name: "Flights", value: 11200, pct: "61%", color: "#C8902F" },
-  { name: "Hotels", value: 7220, pct: "39%", color: "#1E88E5" },
+  { name: "Flights", value: 11200, pct: "61%", color: "#121418" },
+  { name: "Hotels", value: 7220, pct: "39%", color: "#3B63F3" },
 ];
 
 export type Booking = {
@@ -384,9 +384,9 @@ export const kpis = [
 ];
 
 export const policyCompliance = [
-  { name: "Within Policy", value: 42, color: "#1FA45B" },
-  { name: "Needs Approval", value: 5, color: "#F08A24" },
-  { name: "Out of Policy", value: 1, color: "#E5382E" },
+  { name: "Within Policy", value: 42, color: "#16A35A" },
+  { name: "Needs Approval", value: 5, color: "#E07B0C" },
+  { name: "Out of Policy", value: 1, color: "#E2483D" },
 ];
 
 /** Event dots in the November 2026 calendar. */
@@ -398,3 +398,131 @@ export const calendarEvents: Record<number, "gold" | "blue"> = {
   22: "gold",
   23: "gold",
 };
+
+/* ------------------------------------------------- dashboard: extra sections */
+
+export const nextTrip = {
+  pnr: "TG264875",
+  status: "Confirmed",
+  date: "Tue, 12 Nov 2026",
+  airline: "Oman Air",
+  flight: "WY 611",
+  cabin: "Economy",
+  duration: "1h 30m",
+  from: { code: "MCT", city: "Muscat", time: "10:00" },
+  to: { code: "DXB", city: "Dubai", time: "11:30" },
+  seat: "14A",
+  gate: "B7",
+  terminal: "T1",
+  boarding: "09:20",
+  hotel: "Rove Downtown Dubai",
+  nights: 3,
+};
+
+export type Approval = {
+  id: string;
+  traveller: string;
+  initials: string;
+  kind: "Flight" | "Hotel";
+  trip: string;
+  date: string;
+  amount: string;
+  reason: string;
+};
+
+export const pendingApprovals: Approval[] = [
+  {
+    id: "TG264873",
+    traveller: "Team (3)",
+    initials: "T3",
+    kind: "Flight",
+    trip: "MCT → BLR",
+    date: "03 Dec 2026",
+    amount: "USD 680",
+    reason: "Exceeds domestic budget limit",
+  },
+  {
+    id: "TG264880",
+    traveller: "Sara Khan",
+    initials: "SK",
+    kind: "Hotel",
+    trip: "Hyatt Regency Dubai Creek",
+    date: "18 Nov 2026",
+    amount: "USD 855",
+    reason: "Above nightly cap (USD 250)",
+  },
+  {
+    id: "TG264881",
+    traveller: "John Mathew",
+    initials: "JM",
+    kind: "Flight",
+    trip: "DXB → LHR · Business",
+    date: "20 Jan 2027",
+    amount: "USD 2,140",
+    reason: "Business class requires approval",
+  },
+];
+
+export const travelBudget = {
+  annual: 60000,
+  used: 18420,
+  departments: [
+    { name: "Management", used: 7850, budget: 15000 },
+    { name: "Sales", used: 5420, budget: 18000 },
+    { name: "Engineering", used: 3100, budget: 12000 },
+    { name: "Finance", used: 2050, budget: 8000 },
+  ],
+};
+
+export const savings = {
+  total: 3240,
+  pct: "15%",
+  items: [
+    { label: "Negotiated airfares", value: 1860 },
+    { label: "Preferred hotel rates", value: 1020 },
+    { label: "Advance booking", value: 360 },
+  ],
+};
+
+export const carbon = {
+  total: "2.4",
+  change: "-8%",
+  flights: 2.1,
+  hotels: 0.3,
+  monthly: [
+    { month: "Apr", value: 0.32 },
+    { month: "May", value: 0.41 },
+    { month: "Jun", value: 0.45 },
+    { month: "Jul", value: 0.38 },
+    { month: "Aug", value: 0.47 },
+    { month: "Sep", value: 0.37 },
+  ],
+};
+
+export const travelAdvisories = [
+  {
+    city: "Dubai, UAE",
+    type: "Weather",
+    text: "Clear skies with highs of 31°C through the week.",
+    level: "info" as const,
+  },
+  {
+    city: "London, UK",
+    type: "Rail disruption",
+    text: "Expect delays on Heathrow Express on 20–21 Jan.",
+    level: "warn" as const,
+  },
+  {
+    city: "Bangalore, India",
+    type: "Visa",
+    text: "e-Visa processing can take up to 72 hours.",
+    level: "info" as const,
+  },
+];
+
+export const teamOnTheMove = [
+  { name: "John Mathew", initials: "JM", where: "London, UK", status: "In transit" },
+  { name: "Sara Khan", initials: "SK", where: "Dubai, UAE", status: "Checked in" },
+  { name: "Ravi Menon", initials: "RM", where: "Singapore", status: "Departs 14:30" },
+  { name: "Leena Thomas", initials: "LT", where: "Muscat, Oman", status: "Returning today" },
+];

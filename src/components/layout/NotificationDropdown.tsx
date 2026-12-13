@@ -36,8 +36,8 @@ const initialNotifications: NotificationItem[] = [
     message: "Your flight booking TG264876 to Bangalore requires approval.",
     time: "10 mins ago",
     unread: true,
-    iconBg: "bg-[#FEF2E6]",
-    iconColor: "text-[#E07A1A]",
+    iconBg: "bg-warning-bg",
+    iconColor: "text-warning",
     icon: HandCoins,
     link: "/trips",
   },
@@ -48,8 +48,8 @@ const initialNotifications: NotificationItem[] = [
     message: "Your flight to Dubai has been rescheduled. Check details.",
     time: "1 hour ago",
     unread: true,
-    iconBg: "bg-[#EAF2FD]",
-    iconColor: "text-[#1E88E5]",
+    iconBg: "bg-cobalt-50",
+    iconColor: "text-cobalt",
     icon: Plane,
     link: "/trips",
   },
@@ -60,8 +60,8 @@ const initialNotifications: NotificationItem[] = [
     message: "Your hotel booking at Rove Downtown Dubai is confirmed.",
     time: "3 hours ago",
     unread: false,
-    iconBg: "bg-[#E7F7ED]",
-    iconColor: "text-[#1FA45B]",
+    iconBg: "bg-success-bg",
+    iconColor: "text-success-text",
     icon: Building2,
     link: "/trips",
   },
@@ -72,8 +72,8 @@ const initialNotifications: NotificationItem[] = [
     message: "Advance booking is required for international travel.",
     time: "1 day ago",
     unread: false,
-    iconBg: "bg-[#FEF8ED]",
-    iconColor: "text-[#BC8732]",
+    iconBg: "bg-lime-100",
+    iconColor: "text-lime-800",
     icon: FileText,
     link: "/policies",
   },
@@ -84,8 +84,8 @@ const initialNotifications: NotificationItem[] = [
     message: "Updated hotel policy is now effective.",
     time: "2 days ago",
     unread: false,
-    iconBg: "bg-[#EEF2F6]",
-    iconColor: "text-[#5B6478]",
+    iconBg: "bg-muted",
+    iconColor: "text-secondary-foreground",
     icon: Info,
     link: "/policies",
   },
@@ -98,34 +98,29 @@ export function NotificationDropdown({ className }: { className?: string }) {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  // Calculate unread count
   const unreadCount = notifications.filter((n) => n.unread).length;
+  const countOf = (c: NotificationItem["category"]) =>
+    notifications.filter((n) => n.category === c).length;
 
-  // Tab counts
-  const travelCount = notifications.filter((n) => n.category === "travel").length;
-  const approvalsCount = notifications.filter((n) => n.category === "approvals").length;
-  const policyCount = notifications.filter((n) => n.category === "policy").length;
-  const systemCount = notifications.filter((n) => n.category === "system").length;
+  const tabs: { key: NotificationCategory; label: string; count: number }[] = [
+    { key: "all", label: "All", count: unreadCount },
+    { key: "travel", label: "Travel", count: countOf("travel") },
+    { key: "approvals", label: "Approvals", count: countOf("approvals") },
+    { key: "policy", label: "Policy", count: countOf("policy") },
+    { key: "system", label: "System", count: countOf("system") },
+  ];
 
-  // Filtered notifications
   const filteredNotifications =
-    activeTab === "all"
-      ? notifications
-      : notifications.filter((n) => n.category === activeTab);
+    activeTab === "all" ? notifications : notifications.filter((n) => n.category === activeTab);
 
-  // Click outside listener
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
     }
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
+    if (isOpen) document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isOpen]);
 
   const markAllAsRead = () => {
@@ -133,124 +128,65 @@ export function NotificationDropdown({ className }: { className?: string }) {
   };
 
   const handleItemClick = (item: NotificationItem) => {
-    // Mark this item as read
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === item.id ? { ...n, unread: false } : n)),
-    );
+    setNotifications((prev) => prev.map((n) => (n.id === item.id ? { ...n, unread: false } : n)));
     setIsOpen(false);
-    if (item.link) {
-      navigate({ to: item.link as any });
-    }
+    if (item.link) navigate({ to: item.link as any });
   };
 
   return (
     <div className={cn("relative inline-block text-left", className)} ref={dropdownRef}>
-      {/* Trigger: Notification Bell */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="relative p-1 text-[#0D1B3E] transition-colors hover:text-[#C9963B] cursor-pointer"
+        className={cn(
+          "relative flex size-10 cursor-pointer items-center justify-center rounded-full border transition-colors",
+          isOpen ? "border-ink bg-ink text-white" : "border-border bg-card text-ink hover:border-ink/40",
+        )}
         aria-label={`${unreadCount} Unread notifications`}
         aria-expanded={isOpen}
       >
-        <Bell className="size-[21px]" />
+        <Bell className="size-[17px]" />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 flex size-[17px] items-center justify-center rounded-full bg-[#E5382E] text-[10px] font-bold text-white ring-2 ring-white animate-in zoom-in-75 duration-200">
+          <span className="absolute -top-0.5 -right-0.5 flex size-[18px] items-center justify-center rounded-full bg-lime-400 text-[10px] font-extrabold text-ink ring-2 ring-canvas animate-in zoom-in-75 duration-200">
             {unreadCount}
           </span>
         )}
       </button>
 
-      {/* Popover Dropdown (Matching Reference Image) */}
       {isOpen && (
-        <div className="absolute right-[-100px] sm:right-[-40px] md:right-0 top-full mt-2.5 w-[360px] sm:w-[440px] md:w-[460px] rounded-[22px] bg-white p-5 sm:p-6 shadow-[0_16px_50px_rgba(13,27,62,0.18)] border border-[#EDE8E1] z-50 animate-in fade-in zoom-in-95 duration-150 origin-top-right">
-          {/* Top Arrow Pointer Accent */}
-          <div className="hidden md:block absolute -top-2 right-5 size-4 rotate-45 bg-white border-t border-l border-[#EDE8E1]" />
-
-          {/* Header Row: Title & Mark all as read */}
-          <div className="relative flex items-center justify-between pb-3.5">
-            <h3 className="text-[18px] sm:text-[19px] font-bold text-[#0D1B3E]">
-              Notifications
-            </h3>
+        <div className="absolute top-full right-[-96px] z-50 mt-3 w-[min(92vw,440px)] origin-top-right overflow-hidden rounded-[24px] border border-border bg-card shadow-float animate-in fade-in zoom-in-95 duration-150 sm:right-0">
+          <div className="flex items-end justify-between bg-ink px-5 pt-5 pb-4 text-white">
+            <div>
+              <p className="eyebrow text-[10px] text-white/45">Inbox</p>
+              <h3 className="font-display text-[30px] leading-none">Notifications</h3>
+            </div>
             <button
               onClick={markAllAsRead}
-              className="text-[13px] font-semibold text-[#1E88E5] hover:text-[#1565C0] transition-colors cursor-pointer"
+              className="flex cursor-pointer items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-semibold text-white transition-colors hover:bg-lime-400 hover:text-ink"
             >
-              Mark all as read
+              <Check className="size-3.5" /> Mark all as read
             </button>
           </div>
 
-          {/* Horizontal Category Tabs */}
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-3 pt-1">
-            {/* Tab: All (3) */}
-            <button
-              onClick={() => setActiveTab("all")}
-              className={cn(
-                "rounded-xl px-3 py-1.5 text-[12.5px] sm:text-[13px] transition-all cursor-pointer whitespace-nowrap",
-                activeTab === "all"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-[#F4F6F9] font-medium text-[#5B6478] hover:bg-[#EAEFF5]",
-              )}
-            >
-              All ({unreadCount})
-            </button>
-
-            {/* Tab: Travel */}
-            <button
-              onClick={() => setActiveTab("travel")}
-              className={cn(
-                "rounded-xl px-3 py-1.5 text-[12.5px] sm:text-[13px] transition-all cursor-pointer whitespace-nowrap",
-                activeTab === "travel"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-[#F4F6F9] font-medium text-[#5B6478] hover:bg-[#EAEFF5]",
-              )}
-            >
-              Travel ({travelCount})
-            </button>
-
-            {/* Tab: Approvals */}
-            <button
-              onClick={() => setActiveTab("approvals")}
-              className={cn(
-                "rounded-xl px-3 py-1.5 text-[12.5px] sm:text-[13px] transition-all cursor-pointer whitespace-nowrap",
-                activeTab === "approvals"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-[#F4F6F9] font-medium text-[#5B6478] hover:bg-[#EAEFF5]",
-              )}
-            >
-              Approvals ({approvalsCount})
-            </button>
-
-            {/* Tab: Policy */}
-            <button
-              onClick={() => setActiveTab("policy")}
-              className={cn(
-                "rounded-xl px-3 py-1.5 text-[12.5px] sm:text-[13px] transition-all cursor-pointer whitespace-nowrap",
-                activeTab === "policy"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-[#F4F6F9] font-medium text-[#5B6478] hover:bg-[#EAEFF5]",
-              )}
-            >
-              Policy ({policyCount})
-            </button>
-
-            {/* Tab: System */}
-            <button
-              onClick={() => setActiveTab("system")}
-              className={cn(
-                "rounded-xl px-3 py-1.5 text-[12.5px] sm:text-[13px] transition-all cursor-pointer whitespace-nowrap",
-                activeTab === "system"
-                  ? "border border-[#D4A354] bg-[#FEF8EE] font-semibold text-[#8A5A12] shadow-2xs"
-                  : "bg-[#F4F6F9] font-medium text-[#5B6478] hover:bg-[#EAEFF5]",
-              )}
-            >
-              System ({systemCount})
-            </button>
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-b border-divider px-4 py-3">
+            {tabs.map((t) => (
+              <button
+                key={t.key}
+                onClick={() => setActiveTab(t.key)}
+                className={cn(
+                  "cursor-pointer whitespace-nowrap rounded-full px-3 py-1.5 text-[12.5px] font-semibold transition-colors",
+                  activeTab === t.key
+                    ? "bg-lime-400 text-ink"
+                    : "bg-surface text-secondary-foreground hover:bg-muted hover:text-ink",
+                )}
+              >
+                {t.label} ({t.count})
+              </button>
+            ))}
           </div>
 
-          {/* Notification Items List */}
-          <div className="mt-1 divide-y divide-[#F0ECE4] max-h-[360px] overflow-y-auto no-scrollbar">
+          <div className="no-scrollbar max-h-[360px] overflow-y-auto p-2">
             {filteredNotifications.length === 0 ? (
-              <div className="py-8 text-center text-[13.5px] text-[#5B6478]">
+              <div className="py-10 text-center text-[13.5px] text-secondary-foreground">
                 No notifications in this category.
               </div>
             ) : (
@@ -260,56 +196,44 @@ export function NotificationDropdown({ className }: { className?: string }) {
                   <div
                     key={item.id}
                     onClick={() => handleItemClick(item)}
-                    className="group flex items-start gap-3.5 py-3.5 px-2 rounded-xl transition-colors hover:bg-[#FAF8F5] cursor-pointer"
+                    className="group flex cursor-pointer items-start gap-3 rounded-2xl p-3 transition-colors hover:bg-surface"
                   >
-                    {/* Circle Icon Badge */}
                     <div
                       className={cn(
-                        "flex size-10 shrink-0 items-center justify-center rounded-full transition-transform group-hover:scale-105",
+                        "flex size-10 shrink-0 items-center justify-center rounded-2xl",
                         item.iconBg,
                         item.iconColor,
                       )}
                     >
-                      <ItemIcon className={cn("size-5", item.id === "notif-2" && "-rotate-45")} />
+                      <ItemIcon className={cn("size-[18px]", item.id === "notif-2" && "-rotate-45")} />
                     </div>
-
-                    {/* Content */}
-                    <div className="flex-1 min-w-0 pr-1">
-                      <h4 className="text-[14px] sm:text-[14.5px] font-bold text-[#0D1B3E] leading-snug group-hover:text-[#8A5A12] transition-colors">
-                        {item.title}
-                      </h4>
-                      <p className="mt-0.5 text-[12px] sm:text-[12.5px] text-[#5B6478] leading-tight line-clamp-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <h4 className="text-[14px] leading-snug font-bold text-ink">{item.title}</h4>
+                        {item.unread && <span className="size-2 rounded-full bg-lime-500 ring-2 ring-lime-100" />}
+                      </div>
+                      <p className="mt-0.5 line-clamp-2 text-[12.5px] leading-snug text-secondary-foreground">
                         {item.message}
                       </p>
-                    </div>
-
-                    {/* Timestamp & Indicator */}
-                    <div className="flex flex-col items-end gap-1 shrink-0 pt-0.5">
-                      <span className="text-[11.5px] text-[#8A93A6] whitespace-nowrap">
+                      <span className="mt-1 block text-[11px] font-medium text-muted-foreground">
                         {item.time}
                       </span>
-                      <div className="flex items-center gap-1">
-                        {item.unread && (
-                          <span className="size-2 rounded-full bg-[#E5382E] shadow-2xs" />
-                        )}
-                        <ChevronRight className="size-3.5 text-[#8A93A6] group-hover:text-[#0D1B3E] group-hover:translate-x-0.5 transition-all" />
-                      </div>
                     </div>
+                    <ChevronRight className="mt-3 size-4 shrink-0 text-muted-foreground transition-all group-hover:translate-x-0.5 group-hover:text-ink" />
                   </div>
                 );
               })
             )}
           </div>
 
-          {/* Footer: View All Notifications Button */}
-          <div className="mt-4 pt-3 border-t border-[#F0ECE4] text-center">
+          <div className="border-t border-divider p-3">
             <Link
               to="/notifications"
               onClick={() => setIsOpen(false)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#D4A354] bg-white px-5 py-2 text-[13.5px] font-semibold text-[#8A5A12] transition-all hover:bg-[#FEF8EE] hover:border-[#AD7A27] hover:shadow-2xs active:scale-98 cursor-pointer w-full sm:w-auto"
+              className="group flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink text-[13.5px] font-semibold text-white transition-colors hover:bg-ink-3"
             >
               <span>View All Notifications</span>
-              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
@@ -317,4 +241,3 @@ export function NotificationDropdown({ className }: { className?: string }) {
     </div>
   );
 }
-

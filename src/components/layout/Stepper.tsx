@@ -1,48 +1,35 @@
-import { ChevronRight } from "lucide-react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function Stepper({
-  steps,
-  current = 1,
-}: {
-  steps: string[];
-  current?: number;
-}) {
+export function Stepper({ steps, current = 1 }: { steps: string[]; current?: number }) {
   return (
-    <div className="no-scrollbar flex items-center justify-center gap-3 overflow-x-auto py-6">
+    <ol className="no-scrollbar flex items-center gap-2 overflow-x-auto rounded-full border border-border bg-card p-1.5">
       {steps.map((label, i) => {
-        const active = i + 1 === current;
+        const n = i + 1;
+        const active = n === current;
+        const done = n < current;
         return (
-          <div key={label} className="flex shrink-0 items-center gap-3">
-            <span className="flex items-center gap-2.5">
-              <span
-                className={cn(
-                  "flex size-7 items-center justify-center rounded-full text-[13px] font-semibold text-white",
-                  active ? "bg-gold-600" : "bg-[#C3C9D4]",
-                )}
-              >
-                {i + 1}
-              </span>
-              <span
-                className={cn(
-                  "text-[15px]",
-                  active
-                    ? "font-semibold text-gold-700"
-                    : "text-muted-foreground",
-                )}
-              >
-                {label}
-              </span>
+          <li
+            key={label}
+            className={cn(
+              "flex h-10 shrink-0 items-center gap-2.5 rounded-full pr-4 pl-1.5 text-[13.5px] font-semibold transition-colors sm:flex-1",
+              active ? "bg-ink text-white" : "text-muted-foreground",
+            )}
+          >
+            <span
+              className={cn(
+                "flex size-7 items-center justify-center rounded-full text-[12px] font-bold",
+                active && "bg-lime-400 text-ink",
+                done && "bg-ink text-lime-400",
+                !active && !done && "bg-muted text-secondary-foreground",
+              )}
+            >
+              {done ? <Check className="size-3.5" strokeWidth={3} /> : String(n).padStart(2, "0")}
             </span>
-            {i < steps.length - 1 ? (
-              <span className="flex items-center text-border">
-                <span className="h-px w-10 bg-border" />
-                <ChevronRight className="-ml-1 size-3.5 text-muted-foreground" />
-              </span>
-            ) : null}
-          </div>
+            {label}
+          </li>
         );
       })}
-    </div>
+    </ol>
   );
 }

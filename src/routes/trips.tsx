@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import {
   ArrowRight,
@@ -39,6 +39,23 @@ import {
   Wifi,
   X,
 } from "lucide-react";
+import {
+  ArrowUpRight,
+  Award,
+  CircleCheck,
+  Download,
+  Globe2,
+  LayoutGrid,
+  Leaf,
+  List,
+  Luggage,
+  Moon,
+  PhoneCall,
+  Receipt,
+  Search,
+  Sparkles,
+  Wallet,
+} from "lucide-react";
 import hotelRoom from "@/assets/hotel-room.jpg";
 import dubaiSkyline from "@/assets/dubai-skyline.jpg";
 import bangalorePalace from "@/assets/bangalore-palace.jpg";
@@ -48,14 +65,14 @@ import hotelCreek from "@/assets/hotel-creek.jpg";
 import { Logo } from "@/components/brand/Logo";
 import { NotificationDropdown } from "@/components/layout/NotificationDropdown";
 import { UserProfileMenu } from "@/components/layout/UserProfileMenu";
+import { AppShell, PageHeader } from "@/components/layout/AppShell";
 import { cn } from "@/lib/utils";
 import airplaneSunset from "@/assets/airplane-sunset.jpg";
 
 export const Route = createFileRoute("/trips")({
   validateSearch: (search: Record<string, unknown>) => ({
-    ticket: typeof search.ticket === "string" ? search.ticket : undefined,
-    view: search.view === "hotel" ? ("hotel" as const) : ("flight" as const),
-    view: search.view === "hotel" ? ("hotel" as const) : ("flight" as const),
+    ticket: typeof search["ticket"] === "string" ? search["ticket"] : undefined,
+    view: search["view"] === "hotel" ? ("hotel" as const) : ("flight" as const),
   }),
   head: () => ({
     meta: [
@@ -584,6 +601,9 @@ export function MyTripsPage() {
   const { ticket, view } = Route.useSearch();
   const [activeTab, setActiveTab] = useState<"upcoming" | "past" | "cancelled">("upcoming");
   const [isNewBookingOpen, setIsNewBookingOpen] = useState(false);
+  const [layout, setLayout] = useState<"list" | "grid">("list");
+  const [searchText, setSearchText] = useState("");
+  const [typeFilter, setTypeFilter] = useState<"all" | FlightTripType>("all");
   const navigate = useNavigate();
   const allTrips = [...upcomingTripsList, ...pastTripsList, ...cancelledTripsList];
   const selectedTrip = allTrips.find((trip) => trip.id === ticket);
@@ -599,14 +619,14 @@ export function MyTripsPage() {
         onBack={() => navigate({ to: "/trips", search: { ticket: undefined, view: "flight" } })}
       />
     ) : (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#F6F4F0] p-6 text-center">
-        <h1 className="text-2xl font-bold text-[#0D1B3E]">Trip not found</h1>
-        <p className="text-sm text-[#5B6478]">
+      <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-canvas p-6 text-center">
+        <h1 className="font-display text-[48px] leading-none text-ink">Trip not found</h1>
+        <p className="text-sm text-secondary-foreground">
           This trip may have been removed or the link is invalid.
         </p>
         <button
           onClick={() => navigate({ to: "/trips", search: { ticket: undefined, view: "flight" } })}
-          className="rounded-xl bg-[#BC8732] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#A37123]"
+          className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink-3"
         >
           Back to My Trips
         </button>
@@ -621,281 +641,234 @@ export function MyTripsPage() {
         ? pastTripsList
         : cancelledTripsList;
 
+  const query = searchText.trim().toLowerCase();
+  const visibleTrips = trips.filter(
+    (t) =>
+      (typeFilter === "all" || t.flight.tripType === typeFilter) &&
+      (!query ||
+        [t.destination, t.id, t.hotel.name, t.flight.route, t.flight.airline]
+          .join(" ")
+          .toLowerCase()
+          .includes(query)),
+  );
+  const nextTrip = upcomingTripsList[0]!;
+  const upcomingNights = upcomingTripsList.reduce(
+    (s, t) => s + t.hotel.nights + (t.hotel.additionalStays ?? []).reduce((a, h) => a + h.nights, 0),
+    0,
+  );
+  const upcomingSpend = upcomingTripsList.reduce((s, t) => s + parseAmount(t.amount), 0);
+  const upcomingFlights = upcomingTripsList.reduce((s, t) => s + 1 + (t.flight.additionalLegs?.length ?? 0), 0);
+  const tabs = [
+    { key: "upcoming" as const, label: "Upcoming Trips", count: upcomingTripsList.length },
+    { key: "past" as const, label: "Past Trips", count: 12 },
+    { key: "cancelled" as const, label: "Cancelled Trips", count: 2 },
+  ];
+  const openTrip = (id: string, nextView: "flight" | "hotel" = "flight") =>
+    navigate({ to: "/trips", search: { ticket: id, view: nextView } });
+
   return (
-    <div className="min-h-screen bg-[#F6F4F0] font-sans antialiased text-[#0D1B3E]">
-      {/* 1. TOP NAVBAR */}
-      <header className="sticky top-0 z-40 bg-white border-b border-[#EBE7DF]/80 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-        <div className="mx-auto flex max-w-[1340px] items-center justify-between px-4 sm:px-6 h-[72px]">
-          {/* Logo */}
-          <Link
-            to="/dashboard"
-            search={{ variant: "A" }}
-            aria-label="TravGenie home"
-            className="transition-opacity hover:opacity-90"
-          >
-            <Logo width={155} />
-          </Link>
-
-          {/* Top Right Utilities */}
-          <div className="flex items-center gap-5 sm:gap-7">
-            <Link
-              to="/policies"
-              className="hidden md:flex items-center gap-2 text-[14.5px] font-medium text-[#0D1B3E] transition-colors hover:text-[#C9963B]"
-            >
-              <ShieldCheck className="size-[19px] text-[#0D1B3E]" />
-              <span>Corporate Policies</span>
-            </Link>
-
-            <Link
-              to="/trips"
-              className="flex items-center gap-2 text-[14.5px] font-semibold text-[#8A5A12] transition-colors"
-            >
-              <TicketCheck className="size-[19px] text-[#C9963B]" />
-              <span>My Trips</span>
-            </Link>
-
-            {/* Notification Bell Dropdown */}
-            <NotificationDropdown />
-
-            {/* User Profile Dropdown Menu */}
-            <UserProfileMenu />
-          </div>
+    <AppShell active="trips">
+      {/* ---------------------------------------------------------- header */}
+      <header className="flex flex-wrap items-end justify-between gap-5 pt-2 fade-up">
+        <div>
+          <p className="eyebrow inline-flex items-center gap-2 text-secondary-foreground">
+            <span className="size-1.5 rounded-full bg-lime-500" /> Travel
+          </p>
+          <h1 className="mt-2 font-display text-[60px] leading-[0.9] tracking-[-0.03em] text-ink sm:text-[76px]">
+            My <em className="text-muted-foreground">Trips</em>
+          </h1>
+          <p className="mt-3 text-[14px] text-secondary-foreground">Manage all your business trips in one place.</p>
         </div>
-
-        {/* Centered Service Tab Navigation Notch */}
-        <div className="relative border-t border-[#F2EEE6] bg-[#FCFBF8]/90 backdrop-blur-xs">
-          <div className="mx-auto flex max-w-[1340px] items-center justify-center overflow-x-auto no-scrollbar py-2 px-4">
-            <div className="flex items-center gap-6 sm:gap-10 text-[14px] font-medium text-[#1E293B]">
-              <Link
-                to="/flights"
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all"
-              >
-                <Plane className="size-4 -rotate-45" />
-                <span>Flight</span>
-              </Link>
-              <Link
-                to="/hotels"
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all"
-              >
-                <Hotel className="size-4" />
-                <span>Hotel</span>
-              </Link>
-              <button
-                onClick={() => alert("Train bookings coming soon!")}
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all text-[#475569]"
-              >
-                <TramFront className="size-4" />
-                <span>Train</span>
-              </button>
-              <button
-                onClick={() => alert("Corporate car rentals coming soon!")}
-                className="flex items-center gap-2 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all text-[#475569]"
-              >
-                <Car className="size-4" />
-                <span>Car</span>
-              </button>
-              <button className="flex items-center gap-1.5 py-1.5 px-3 rounded-full hover:bg-white hover:text-[#C9963B] transition-all text-[#475569]">
-                <MoreHorizontal className="size-4" />
-                <span>More</span>
-              </button>
-            </div>
-          </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onClick={() => openTrip(nextTrip.id)}
+            className="flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-[13px] font-bold transition-colors hover:border-ink"
+          >
+            <Ticket className="size-4" /> Next E-ticket
+          </button>
+          <button
+            onClick={() => setIsNewBookingOpen(true)}
+            className="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[13px] font-bold text-white transition-colors hover:bg-ink-3"
+          >
+            <Plus className="size-4 text-lime-400" strokeWidth={2.5} /> New Booking
+          </button>
         </div>
       </header>
 
-      {/* 2. HERO SECTION */}
-      <section className="relative h-[290px] sm:h-[320px] md:h-[350px] w-full overflow-hidden bg-[#0A162B]">
-        {/* Background Image: Luxury hotel room overlooking illuminated skyline */}
-        <img
-          src={hotelRoom}
-          alt="Luxury Hotel Room with City View"
-          className="absolute inset-0 size-full object-cover object-[center_35%] filter brightness-[0.72] contrast-[1.08] transition-transform duration-1000 ease-out hover:scale-102"
-        />
-
-        {/* Ambient Dark/Warm Gradient overlay for text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
-
-        {/* Hero Title & Subtitle */}
-        <div className="relative mx-auto flex h-full max-w-[1260px] flex-col justify-center px-4 sm:px-6 pb-16">
-          <div className="max-w-2xl animate-in fade-in slide-in-from-left-4 duration-500">
-            <h1 className="text-[34px] sm:text-[42px] md:text-[48px] font-bold tracking-tight text-white drop-shadow-md">
-              My Trips
-            </h1>
-            <p className="mt-1 text-[16px] sm:text-[18px] md:text-[20px] font-normal text-white/90 drop-shadow-sm">
-              Manage all your business trips in one place.
-            </p>
+      {/* ----------------------------------------------------------- stats */}
+      <section className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[
+          { icon: Luggage, label: "Upcoming trips", value: String(upcomingTripsList.length), sub: "Next on 12 Nov", lime: true },
+          { icon: Plane, label: "Flights booked", value: String(upcomingFlights), sub: "Across 5 airlines" },
+          { icon: Moon, label: "Hotel nights", value: String(upcomingNights), sub: "7 hotel stays" },
+          { icon: Wallet, label: "Upcoming spend", value: `USD ${upcomingSpend.toLocaleString()}`, sub: "1 trip awaiting approval" },
+        ].map((s, i) => (
+          <div
+            key={s.label}
+            className={cn(
+              "group flex flex-col items-start gap-3 rounded-[22px] border p-4 fade-up lift sm:flex-row sm:items-center sm:gap-4",
+              s.lime ? "border-lime-400 bg-lime-400" : "border-border bg-card",
+            )}
+            style={{ animationDelay: `${60 + i * 50}ms` }}
+          >
+            <span
+              className={cn(
+                "flex size-11 shrink-0 items-center justify-center rounded-2xl",
+                s.lime ? "bg-ink text-lime-400" : "bg-muted text-ink transition-colors group-hover:bg-lime-400",
+              )}
+            >
+              <s.icon className="size-5" />
+            </span>
+            <span className="min-w-0">
+              <span className={cn("block text-[12px] font-semibold", s.lime ? "text-ink/70" : "text-secondary-foreground")}>
+                {s.label}
+              </span>
+              <span className="block text-[22px] leading-tight sm:text-[24px] font-extrabold tracking-[-0.04em] text-ink">
+                {s.value}
+              </span>
+              <span className={cn("block text-[11px]", s.lime ? "text-ink/60" : "text-muted-foreground")}>{s.sub}</span>
+            </span>
           </div>
-        </div>
+        ))}
       </section>
 
-      {/* 3. FLOATING MAIN TRIPS CONTAINER */}
-      <main className="relative -mt-20 sm:-mt-24 pb-20 px-4 sm:px-6">
-        <div className="mx-auto max-w-[1260px] rounded-[24px] sm:rounded-[28px] bg-white p-5 sm:p-7 md:p-8 shadow-[0_12px_40px_rgba(13,27,62,0.08)] border border-[#EDE8E1] animate-in fade-in slide-in-from-bottom-6 duration-600">
-          {/* Top Bar inside Card: Trip status tabs on left, New Booking on right */}
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between pb-6 border-b border-[#F0ECE4]">
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <button
-                onClick={() => setActiveTab("upcoming")}
-                aria-pressed={activeTab === "upcoming"}
-                className={cn(
-                  "rounded-xl px-4 sm:px-5 py-2.5 text-[14px] sm:text-[15px] transition-all duration-200 cursor-pointer",
-                  activeTab === "upcoming"
-                    ? "border border-[#C8963B] bg-[#FDF9F0] font-semibold text-[#8A5A12] shadow-xs ring-1 ring-[#C8963B]/30"
-                    : "bg-[#F3F5F8] font-medium text-[#5B6478] hover:bg-[#EAEEF4] hover:text-[#0D1B3E]",
-                )}
-              >
-                Upcoming Trips ({upcomingTripsList.length})
-              </button>
+      {/* ---------------------------------------------------- next departure */}
+      <NextDepartureCard trip={nextTrip} onOpen={openTrip} />
 
-              <button
-                onClick={() => setActiveTab("past")}
-                aria-pressed={activeTab === "past"}
-                className={cn(
-                  "rounded-xl px-4 sm:px-5 py-2.5 text-[14px] sm:text-[15px] transition-all duration-200 cursor-pointer",
-                  activeTab === "past"
-                    ? "border border-[#C8963B] bg-[#FDF9F0] font-semibold text-[#8A5A12] shadow-xs ring-1 ring-[#C8963B]/30"
-                    : "bg-[#F3F5F8] font-medium text-[#5B6478] hover:bg-[#EAEEF4] hover:text-[#0D1B3E]",
-                )}
-              >
-                Past Trips (12)
-              </button>
-
-              <button
-                onClick={() => setActiveTab("cancelled")}
-                aria-pressed={activeTab === "cancelled"}
-                className={cn(
-                  "rounded-xl px-4 sm:px-5 py-2.5 text-[14px] sm:text-[15px] transition-all duration-200 cursor-pointer",
-                  activeTab === "cancelled"
-                    ? "border border-[#C8963B] bg-[#FDF9F0] font-semibold text-[#8A5A12] shadow-xs ring-1 ring-[#C8963B]/30"
-                    : "bg-[#F3F5F8] font-medium text-[#5B6478] hover:bg-[#EAEEF4] hover:text-[#0D1B3E]",
-                )}
-              >
-                Cancelled Trips (2)
-              </button>
-            </div>
-
-            {/* + New Booking Button */}
-            <button
-              onClick={() => setIsNewBookingOpen(true)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#BC8732] to-[#A37123] px-5 py-2.5 text-[14px] sm:text-[15px] font-semibold text-white shadow-sm transition-all duration-200 hover:from-[#AD7A27] hover:to-[#94641B] hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-98 cursor-pointer"
-            >
-              <Plus className="size-4 stroke-[2.5]" />
-              <span>New Booking</span>
-            </button>
-          </div>
-
-          {/* List of Trip Cards */}
-          <div className="mt-6 flex flex-col gap-4">
-            {trips.length === 0 ? (
-              <div className="py-16 text-center">
-                <p className="text-[16px] text-[#5B6478]">No trips found in this category.</p>
+      {/* -------------------------------------------------------- main grid */}
+      <div className="mt-6 grid gap-5 lg:grid-cols-12">
+        <section className="min-w-0 lg:col-span-8">
+          {/* toolbar */}
+          <div className="rounded-[24px] border border-border bg-card p-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full bg-muted p-1">
+                {tabs.map((t) => (
+                  <button
+                    key={t.key}
+                    onClick={() => setActiveTab(t.key)}
+                    aria-pressed={activeTab === t.key}
+                    className={cn(
+                      "flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-[13px] font-bold whitespace-nowrap transition-colors",
+                      activeTab === t.key ? "bg-ink text-white" : "text-secondary-foreground hover:text-ink",
+                    )}
+                  >
+                    {t.label}
+                    <span
+                      className={cn(
+                        "rounded-full px-1.5 py-px text-[10.5px] font-extrabold",
+                        activeTab === t.key ? "bg-lime-400 text-ink" : "bg-card text-secondary-foreground",
+                      )}
+                    >
+                      {t.count}
+                    </span>
+                  </button>
+                ))}
               </div>
-            ) : (
-              trips.map((trip, idx) => (
-                <div
-                  key={trip.id}
-                  className="group relative rounded-2xl border border-[#EDE8E1] bg-white p-4 sm:p-5 transition-all duration-200 hover:border-[#D9CFBE] hover:bg-[#FDFCF9] hover:shadow-[0_8px_24px_rgba(13,27,62,0.05)] hover:-translate-y-0.5 animate-in fade-in slide-in-from-bottom-3"
-                  style={{ animationDelay: `${idx * 80}ms` }}
+              <div className="flex items-center gap-1 rounded-full bg-muted p-1">
+                {(
+                  [
+                    { key: "list", icon: List, label: "List view" },
+                    { key: "grid", icon: LayoutGrid, label: "Grid view" },
+                  ] as const
+                ).map((v) => (
+                  <button
+                    key={v.key}
+                    aria-label={v.label}
+                    aria-pressed={layout === v.key}
+                    onClick={() => setLayout(v.key)}
+                    className={cn(
+                      "flex size-8 items-center justify-center rounded-full transition-colors",
+                      layout === v.key ? "bg-card text-ink shadow-sm" : "text-secondary-foreground hover:text-ink",
+                    )}
+                  >
+                    <v.icon className="size-4" />
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-dashed border-border pt-3">
+              <label className="flex h-10 min-w-[220px] flex-1 items-center gap-2 rounded-full border border-border bg-surface px-4 transition-colors focus-within:border-ink">
+                <Search className="size-4 text-muted-foreground" />
+                <input
+                  value={searchText}
+                  onChange={(e) => setSearchText(e.target.value)}
+                  placeholder="Search by destination, booking ID, hotel or airline"
+                  className="w-full bg-transparent text-[13px] outline-none placeholder:text-muted-foreground"
+                />
+                {searchText ? (
+                  <button aria-label="Clear search" onClick={() => setSearchText("")}>
+                    <X className="size-3.5 text-muted-foreground hover:text-ink" />
+                  </button>
+                ) : null}
+              </label>
+              {(
+                [
+                  ["all", "All"],
+                  ["one-way", "One Way"],
+                  ["round-trip", "Round Trip"],
+                  ["multi-city", "Multi-city"],
+                ] as const
+              ).map(([k, label]) => (
+                <button
+                  key={k}
+                  onClick={() => setTypeFilter(k)}
+                  className={cn(
+                    "h-10 rounded-full border px-3.5 text-[12.5px] font-bold transition-colors",
+                    typeFilter === k
+                      ? "border-ink bg-ink text-white"
+                      : "border-border bg-card text-secondary-foreground hover:border-ink hover:text-ink",
+                  )}
                 >
-                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                    {/* Left: Thumbnail & Destination Info */}
-                    <div className="flex items-center gap-4 sm:gap-5 min-w-[260px] xl:min-w-[280px]">
-                      {/* Thumbnail Image */}
-                      <div className="relative h-[78px] w-[110px] sm:h-[82px] sm:w-[118px] shrink-0 overflow-hidden rounded-xl bg-muted shadow-xs">
-                        <img
-                          src={trip.image}
-                          alt={trip.destination}
-                          loading="eager"
-                          onError={(event) => {
-                            event.currentTarget.onerror = null;
-                            event.currentTarget.src = hotelRoom;
-                          }}
-                          className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-106"
-                        />
-                      </div>
-
-                      {/* Destination & Meta */}
-                      <div className="flex flex-col gap-1 min-w-0">
-                        <div className="flex items-center gap-2">
-                          <Plane className="size-4 shrink-0 -rotate-45 text-[#0D1B3E]" />
-                          <h2 className="text-[16.5px] sm:text-[17.5px] font-bold text-[#0D1B3E] truncate">
-                            {trip.destination}
-                          </h2>
-                        </div>
-                        <div className="flex items-center gap-1.5 text-[13px] text-[#5B6478]">
-                          <CalendarDays className="size-3.5 shrink-0 text-[#5B6478]" />
-                          <span>{trip.dateRange}</span>
-                        </div>
-                        <p className="text-[12.5px] text-[#8A93A6]">
-                          {trip.travellerCount} <span className="mx-1 text-[#C8CBD3]">|</span>{" "}
-                          {trip.id}
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Middle: Flight Segment */}
-                    <div className="flex items-center gap-3.5 min-w-[170px]">
-                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F5F9] text-[#0D1B3E] transition-colors group-hover:bg-[#EAEFF7]">
-                        <Plane className="size-4.5 -rotate-45 text-[#0D1B3E]" />
-                      </div>
-                      <div className="flex flex-col leading-tight">
-                        <span className="text-[12px] font-medium text-[#5B6478]">
-                          {getFlightCardSummary(trip.flight).label}
-                        </span>
-                        <span className="text-[14px] font-bold text-[#0D1B3E]">
-                          {getFlightCardSummary(trip.flight).route}
-                        </span>
-                        <span className="text-[12px] text-[#8A93A6]">{trip.flight.date}</span>
-                      </div>
-                    </div>
-
-                    {/* Middle: Hotel Segment */}
-                    <div className="flex items-center gap-3.5 min-w-[220px]">
-                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#F3F5F9] text-[#0D1B3E] transition-colors group-hover:bg-[#EAEFF7]">
-                        <Hotel className="size-4.5 text-[#0D1B3E]" />
-                      </div>
-                      <div className="flex flex-col leading-tight">
-                        <span className="text-[12px] font-medium text-[#5B6478]">Hotel</span>
-                        <span className="text-[14px] font-bold text-[#0D1B3E] truncate max-w-[200px]">
-                          {trip.hotel.additionalStays?.length
-                            ? `${trip.hotel.additionalStays.length + 1} Hotel Stays`
-                            : trip.hotel.name}
-                        </span>
-                        <span className="text-[12px] text-[#8A93A6]">
-                          {trip.hotel.additionalStays?.length
-                            ? trip.dateRange
-                            : trip.hotel.stayDates}
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Right: Status Pill & View Details Button */}
-                    <div className="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-3 sm:gap-4 shrink-0 pt-2 lg:pt-0 border-t border-[#F0ECE4] lg:border-t-0">
-                      {/* Status Badge */}
-                      <StatusBadge status={trip.status} />
-
-                      {/* View Details Button */}
-                      <button
-                        onClick={() =>
-                          navigate({
-                            to: "/trips",
-                            search: { ticket: trip.id, view: "flight" },
-                          })
-                        }
-                        className="group/btn inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#C8963B] bg-white px-4 py-2 text-[13.5px] font-semibold text-[#8A5A12] transition-all duration-200 hover:bg-[#FDF9F0] hover:border-[#AD7A27] hover:shadow-xs active:scale-97 cursor-pointer"
-                      >
-                        <span>View Details</span>
-                        <ArrowRight className="size-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))
-            )}
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-      </main>
+
+          {/* list */}
+          {visibleTrips.length === 0 ? (
+            <div className="mt-4 flex flex-col items-center gap-3 rounded-[24px] border border-dashed border-border bg-card px-6 py-16 text-center">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-muted">
+                <Luggage className="size-5" />
+              </span>
+              <p className="text-[16px] text-secondary-foreground">No trips found in this category.</p>
+              {searchText || typeFilter !== "all" ? (
+                <button
+                  onClick={() => {
+                    setSearchText("");
+                    setTypeFilter("all");
+                  }}
+                  className="rounded-full border border-border px-4 py-2 text-[12.5px] font-bold hover:border-ink"
+                >
+                  Clear filters
+                </button>
+              ) : null}
+            </div>
+          ) : (
+            <div className={cn("mt-4 grid gap-3", layout === "grid" && "sm:grid-cols-2")}>
+              {visibleTrips.map((trip, idx) =>
+                layout === "grid" ? (
+                  <TripGridCard key={trip.id} trip={trip} index={idx} onOpen={openTrip} />
+                ) : (
+                  <TripListCard key={trip.id} trip={trip} index={idx} onOpen={openTrip} />
+                ),
+              )}
+            </div>
+          )}
+        </section>
+
+        {/* ------------------------------------------------------ side rail */}
+        <aside className="flex min-w-0 flex-col gap-5 lg:col-span-4">
+          <ChecklistCard />
+          <DocumentsCard trip={nextTrip} onOpen={openTrip} />
+          <LoyaltyCard />
+          <ExpenseCard />
+          <SupportCard />
+        </aside>
+      </div>
+
+      {/* ---------------------------------------------------- year in travel */}
+      <YearInTravel />
 
       {/* 5. MODAL: NEW BOOKING CHOICE */}
       {isNewBookingOpen && (
@@ -911,7 +884,600 @@ export function MyTripsPage() {
           }}
         />
       )}
+    </AppShell>
+  );
+}
+
+/* ====================================================================== */
+/*                         My Trips — list sections                       */
+/* ====================================================================== */
+
+type OpenTrip = (id: string, view?: "flight" | "hotel") => void;
+
+const parseAmount = (s: string) => Number(s.replace(/[^\d.]/g, "")) || 0;
+
+const airportCode = (s: string) => s.match(/\(([A-Z]{3})\)/)?.[1] ?? "";
+const clockTime = (s: string) => s.replace(/\s*\([A-Z]{3}\)/, "");
+
+function hotelSummary(trip: TripItem) {
+  const stays = trip.hotel.additionalStays?.length ?? 0;
+  return stays
+    ? { name: `${stays + 1} Hotel Stays`, dates: trip.dateRange }
+    : { name: trip.hotel.name, dates: trip.hotel.stayDates };
+}
+
+function PolicyLine({ note }: { note: string }) {
+  const warn = /awaiting|exceeds|held/i.test(note);
+  return (
+    <p
+      className={cn(
+        "flex items-start gap-1.5 text-[11.5px] leading-snug",
+        warn ? "text-warning" : "text-success-text",
+      )}
+    >
+      {warn ? <Info className="mt-px size-3.5 shrink-0" /> : <ShieldCheck className="mt-px size-3.5 shrink-0" />}
+      <span className="line-clamp-1">{note}</span>
+    </p>
+  );
+}
+
+function NextDepartureCard({ trip, onOpen }: { trip: TripItem; onOpen: OpenTrip }) {
+  const from = airportCode(trip.flight.departTime) || trip.flight.route.split(" → ")[0];
+  const to = airportCode(trip.flight.arriveTime) || trip.flight.route.split(" → ")[1];
+  return (
+    <section
+      className="group relative mt-5 overflow-hidden rounded-[30px] bg-ink text-white fade-up"
+      style={{ animationDelay: "260ms" }}
+    >
+      <img
+        src={trip.image}
+        alt={trip.destination}
+        className="absolute inset-y-0 right-0 h-full w-full object-cover opacity-60 transition-transform duration-[1.2s] ease-out group-hover:scale-105 lg:w-[58%] lg:opacity-100"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/20 lg:via-45%" />
+      <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:linear-gradient(to_right,black,transparent_55%)]" />
+
+      <div className="relative grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.25fr_1fr]">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="eyebrow text-white/55">Next Departure</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-lime-400 px-2.5 py-0.5 text-[11px] font-extrabold text-ink">
+              <span className="relative flex size-1.5">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-ink opacity-50" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-ink" />
+              </span>
+              Check-in open
+            </span>
+            <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[11px] text-white/70">{trip.id}</span>
+          </div>
+          <h2 className="mt-4 font-display text-[48px] leading-[0.9] sm:text-[64px]">{trip.destination}</h2>
+          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-white/65">
+            <span className="flex items-center gap-1.5">
+              <CalendarDays className="size-3.5" /> {trip.dateRange}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <User className="size-3.5" /> {trip.travellerCount}
+            </span>
+          </p>
+
+          <div className="mt-6 flex max-w-[520px] items-center gap-4 rounded-[22px] border border-white/10 bg-white/[0.06] p-4 backdrop-blur-md">
+            <div>
+              <p className="text-[30px] leading-none font-extrabold tracking-[-0.03em]">{from}</p>
+              <p className="mt-1 text-[11.5px] text-white/55">{clockTime(trip.flight.departTime)}</p>
+            </div>
+            <div className="flex flex-1 flex-col items-center gap-1">
+              <span className="text-[10.5px] font-semibold text-white/50">
+                {trip.flight.airline} · {trip.flight.flightNumber}
+              </span>
+              <span className="relative flex w-full items-center">
+                <span className="h-0 flex-1 border-t-2 border-dashed border-white/25" />
+                <span className="mx-1 flex size-7 items-center justify-center rounded-full bg-lime-400 text-ink transition-transform duration-500 group-hover:translate-x-2">
+                  <Plane className="size-3.5 rotate-45" />
+                </span>
+                <span className="h-0 flex-1 border-t-2 border-dashed border-white/25" />
+              </span>
+              <span className="text-[10.5px] font-semibold text-lime-400">{trip.flight.cabin}</span>
+            </div>
+            <div className="text-right">
+              <p className="text-[30px] leading-none font-extrabold tracking-[-0.03em]">{to}</p>
+              <p className="mt-1 text-[11.5px] text-white/55">{clockTime(trip.flight.arriveTime)}</p>
+            </div>
+          </div>
+
+          <div className="mt-5 flex flex-wrap gap-2">
+            <button
+              onClick={() => onOpen(trip.id, "flight")}
+              className="flex h-10 items-center gap-2 rounded-full bg-lime-400 px-4 text-[12.5px] font-extrabold text-ink transition-colors hover:bg-lime-300"
+            >
+              <Ticket className="size-4" /> Flight E-ticket
+            </button>
+            <button
+              onClick={() => onOpen(trip.id, "hotel")}
+              className="flex h-10 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 text-[12.5px] font-bold backdrop-blur transition-colors hover:bg-white hover:text-ink"
+            >
+              <Hotel className="size-4" /> Hotel Voucher
+            </button>
+            <button className="flex h-10 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 text-[12.5px] font-bold backdrop-blur transition-colors hover:bg-white hover:text-ink">
+              <CalendarDays className="size-4" /> Add to Calendar
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 content-end gap-2">
+          {[
+            { k: "Seat", v: trip.flight.seat, icon: Ticket },
+            { k: "Gate", v: trip.flight.gate.replace("Gate ", ""), icon: MapPin },
+            { k: "Terminal", v: trip.flight.terminal.replace("Terminal ", "T"), icon: Building2 },
+            { k: "Return", v: trip.flight.additionalLegs?.[0]?.date ?? "—", icon: CalendarDays },
+          ].map((d) => (
+            <div key={d.k} className="rounded-2xl border border-white/10 bg-ink/60 p-3 backdrop-blur-md">
+              <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.12em] text-white/45 uppercase">
+                <d.icon className="size-3" /> {d.k}
+              </p>
+              <p className="mt-1 text-[17px] font-extrabold tracking-[-0.02em]">{d.v}</p>
+            </div>
+          ))}
+          <div className="rounded-2xl border border-white/10 bg-ink/60 p-3 backdrop-blur-md col-span-2">
+            <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.12em] text-white/45 uppercase">
+              <Hotel className="size-3" /> Stay
+            </p>
+            <p className="mt-1 truncate text-[15px] font-extrabold">{trip.hotel.name}</p>
+            <p className="truncate text-[11.5px] text-white/55">
+              {trip.hotel.roomType} · {trip.hotel.nights} nights
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TripActions({ trip, onOpen }: { trip: TripItem; onOpen: OpenTrip }) {
+  return (
+    <div className="flex items-center gap-1.5">
+      <button
+        aria-label={`Flight e-ticket for ${trip.id}`}
+        title="Flight E-ticket"
+        onClick={() => onOpen(trip.id, "flight")}
+        className="flex size-9 items-center justify-center rounded-full border border-border text-secondary-foreground transition-colors hover:border-ink hover:text-ink"
+      >
+        <Ticket className="size-4" />
+      </button>
+      <button
+        aria-label={`Hotel voucher for ${trip.id}`}
+        title="Hotel Voucher"
+        onClick={() => onOpen(trip.id, "hotel")}
+        className="flex size-9 items-center justify-center rounded-full border border-border text-secondary-foreground transition-colors hover:border-ink hover:text-ink"
+      >
+        <Hotel className="size-4" />
+      </button>
+      <button
+        onClick={() => onOpen(trip.id, "flight")}
+        className="group/btn inline-flex h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[12.5px] font-bold text-white transition-colors hover:bg-ink-3"
+      >
+        View Details
+        <ArrowRight className="size-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
+      </button>
     </div>
+  );
+}
+
+function TripListCard({ trip, index, onOpen }: { trip: TripItem; index: number; onOpen: OpenTrip }) {
+  const flight = getFlightCardSummary(trip.flight);
+  const hotel = hotelSummary(trip);
+  return (
+    <article
+      className="group grid gap-4 rounded-[24px] border border-border bg-card p-3 transition-all duration-300 fade-up hover:border-ink/20 hover:shadow-card-hover sm:grid-cols-[168px_1fr]"
+      style={{ animationDelay: `${index * 60}ms` }}
+    >
+      <div className="relative h-40 overflow-hidden rounded-[18px] bg-muted sm:h-auto">
+        <img
+          src={trip.image}
+          alt={trip.destination}
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = hotelRoom;
+          }}
+          className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+        />
+        <span className="absolute top-2 left-2 rounded-full bg-ink/70 px-2 py-0.5 font-mono text-[10px] font-semibold text-white backdrop-blur">
+          {trip.id}
+        </span>
+      </div>
+
+      <div className="flex min-w-0 flex-col gap-3 py-1 pr-1">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="eyebrow text-[10px] text-muted-foreground">{flight.label}</p>
+            <h2 className="mt-1 truncate font-display text-[28px] leading-none text-ink">{trip.destination}</h2>
+            <p className="mt-1.5 flex flex-wrap items-center gap-x-3 text-[12.5px] text-secondary-foreground">
+              <span className="flex items-center gap-1.5">
+                <CalendarDays className="size-3.5" /> {trip.dateRange}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <User className="size-3.5" /> {trip.travellerCount}
+              </span>
+            </p>
+          </div>
+          <div className="flex flex-col items-end gap-1.5">
+            <StatusBadge status={trip.status} />
+            <span className="text-[18px] font-extrabold tracking-[-0.03em] text-ink">{trip.amount}</span>
+          </div>
+        </div>
+
+        <div className="grid gap-2 md:grid-cols-2">
+          <div className="flex items-center gap-3 rounded-2xl bg-surface p-2.5 transition-colors group-hover:bg-muted">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card text-ink transition-colors group-hover:bg-lime-400">
+              <Plane className="size-4 -rotate-45" />
+            </span>
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-[13px] font-extrabold text-ink">{flight.route}</span>
+              <span className="block truncate text-[11.5px] text-muted-foreground">
+                {trip.flight.airline} · {trip.flight.flightNumber} · {trip.flight.date}
+              </span>
+            </span>
+          </div>
+          <div className="flex items-center gap-3 rounded-2xl bg-surface p-2.5 transition-colors group-hover:bg-muted">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-card text-ink transition-colors group-hover:bg-lime-400">
+              <Hotel className="size-4" />
+            </span>
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate text-[13px] font-extrabold text-ink">{hotel.name}</span>
+              <span className="block truncate text-[11.5px] text-muted-foreground">{hotel.dates}</span>
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-border pt-3">
+          <div className="min-w-0 flex-1">
+            <PolicyLine note={trip.policyNote} />
+          </div>
+          <TripActions trip={trip} onOpen={onOpen} />
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function TripGridCard({ trip, index, onOpen }: { trip: TripItem; index: number; onOpen: OpenTrip }) {
+  const flight = getFlightCardSummary(trip.flight);
+  const hotel = hotelSummary(trip);
+  return (
+    <article
+      className="group flex flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-all duration-300 fade-up hover:border-ink/20 hover:shadow-card-hover"
+      style={{ animationDelay: `${index * 60}ms` }}
+    >
+      <div className="relative h-44 overflow-hidden">
+        <img
+          src={trip.image}
+          alt={trip.destination}
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = hotelRoom;
+          }}
+          className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent" />
+        <div className="absolute top-3 right-3 left-3 flex items-center justify-between">
+          <span className="rounded-full bg-ink/70 px-2 py-0.5 font-mono text-[10px] font-semibold text-white backdrop-blur">
+            {trip.id}
+          </span>
+          <StatusBadge status={trip.status} />
+        </div>
+        <div className="absolute right-4 bottom-3 left-4 text-white">
+          <p className="eyebrow text-[10px] text-white/60">{flight.label}</p>
+          <h2 className="truncate font-display text-[30px] leading-none">{trip.destination}</h2>
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-4">
+        <p className="flex items-center gap-1.5 text-[12.5px] text-secondary-foreground">
+          <CalendarDays className="size-3.5" /> {trip.dateRange}
+        </p>
+        <ul className="space-y-2 text-[12.5px]">
+          <li className="flex items-center gap-2.5">
+            <Plane className="size-3.5 shrink-0 -rotate-45 text-muted-foreground" />
+            <span className="truncate font-bold">{flight.route}</span>
+            <span className="ml-auto shrink-0 text-[11px] text-muted-foreground">{trip.flight.flightNumber}</span>
+          </li>
+          <li className="flex items-center gap-2.5">
+            <Hotel className="size-3.5 shrink-0 text-muted-foreground" />
+            <span className="truncate font-bold">{hotel.name}</span>
+          </li>
+        </ul>
+        <PolicyLine note={trip.policyNote} />
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-dashed border-border pt-3">
+          <span className="text-[18px] font-extrabold tracking-[-0.03em]">{trip.amount}</span>
+          <button
+            onClick={() => onOpen(trip.id)}
+            className="group/btn inline-flex h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[12.5px] font-bold text-white transition-colors hover:bg-ink-3"
+          >
+            View Details
+            <ArrowRight className="size-3.5 transition-transform group-hover/btn:translate-x-0.5" />
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function RailCard({
+  title,
+  icon,
+  action,
+  children,
+  className,
+}: {
+  title: string;
+  icon: ReactNode;
+  action?: ReactNode;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className={cn("rounded-[24px] border border-border bg-card p-5 fade-up", className)}>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h3 className="flex items-center gap-2 text-[15px] font-extrabold tracking-[-0.02em]">
+          <span className="flex size-7 items-center justify-center rounded-lg bg-muted [&>svg]:size-3.5">{icon}</span>
+          {title}
+        </h3>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+const checklistSeed = [
+  { id: "passport", label: "Passport valid for 6+ months", done: true },
+  { id: "visa", label: "UAE visa on arrival confirmed", done: true },
+  { id: "checkin", label: "Online check-in (opens 48h before)", done: false },
+  { id: "insurance", label: "Corporate travel insurance", done: true },
+  { id: "forex", label: "Forex card / per-diem loaded", done: false },
+];
+
+function ChecklistCard() {
+  const [items, setItems] = useState(checklistSeed);
+  const done = items.filter((i) => i.done).length;
+  const pct = Math.round((done / items.length) * 100);
+  return (
+    <RailCard
+      title="Pre-trip Checklist"
+      icon={<CheckCircle2 />}
+      action={<span className="text-[11.5px] font-bold text-muted-foreground">Dubai · 12 Nov</span>}
+    >
+      <div className="mb-4 flex items-center gap-3">
+        <span className="h-2 flex-1 overflow-hidden rounded-full bg-muted">
+          <span className="block h-full rounded-full bg-lime-500 transition-all duration-500" style={{ width: `${pct}%` }} />
+        </span>
+        <span className="text-[12px] font-extrabold">
+          {done}/{items.length}
+        </span>
+      </div>
+      <ul className="space-y-1">
+        {items.map((i) => (
+          <li key={i.id}>
+            <button
+              onClick={() => setItems((prev) => prev.map((p) => (p.id === i.id ? { ...p, done: !p.done } : p)))}
+              className="flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-surface"
+            >
+              <span
+                className={cn(
+                  "flex size-5 shrink-0 items-center justify-center rounded-md border-2 transition-colors",
+                  i.done ? "border-ink bg-ink text-lime-400" : "border-border",
+                )}
+              >
+                {i.done ? <CircleCheck className="size-3" strokeWidth={3} /> : null}
+              </span>
+              <span className={cn("text-[12.5px] font-semibold", i.done && "text-muted-foreground line-through")}>
+                {i.label}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </RailCard>
+  );
+}
+
+function DocumentsCard({ trip, onOpen }: { trip: TripItem; onOpen: OpenTrip }) {
+  const docs = [
+    { icon: Ticket, name: `E-ticket · ${trip.flight.flightNumber}`, meta: "PDF · Issued 05 Nov", view: "flight" as const },
+    { icon: Hotel, name: `Hotel voucher · ${trip.hotel.voucherId}`, meta: "PDF · Issued 05 Nov", view: "hotel" as const },
+    { icon: Receipt, name: "Tax invoice · INV-26-4875", meta: "PDF · 182 KB" },
+    { icon: ShieldCheck, name: "Travel insurance certificate", meta: "PDF · 96 KB" },
+  ];
+  return (
+    <RailCard title="Travel Documents" icon={<FileText />} action={<span className="text-[11.5px] font-bold text-muted-foreground">{trip.id}</span>}>
+      <ul className="space-y-2">
+        {docs.map((d) => (
+          <li key={d.name}>
+            <button
+              onClick={() => (d.view ? onOpen(trip.id, d.view) : undefined)}
+              className="group flex w-full items-center gap-3 rounded-2xl border border-border p-2.5 text-left transition-colors hover:border-ink/30 hover:bg-surface"
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-muted transition-colors group-hover:bg-lime-400">
+                <d.icon className="size-4" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[12.5px] font-extrabold">{d.name}</span>
+                <span className="block text-[11px] text-muted-foreground">{d.meta}</span>
+              </span>
+              <Download className="size-4 text-muted-foreground transition-colors group-hover:text-ink" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </RailCard>
+  );
+}
+
+function LoyaltyCard() {
+  const programs = [
+    { name: "Oman Air Sindbad", tier: "Gold", points: 42180, unit: "miles", next: "Platinum", target: 60000 },
+    { name: "Rove Rewards", tier: "Member", points: 1240, unit: "points", next: "Silver", target: 2500 },
+    { name: "Emirates Skywards", tier: "Silver", points: 18650, unit: "miles", next: "Gold", target: 50000 },
+  ];
+  return (
+    <section className="rounded-[24px] bg-ink p-5 text-white fade-up">
+      <div className="mb-4 flex items-center justify-between">
+        <h3 className="flex items-center gap-2 text-[15px] font-extrabold tracking-[-0.02em]">
+          <span className="flex size-7 items-center justify-center rounded-lg bg-white/10 text-lime-400">
+            <Award className="size-3.5" />
+          </span>
+          Loyalty & Rewards
+        </h3>
+        <span className="text-[11px] font-bold text-white/50">3 programmes</span>
+      </div>
+      <ul className="space-y-4">
+        {programs.map((p) => {
+          const pct = Math.min(100, Math.round((p.points / p.target) * 100));
+          return (
+            <li key={p.name}>
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[13px] font-extrabold">{p.name}</span>
+                <span className="rounded-full bg-lime-400 px-2 py-px text-[10px] font-extrabold text-ink">{p.tier}</span>
+              </div>
+              <p className="mt-0.5 text-[20px] font-extrabold tracking-[-0.03em]">
+                {p.points.toLocaleString()} <span className="text-[11px] font-semibold text-white/45">{p.unit}</span>
+              </p>
+              <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-white/10">
+                <span className="block h-full rounded-full bg-lime-400" style={{ width: `${pct}%` }} />
+              </span>
+              <p className="mt-1 text-[10.5px] text-white/45">
+                {(p.target - p.points).toLocaleString()} {p.unit} to {p.next}
+              </p>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+function ExpenseCard() {
+  const rows = [
+    { label: "Approved", value: 2140, color: "bg-success" },
+    { label: "In review", value: 860, color: "bg-warning" },
+    { label: "To submit", value: 420, color: "bg-ink" },
+  ];
+  const total = rows.reduce((s, r) => s + r.value, 0);
+  return (
+    <RailCard
+      title="Expense Claims"
+      icon={<Wallet />}
+      action={
+        <button className="rounded-full border border-border px-2.5 py-1 text-[11.5px] font-bold transition-colors hover:border-ink hover:bg-ink hover:text-white">
+          + New claim
+        </button>
+      }
+    >
+      <p className="text-[12px] font-semibold text-secondary-foreground">Total claimed this quarter</p>
+      <p className="text-[28px] leading-tight font-extrabold tracking-[-0.04em]">USD {total.toLocaleString()}</p>
+      <span className="mt-3 flex h-2.5 gap-1 overflow-hidden rounded-full">
+        {rows.map((r) => (
+          <span key={r.label} className={cn("rounded-full", r.color)} style={{ width: `${(r.value / total) * 100}%` }} />
+        ))}
+      </span>
+      <ul className="mt-3 space-y-1.5 text-[12.5px]">
+        {rows.map((r) => (
+          <li key={r.label} className="flex items-center justify-between">
+            <span className="flex items-center gap-2 text-secondary-foreground">
+              <span className={cn("size-2.5 rounded-full", r.color)} /> {r.label}
+            </span>
+            <span className="font-extrabold">USD {r.value.toLocaleString()}</span>
+          </li>
+        ))}
+      </ul>
+    </RailCard>
+  );
+}
+
+function SupportCard() {
+  return (
+    <section className="relative overflow-hidden rounded-[24px] border border-lime-400 bg-lime-400 p-5 fade-up">
+      <Headphones className="absolute -right-4 -bottom-4 size-28 text-ink/10" strokeWidth={1.5} />
+      <p className="eyebrow text-[10px] text-ink/60">24/7 Travel Desk</p>
+      <p className="mt-2 font-display text-[28px] leading-[1] text-ink">Need to change a trip?</p>
+      <p className="mt-2 max-w-[240px] text-[12.5px] text-ink/70">
+        Reschedule, cancel or add services — our corporate travel desk is always on.
+      </p>
+      <div className="relative mt-4 flex flex-wrap gap-2">
+        <button className="flex h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[12.5px] font-bold text-white transition-colors hover:bg-ink-3">
+          <PhoneCall className="size-3.5 text-lime-400" /> Call support
+        </button>
+        <button className="flex h-9 items-center gap-1.5 rounded-full border border-ink/20 px-4 text-[12.5px] font-bold text-ink transition-colors hover:bg-ink hover:text-white">
+          Live chat
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function YearInTravel() {
+  const stats = [
+    { icon: Luggage, value: "19", label: "Trips taken" },
+    { icon: Globe2, value: "8", label: "Countries" },
+    { icon: Clock, value: "64h", label: "In the air" },
+    { icon: Moon, value: "41", label: "Hotel nights" },
+    { icon: Leaf, value: "2.4t", label: "CO₂e offset-ready" },
+  ];
+  const places = [
+    { city: "Dubai", img: dubaiSkyline, trips: 9 },
+    { city: "London", img: londonBigben, trips: 3 },
+    { city: "Bangalore", img: bangalorePalace, trips: 3 },
+    { city: "Singapore", img: hotelDowntown, trips: 2 },
+    { city: "Paris", img: hotelCreek, trips: 1 },
+    { city: "Doha", img: hotelRoom, trips: 1 },
+  ];
+  return (
+    <section className="mt-8 rounded-[30px] border border-border bg-card p-6 fade-up sm:p-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="eyebrow inline-flex items-center gap-2 text-muted-foreground">
+            <Sparkles className="size-3.5 text-lime-600" /> 2026 Recap
+          </p>
+          <h2 className="mt-2 font-display text-[40px] leading-[0.95] tracking-[-0.02em] sm:text-[48px]">
+            Your year in <em className="text-muted-foreground">travel</em>
+          </h2>
+        </div>
+        <button className="flex h-10 items-center gap-2 rounded-full border border-border px-4 text-[12.5px] font-bold transition-colors hover:border-ink">
+          <FileDown className="size-4" /> Download travel report
+        </button>
+      </div>
+
+      <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[22px] border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
+        {stats.map((s) => (
+          <div key={s.label} className="group bg-card p-4 transition-colors hover:bg-surface">
+            <s.icon className="size-4 text-muted-foreground transition-colors group-hover:text-ink" />
+            <p className="mt-3 text-[30px] leading-none font-extrabold tracking-[-0.04em]">{s.value}</p>
+            <p className="mt-1 text-[12px] font-semibold text-secondary-foreground">{s.label}</p>
+          </div>
+        ))}
+      </div>
+
+      <p className="mt-7 mb-3 text-[13px] font-extrabold">Places you've been</p>
+      <div className="no-scrollbar -mx-1 flex gap-3 overflow-x-auto px-1 pb-1">
+        {places.map((p) => (
+          <div key={p.city} className="group relative h-40 w-36 shrink-0 overflow-hidden rounded-[20px] sm:w-44">
+            <img
+              src={p.img}
+              alt={p.city}
+              loading="lazy"
+              className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-110"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent" />
+            <span className="absolute top-2.5 right-2.5 rounded-full bg-lime-400 px-2 py-px text-[10.5px] font-extrabold text-ink">
+              {p.trips} {p.trips === 1 ? "trip" : "trips"}
+            </span>
+            <p className="absolute bottom-3 left-3 font-display text-[24px] leading-none text-white">{p.city}</p>
+          </div>
+        ))}
+        <button className="flex h-40 w-36 shrink-0 flex-col items-center justify-center gap-2 rounded-[20px] border-2 border-dashed border-border text-secondary-foreground transition-colors hover:border-ink hover:text-ink sm:w-44">
+          <ArrowUpRight className="size-5" />
+          <span className="text-[12.5px] font-bold">Plan a new trip</span>
+        </button>
+      </div>
+    </section>
   );
 }
 
@@ -920,36 +1486,36 @@ function StatusBadge({ status }: { status: TripStatus }) {
   switch (status) {
     case "Confirmed":
       return (
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#E7F7ED] px-3.5 py-1.5 text-[13px] font-semibold text-[#187D43] border border-[#BCE8CB]/60">
-          <CheckCircle2 className="size-3.5 text-[#187D43] stroke-[2.5]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-success-bg px-3 py-1 text-[12px] font-bold text-success-text">
+          <CheckCircle2 className="size-3.5 text-success-text stroke-[2.5]" />
           <span>Confirmed</span>
         </span>
       );
     case "Pending Approval":
       return (
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FEF4E6] px-3.5 py-1.5 text-[13px] font-semibold text-[#C96F08] border border-[#FADBA9]/70">
-          <span className="flex size-2 rounded-full bg-[#C96F08]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-warning-bg px-3 py-1 text-[12px] font-bold text-warning">
+          <span className="flex size-2 rounded-full bg-warning" />
           <span>Pending Approval</span>
         </span>
       );
     case "On Hold":
       return (
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#EBF2FC] px-3.5 py-1.5 text-[13px] font-semibold text-[#2563EB] border border-[#BDD4FA]/70">
-          <Clock4 className="size-3.5 text-[#2563EB]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-cobalt-50 px-3 py-1 text-[12px] font-bold text-cobalt">
+          <Clock4 className="size-3.5 text-cobalt" />
           <span>On Hold</span>
         </span>
       );
     case "Completed":
       return (
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#F1F3F7] px-3.5 py-1.5 text-[13px] font-semibold text-[#475569] border border-[#E2E8F0]">
-          <CheckCircle2 className="size-3.5 text-[#475569]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-[12px] font-bold text-secondary-foreground">
+          <CheckCircle2 className="size-3.5 text-secondary-foreground" />
           <span>Completed</span>
         </span>
       );
     case "Cancelled":
       return (
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#FEECEC] px-3.5 py-1.5 text-[13px] font-semibold text-[#DC2626] border border-[#FECACA]">
-          <X className="size-3.5 text-[#DC2626]" />
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-danger-bg px-3 py-1 text-[12px] font-bold text-destructive">
+          <X className="size-3.5 text-destructive" />
           <span>Cancelled</span>
         </span>
       );
@@ -1003,24 +1569,24 @@ function TripDetailsPage({
   };
 
   return (
-    <main className="min-h-screen bg-[#F2F5FA] px-1 py-4 sm:px-2 sm:py-8">
-      <div className="mx-auto max-w-5xl">
+    <AppShell active="trips">
+      <div className="mx-auto max-w-5xl pt-2">
         <div className="not-print mb-4 flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={onBack}
-            className="rounded-lg border border-[#D6DFEA] bg-white px-4 py-2 text-sm font-semibold text-[#203858] transition-colors hover:bg-[#F7FAFE]"
+            className="rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-ink"
           >
-            Back to My Trips
+            ← Back to My Trips
           </button>
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => onViewChange("flight")}
               aria-pressed={view === "flight"}
               className={cn(
-                "rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
+                "rounded-full px-4 py-2 text-sm font-semibold transition-colors",
                 view === "flight"
-                  ? "bg-[#17396B] text-white"
-                  : "border border-[#D6DFEA] bg-white text-[#203858] hover:bg-[#F7FAFE]",
+                  ? "bg-ink text-white"
+                  : "border border-border bg-white text-ink hover:border-ink",
               )}
             >
               Flight E-ticket
@@ -1029,17 +1595,17 @@ function TripDetailsPage({
               onClick={() => onViewChange("hotel")}
               aria-pressed={view === "hotel"}
               className={cn(
-                "rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
+                "rounded-full px-4 py-2 text-sm font-semibold transition-colors",
                 view === "hotel"
-                  ? "bg-[#17396B] text-white"
-                  : "border border-[#D6DFEA] bg-white text-[#203858] hover:bg-[#F7FAFE]",
+                  ? "bg-ink text-white"
+                  : "border border-border bg-white text-ink hover:border-ink",
               )}
             >
               Hotel Voucher
             </button>
             <button
               onClick={handleDownload}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#BC8732] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#A37123]"
+              className="inline-flex items-center gap-2 rounded-full bg-lime-400 px-4 py-2 text-sm font-bold text-ink transition-colors hover:bg-lime-300"
             >
               <FileDown className="size-4" />
               <span>Download / Save PDF</span>
@@ -1047,7 +1613,7 @@ function TripDetailsPage({
           </div>
         </div>
 
-        <article className="trip-ticket-print mx-auto max-w-4xl overflow-hidden rounded-xl border border-[#DCE5F0] bg-white text-[#122343] shadow-[0_12px_40px_rgba(13,27,62,0.10)]">
+        <article className="trip-ticket-print mx-auto max-w-4xl overflow-hidden rounded-[24px] border border-border bg-white text-ink shadow-float">
           {view === "flight" ? (
             <FlightVoucher
               trip={trip}
@@ -1059,7 +1625,7 @@ function TripDetailsPage({
           )}
         </article>
       </div>
-    </main>
+    </AppShell>
   );
 }
 
@@ -1113,19 +1679,19 @@ function FlightVoucher({
 
   return (
     <>
-      <header className="flex items-center justify-between gap-3 border-b border-[#E7ECF3] px-4 py-2.5 sm:px-8">
+      <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5 sm:px-8">
         <Logo width={205} />
       </header>
 
-      <section className="relative flex min-h-[135px] items-center overflow-hidden bg-[#143565] px-5 py-4 sm:min-h-[160px] sm:px-8">
+      <section className="relative flex min-h-[135px] items-center overflow-hidden bg-ink px-5 py-4 sm:min-h-[160px] sm:px-8">
         <img
           src={airplaneSunset}
           alt=""
           className="absolute inset-0 size-full object-cover object-center opacity-75"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#092756]/90 via-[#12386B]/55 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/55 to-transparent" />
         <div className="relative z-10">
-          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h1 className="font-display text-[40px] leading-none tracking-[-0.01em] text-lime-400 sm:text-[52px]">
             E-TICKET
           </h1>
           <p className="mt-0.5 text-2xl font-bold leading-tight text-white sm:text-3xl">
@@ -1142,7 +1708,7 @@ function FlightVoucher({
       </section>
 
       <div className="space-y-2 px-3 py-2 sm:space-y-2.5 sm:px-6 sm:py-3">
-        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#DCE5F0] bg-[#DCE5F0] sm:grid-cols-4">
+        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-surface sm:grid-cols-4">
           {[
             { label: "Booking ID", value: trip.id, icon: <Building2 className="size-5" /> },
             {
@@ -1153,7 +1719,7 @@ function FlightVoucher({
             {
               label: "Booking Status",
               value: trip.status,
-              icon: <CheckCircle2 className="size-5 text-[#319968]" />,
+              icon: <CheckCircle2 className="size-5 text-success-text" />,
             },
             {
               label: "Ticket Issue Date",
@@ -1162,10 +1728,10 @@ function FlightVoucher({
             },
           ].map(({ label, value, icon }) => (
             <div key={label} className="flex items-center gap-2 bg-white px-2 py-2 sm:px-3">
-              <span className="shrink-0 text-[#153765]">{icon}</span>
+              <span className="shrink-0 text-ink">{icon}</span>
               <div className="min-w-0">
-                <p className="text-[9px] text-[#718096]">{label}</p>
-                <p className="truncate text-[11px] font-bold text-[#13294B] sm:text-xs">{value}</p>
+                <p className="text-[9px] text-secondary-foreground">{label}</p>
+                <p className="truncate text-[11px] font-bold text-ink sm:text-xs">{value}</p>
               </div>
             </div>
           ))}
@@ -1173,7 +1739,7 @@ function FlightVoucher({
 
         <section>
           <TicketSectionHeading icon={<User className="size-4" />} title="Traveller Details" />
-          <div className="mt-1 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-[#DCE5F0] bg-[#DCE5F0] sm:grid-cols-5">
+          <div className="mt-1 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-surface sm:grid-cols-5">
             {[
               ["Name", "Azim Robario"],
               ["Employee ID", "EMP001"],
@@ -1181,9 +1747,9 @@ function FlightVoucher({
               ["Company", "DCB Bank"],
               ["Traveller Type", "Adult"],
             ].map(([label, value]) => (
-              <div key={label} className="bg-[#F1F6FD] px-2.5 py-1.5">
-                <p className="text-[9px] text-[#718096]">{label}</p>
-                <p className="mt-0.5 text-[10px] font-semibold text-[#172B4D]">{value}</p>
+              <div key={label} className="bg-surface px-2.5 py-1.5">
+                <p className="text-[9px] text-secondary-foreground">{label}</p>
+                <p className="mt-0.5 text-[10px] font-semibold text-ink">{value}</p>
               </div>
             ))}
           </div>
@@ -1210,14 +1776,14 @@ function FlightVoucher({
               return (
                 <div
                   key={`${segment.flightNumber}-${segment.date}`}
-                  className="overflow-hidden rounded-md border border-[#DCE5F0]"
+                  className="overflow-hidden rounded-md border border-border"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 bg-[#B7D0EC] px-2 py-1.5">
-                    <div className="flex min-w-0 items-center gap-1.5 text-[10px] font-bold text-[#13294B] sm:text-xs">
-                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-sm bg-[#17396B] text-white">
+                  <div className="flex flex-wrap items-center justify-between gap-2 bg-cobalt-50 px-2 py-1.5">
+                    <div className="flex min-w-0 items-center gap-1.5 text-[10px] font-bold text-ink sm:text-xs">
+                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-sm bg-ink text-white">
                         {index + 1}
                       </span>
-                      <span className="rounded-sm bg-[#17396B] px-2 py-1 text-white">
+                      <span className="rounded-sm bg-ink px-2 py-1 text-white">
                         {segment.label}
                       </span>
                       <span className="truncate">
@@ -1225,7 +1791,7 @@ function FlightVoucher({
                         {destination.city} ({destinationCode})
                       </span>
                     </div>
-                    <span className="text-[9px] font-medium text-[#405776]">{segment.date}</span>
+                    <span className="text-[9px] font-medium text-secondary-foreground">{segment.date}</span>
                   </div>
                   <div className="grid grid-cols-[1fr_0.7fr_1fr] gap-2 p-2 sm:grid-cols-[1fr_0.7fr_1fr_0.9fr] sm:gap-3">
                     <FlightVoucherAirport
@@ -1237,11 +1803,11 @@ function FlightVoucher({
                       terminal={segment.terminal}
                       image={origin.image}
                     />
-                    <div className="flex flex-col items-center justify-center text-center text-[#52647E]">
+                    <div className="flex flex-col items-center justify-center text-center text-secondary-foreground">
                       <div className="flex w-full items-center gap-1">
-                        <span className="h-px flex-1 border-t border-dotted border-[#6C7E9B]" />
-                        <Plane className="size-5 -rotate-45 text-[#17396B]" />
-                        <span className="h-px flex-1 border-t border-dotted border-[#6C7E9B]" />
+                        <span className="h-px flex-1 border-t border-dotted border-ink/30" />
+                        <Plane className="size-5 -rotate-45 text-ink" />
+                        <span className="h-px flex-1 border-t border-dotted border-ink/30" />
                       </div>
                       <p className="mt-1 text-[9px] font-semibold">
                         {segment.duration ?? "Duration not listed"}
@@ -1257,8 +1823,8 @@ function FlightVoucher({
                       terminal={segment.terminal}
                       image={destination.image}
                     />
-                    <div className="col-span-3 border-t border-[#E7ECF3] pt-2 text-[9px] leading-relaxed text-[#52647E] sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0">
-                      <p className="text-center text-xs font-bold text-[#B3302D] sm:mb-1">
+                    <div className="col-span-3 border-t border-border pt-2 text-[9px] leading-relaxed text-secondary-foreground sm:col-span-1 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0">
+                      <p className="text-center text-xs font-bold text-destructive sm:mb-1">
                         {segment.airline}
                       </p>
                       <p>Flight No: {segment.flightNumber}</p>
@@ -1299,12 +1865,12 @@ function FlightVoucher({
           ].map(({ icon, title, detail }) => (
             <div
               key={title}
-              className="flex min-h-14 items-center gap-2 rounded-md border border-[#DCE5F0] bg-[#F7FAFE] px-2 py-2"
+              className="flex min-h-14 items-center gap-2 rounded-md border border-border bg-surface px-2 py-2"
             >
-              <span className="shrink-0 text-[#17396B]">{icon}</span>
+              <span className="shrink-0 text-ink">{icon}</span>
               <span className="min-w-0">
-                <strong className="block text-[9px] text-[#52647E]">{title}</strong>
-                <span className="block text-[9px] font-semibold leading-tight text-[#203858]">
+                <strong className="block text-[9px] text-secondary-foreground">{title}</strong>
+                <span className="block text-[9px] font-semibold leading-tight text-ink">
                   {detail}
                 </span>
               </span>
@@ -1314,9 +1880,9 @@ function FlightVoucher({
 
         <section>
           <TicketSectionHeading icon={<User className="size-4" />} title="Passenger(s)" />
-          <div className="mt-1 overflow-x-auto rounded-md border border-[#DCE5F0]">
+          <div className="mt-1 overflow-x-auto rounded-md border border-border">
             <table className="w-full min-w-[540px] text-left text-[9px]">
-              <thead className="bg-[#F1F6FD] text-[#52647E]">
+              <thead className="bg-surface text-secondary-foreground">
                 <tr>
                   {["#", "Name", "Type", "Ticket Number", "Frequent Flyer No.", "Seat"].map(
                     (heading) => (
@@ -1328,7 +1894,7 @@ function FlightVoucher({
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-t border-[#E7ECF3] text-[#203858]">
+                <tr className="border-t border-border text-ink">
                   <td className="px-2 py-1.5">1</td>
                   <td className="px-2 py-1.5 font-semibold">Azim Robario</td>
                   <td className="px-2 py-1.5">Adult</td>
@@ -1352,9 +1918,9 @@ function FlightVoucher({
                 : `Fare Details (${tripTypeLabel})`
             }
           />
-          <div className="mt-1 overflow-x-auto rounded-md border border-[#DCE5F0]">
+          <div className="mt-1 overflow-x-auto rounded-md border border-border">
             <table className="w-full min-w-[600px] text-left text-[9px]">
-              <thead className="bg-[#F1F6FD] text-[#52647E]">
+              <thead className="bg-surface text-secondary-foreground">
                 <tr>
                   {[
                     "Sector",
@@ -1374,7 +1940,7 @@ function FlightVoucher({
                 {flightSegments.map((segment) => (
                   <tr
                     key={`${segment.flightNumber}-fare`}
-                    className="border-t border-[#E7ECF3] text-[#405776]"
+                    className="border-t border-border text-secondary-foreground"
                   >
                     <td className="px-2 py-1.5">{segment.route}</td>
                     <td className="px-2 py-1.5">—</td>
@@ -1385,7 +1951,7 @@ function FlightVoucher({
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="border-t border-[#E7ECF3] bg-[#FFF2D6] text-[#713F12]">
+              <tfoot className="border-t border-border bg-lime-100 text-lime-800">
                 <tr>
                   <td colSpan={5} className="px-2 py-1.5 text-xs font-bold">
                     Total Amount
@@ -1395,7 +1961,7 @@ function FlightVoucher({
               </tfoot>
             </table>
           </div>
-          <p className="mt-1 text-[8px] text-[#718096]">
+          <p className="mt-1 text-[8px] text-secondary-foreground">
             Sector-level fare components are not supplied with this trip.
           </p>
         </section>
@@ -1403,7 +1969,7 @@ function FlightVoucher({
         <section className="grid items-center gap-3 px-2 py-1 sm:grid-cols-[1fr_auto]">
           <div className="max-w-[280px]">
             <VoucherBarcode value={trip.id} />
-            <p className="mt-1 text-[9px] font-semibold text-[#52647E]">Booking ID: {trip.id}</p>
+            <p className="mt-1 text-[9px] font-semibold text-secondary-foreground">Booking ID: {trip.id}</p>
           </div>
           <div className="flex items-center gap-2">
             <QRCodeSVG
@@ -1413,13 +1979,13 @@ function FlightVoucher({
               title={`Flight booking ${trip.id}`}
               className="size-16 shrink-0"
             />
-            <p className="max-w-32 text-[9px] leading-tight text-[#52647E]">
+            <p className="max-w-32 text-[9px] leading-tight text-secondary-foreground">
               Scan QR Code to view / manage booking on TRAVGENIE.com
             </p>
           </div>
         </section>
 
-        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-[#DCE5F0] bg-[#DCE5F0] sm:grid-cols-4">
+        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-surface sm:grid-cols-4">
           {[
             {
               icon: <Headphones className="size-5" />,
@@ -1444,18 +2010,18 @@ function FlightVoucher({
           ].map(({ icon, title, detail }) => (
             <div
               key={title}
-              className="flex items-center justify-center gap-2 bg-[#F1F6FD] px-2 py-2"
+              className="flex items-center justify-center gap-2 bg-surface px-2 py-2"
             >
-              <span className="shrink-0 text-[#C9963B]">{icon}</span>
+              <span className="shrink-0 text-lime-700">{icon}</span>
               <span>
-                <strong className="block text-[9px] text-[#203858]">{title}</strong>
-                <span className="block text-[8px] text-[#718096]">{detail}</span>
+                <strong className="block text-[9px] text-ink">{title}</strong>
+                <span className="block text-[8px] text-secondary-foreground">{detail}</span>
               </span>
             </div>
           ))}
         </section>
 
-        <footer className="flex items-center justify-between gap-2 bg-[#102B55] px-4 py-2.5 text-white">
+        <footer className="flex items-center justify-between gap-2 bg-ink px-4 py-2.5 text-white">
           <Logo width={175} tone="white" />
           <p className="text-center text-[9px] text-white/85">Corporate Travel Made Simple</p>
         </footer>
@@ -1492,17 +2058,17 @@ function FlightVoucherAirport({
           className="size-14 shrink-0 rounded-md object-cover sm:size-[68px]"
         />
       ) : (
-        <div className="flex size-14 shrink-0 items-center justify-center rounded-md bg-[#E6EEF8] text-xs font-extrabold text-[#17396B] sm:size-[68px]">
+        <div className="flex size-14 shrink-0 items-center justify-center rounded-md bg-muted text-xs font-extrabold text-ink sm:size-[68px]">
           {code}
         </div>
       )}
       <div className="min-w-0">
-        <p className="text-sm font-extrabold text-[#13294B] sm:text-base">{code}</p>
-        <p className="text-[9px] font-semibold text-[#203858]">{city}</p>
-        <p className="text-[8px] text-[#52647E]">{country}</p>
-        <p className="mt-1 text-sm font-bold text-[#13294B]">{displayTime}</p>
-        <p className="line-clamp-2 text-[8px] leading-tight text-[#52647E]">{airport}</p>
-        <p className="text-[8px] text-[#52647E]">{terminal}</p>
+        <p className="text-sm font-extrabold text-ink sm:text-base">{code}</p>
+        <p className="text-[9px] font-semibold text-ink">{city}</p>
+        <p className="text-[8px] text-secondary-foreground">{country}</p>
+        <p className="mt-1 text-sm font-bold text-ink">{displayTime}</p>
+        <p className="line-clamp-2 text-[8px] leading-tight text-secondary-foreground">{airport}</p>
+        <p className="text-[8px] text-secondary-foreground">{terminal}</p>
       </div>
     </div>
   );
@@ -1536,7 +2102,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
     {
       label: "Booking Status",
       value: trip.status,
-      icon: <CheckCircle2 className="size-5 text-[#319968]" />,
+      icon: <CheckCircle2 className="size-5 text-success-text" />,
     },
     {
       label: "Voucher Issue Date",
@@ -1552,10 +2118,10 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
 
   return (
     <>
-      <header className="flex items-center justify-between gap-3 border-b border-[#D8E2F0] px-4 py-3 sm:px-8">
+      <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-8">
         <Logo width={190} />
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 rounded-l-lg bg-[#153765] px-3 py-2 text-white sm:px-5">
+          <div className="flex items-center gap-2 rounded-l-lg bg-ink px-3 py-2 text-white sm:px-5">
             <Hotel className="size-5 shrink-0" />
             <div>
               <p className="text-[11px] font-extrabold uppercase tracking-wide sm:text-sm">
@@ -1569,30 +2135,30 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
         </div>
       </header>
 
-      <section className="grid grid-cols-2 gap-px border-b border-[#DCE5F0] bg-[#DCE5F0] sm:grid-cols-4">
+      <section className="grid grid-cols-2 gap-px border-b border-border bg-surface sm:grid-cols-4">
         {metadata.map(({ label, value, icon }) => (
-          <div key={label} className="flex items-center gap-2 bg-[#F1F6FD] px-3 py-2.5 sm:px-4">
-            <span className="shrink-0 text-[#153765]">{icon}</span>
+          <div key={label} className="flex items-center gap-2 bg-surface px-3 py-2.5 sm:px-4">
+            <span className="shrink-0 text-ink">{icon}</span>
             <div className="min-w-0">
-              <p className="text-[10px] text-[#718096]">{label}</p>
-              <p className="mt-0.5 truncate text-xs font-bold text-[#13294B] sm:text-sm">{value}</p>
+              <p className="text-[10px] text-secondary-foreground">{label}</p>
+              <p className="mt-0.5 truncate text-xs font-bold text-ink sm:text-sm">{value}</p>
             </div>
           </div>
         ))}
       </section>
 
-      <section className="relative flex min-h-[145px] items-center overflow-hidden bg-[#183B6D] px-5 py-4 sm:min-h-[170px] sm:px-8">
+      <section className="relative flex min-h-[145px] items-center overflow-hidden bg-ink px-5 py-4 sm:min-h-[170px] sm:px-8">
         <img
           src={hotelRoom}
           alt=""
           className="absolute inset-0 size-full object-cover object-center opacity-65"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#102C55]/95 via-[#102C55]/65 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/65 to-transparent" />
         <div className="relative z-10 max-w-lg">
-          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-1 font-display text-[40px] leading-none tracking-[-0.01em] text-lime-400 sm:text-[52px]">
             Hotel Voucher
           </h1>
-          <span className="mt-2 inline-flex rounded-md bg-[#FFF2D6] px-3 py-1 text-xs font-bold text-[#24354B] sm:text-sm">
+          <span className="mt-2 inline-flex rounded-md bg-lime-100 px-3 py-1 text-xs font-bold text-ink sm:text-sm">
             {stays.length === 1 ? "Single Stay" : `${stays.length} Hotel Stays`}
           </span>
           <p className="mt-2 text-xs text-white/90 sm:text-sm">
@@ -1606,7 +2172,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
       <div className="space-y-2 px-4 py-2 sm:space-y-2 sm:px-8 sm:py-2">
         <section>
           <TicketSectionHeading icon={<User className="size-4" />} title="Guest Details" />
-          <div className="mt-2 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#DCE5F0] bg-[#DCE5F0] sm:grid-cols-5">
+          <div className="mt-2 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-surface sm:grid-cols-5">
             {[
               ["Guest Name", "Azim Robario"],
               ["Employee ID", "EMP001"],
@@ -1614,9 +2180,9 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
               ["Company", "DCB Bank"],
               ["Booking Type", "Business"],
             ].map(([label, value]) => (
-              <div key={label} className="bg-[#F3F7FC] px-2 py-1.5">
-                <p className="text-[9px] text-[#718096]">{label}</p>
-                <p className="mt-0.5 text-[10px] font-semibold text-[#172B4D]">{value}</p>
+              <div key={label} className="bg-surface px-2 py-1.5">
+                <p className="text-[9px] text-secondary-foreground">{label}</p>
+                <p className="mt-0.5 text-[10px] font-semibold text-ink">{value}</p>
               </div>
             ))}
           </div>
@@ -1628,10 +2194,10 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
             {stays.map((stay, index) => (
               <div
                 key={stay.confirmationCode}
-                className="overflow-hidden rounded-lg border border-[#DCE5F0] bg-white"
+                className="overflow-hidden rounded-lg border border-border bg-white"
               >
                 {stays.length > 1 ? (
-                  <div className="flex items-center justify-between gap-2 bg-[#DCEAF9] px-3 py-2 text-xs font-bold text-[#13294B] sm:px-4">
+                  <div className="flex items-center justify-between gap-2 bg-cobalt-50 px-3 py-2 text-xs font-bold text-ink sm:px-4">
                     <span>
                       Hotel Stay {index + 1} of {stays.length}
                     </span>
@@ -1649,7 +2215,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h3 className="text-sm font-bold text-[#13294B] sm:text-base">
+                        <h3 className="text-sm font-bold text-ink sm:text-base">
                           {stay.name}
                         </h3>
                         <div
@@ -1659,20 +2225,20 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                           {Array.from({ length: stay.rating ?? 0 }, (_, starIndex) => (
                             <Star
                               key={starIndex}
-                              className="size-3 fill-[#E5A933] text-[#E5A933]"
+                              className="size-3 fill-lime-500 text-lime-500"
                             />
                           ))}
                         </div>
-                        <p className="mt-1 flex items-start gap-1.5 text-[10px] text-[#52647E]">
+                        <p className="mt-1 flex items-start gap-1.5 text-[10px] text-secondary-foreground">
                           <MapPin className="mt-0.5 size-3.5 shrink-0" />
                           {stay.address}
                         </p>
                       </div>
-                      <p className="pt-1 text-xs font-semibold tracking-[0.28em] text-[#52647E]">
+                      <p className="pt-1 text-xs font-semibold tracking-[0.28em] text-secondary-foreground">
                         {stay.propertyBrand ?? "HOTEL"}
                       </p>
                     </div>
-                    <div className="mt-2 grid grid-cols-2 gap-x-1 gap-y-1 border-t border-[#E7ECF3] pt-2 sm:grid-cols-5">
+                    <div className="mt-2 grid grid-cols-2 gap-x-1 gap-y-1 border-t border-border pt-2 sm:grid-cols-5">
                       {[
                         {
                           label: "Check-in",
@@ -1701,11 +2267,11 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                         },
                       ].map(({ label, value, icon }) => (
                         <div key={label}>
-                          <p className="flex items-center gap-1 text-[9px] text-[#718096]">
-                            <span className="text-[#153765]">{icon}</span>
+                          <p className="flex items-center gap-1 text-[9px] text-secondary-foreground">
+                            <span className="text-ink">{icon}</span>
                             {label}
                           </p>
-                          <p className="mt-0.5 text-[9px] font-semibold leading-tight text-[#203858]">
+                          <p className="mt-0.5 text-[9px] font-semibold leading-tight text-ink">
                             {value}
                           </p>
                         </div>
@@ -1713,14 +2279,14 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                     </div>
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-y-1 border-t border-[#DCE5F0] bg-[#F8FAFD] px-2 py-2 sm:grid-cols-5">
+                <div className="grid grid-cols-3 gap-y-1 border-t border-border bg-surface px-2 py-2 sm:grid-cols-5">
                   {(stay.amenities ?? ["Check with the hotel for available amenities"]).map(
                     (label, amenityIndex) => (
                       <span
                         key={label}
-                        className="flex items-center gap-1.5 text-[9px] font-medium text-[#52647E]"
+                        className="flex items-center gap-1.5 text-[9px] font-medium text-secondary-foreground"
                       >
-                        <span className="text-[#9A6D24]">
+                        <span className="text-lime-700">
                           {stay.amenities ? (
                             (amenities[amenityIndex]?.icon ?? <Info className="size-4" />)
                           ) : (
@@ -1742,9 +2308,9 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
             icon={<FileText className="size-4" />}
             title="Room & Rate Details"
           />
-          <div className="mt-2 overflow-x-auto rounded-lg border border-[#DCE5F0]">
+          <div className="mt-2 overflow-x-auto rounded-lg border border-border">
             <table className="w-full min-w-[680px] text-left text-[10px]">
-              <thead className="bg-[#F1F6FD] text-[#52647E]">
+              <thead className="bg-surface text-secondary-foreground">
                 <tr>
                   <th className="px-2 py-1">#</th>
                   <th className="px-2 py-1">Room Type</th>
@@ -1759,7 +2325,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                 {stays.map((stay, index) => (
                   <tr
                     key={stay.confirmationCode}
-                    className="border-t border-[#E7ECF3] text-[#203858]"
+                    className="border-t border-border text-ink"
                   >
                     <td className="px-2 py-1">{index + 1}</td>
                     <td className="px-2 py-1">{stay.roomType}</td>
@@ -1773,7 +2339,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="border-t border-[#E7ECF3] bg-[#FFF2D6] text-[#713F12]">
+              <tfoot className="border-t border-border bg-lime-100 text-lime-800">
                 <tr>
                   <td colSpan={6} className="px-3 py-1.5 font-bold">
                     Total Paid
@@ -1788,13 +2354,13 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
         </section>
 
         <section className="grid gap-3 sm:grid-cols-[1fr_1.1fr]">
-          <div className="rounded-lg border border-[#DCE5F0] bg-[#F7FAFE] p-2.5 sm:p-3">
+          <div className="rounded-lg border border-border bg-surface p-2.5 sm:p-3">
             <TicketSectionHeading
               icon={<Info className="size-4" />}
               title="Important Information"
               compact
             />
-            <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[8px] leading-[1.3] text-[#52647E]">
+            <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[8px] leading-[1.3] text-secondary-foreground">
               <li>Check-in time is 3:00 PM and check-out time is 12:00 PM.</li>
               <li>Early check-in or late check-out is subject to availability.</li>
               <li>Please present a valid ID at check-in.</li>
@@ -1804,13 +2370,13 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
               <li>Hotel contact: +971 4 435 0000.</li>
             </ul>
           </div>
-          <div className="rounded-lg border border-[#DCE5F0] bg-white p-2.5 sm:p-3">
+          <div className="rounded-lg border border-border bg-white p-2.5 sm:p-3">
             <TicketSectionHeading
-              icon={<Calendar className="size-4 text-[#E35C5C]" />}
+              icon={<Calendar className="size-4 text-destructive" />}
               title="Cancellation Policy"
               compact
             />
-            <div className="mt-1.5 space-y-1 text-[8px] leading-[1.3] text-[#52647E]">
+            <div className="mt-1.5 space-y-1 text-[8px] leading-[1.3] text-secondary-foreground">
               {stays.map((stay) => (
                 <p key={stay.confirmationCode}>
                   {stay.cancellationPolicy ??
@@ -1818,10 +2384,10 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                 </p>
               ))}
             </div>
-            <div className="mt-3 grid grid-cols-[1fr_auto] items-end gap-3 border-t border-[#E7ECF3] pt-3">
+            <div className="mt-3 grid grid-cols-[1fr_auto] items-end gap-3 border-t border-border pt-3">
               <div>
                 <VoucherBarcode value={voucherReference} />
-                <p className="mt-1 text-[9px] font-semibold text-[#52647E]">
+                <p className="mt-1 text-[9px] font-semibold text-secondary-foreground">
                   Voucher Number: {voucherReference}
                 </p>
               </div>
@@ -1833,7 +2399,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
                   title={`Hotel booking ${trip.id}`}
                   className="size-14 shrink-0"
                 />
-                <p className="max-w-24 text-[8px] leading-tight text-[#52647E]">
+                <p className="max-w-24 text-[8px] leading-tight text-secondary-foreground">
                   Scan QR Code to view / manage booking on TRAVGENIE.com
                 </p>
               </div>
@@ -1841,7 +2407,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
           </div>
         </section>
 
-        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[#DCE5F0] bg-[#DCE5F0] sm:grid-cols-4">
+        <section className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-surface sm:grid-cols-4">
           {[
             {
               icon: <Headphones className="size-5" />,
@@ -1866,18 +2432,18 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
           ].map((benefit) => (
             <div
               key={benefit.label}
-              className="flex items-center justify-center gap-2 bg-[#F1F6FD] px-2 py-3"
+              className="flex items-center justify-center gap-2 bg-surface px-2 py-3"
             >
-              <span className="shrink-0 text-[#C9963B]">{benefit.icon}</span>
+              <span className="shrink-0 text-lime-700">{benefit.icon}</span>
               <span>
-                <strong className="block text-[9px] text-[#203858]">{benefit.label}</strong>
-                <span className="block text-[8px] text-[#718096]">{benefit.detail}</span>
+                <strong className="block text-[9px] text-ink">{benefit.label}</strong>
+                <span className="block text-[8px] text-secondary-foreground">{benefit.detail}</span>
               </span>
             </div>
           ))}
         </section>
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#153765] bg-[#102B55] px-4 py-3 text-white sm:px-5">
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink bg-ink px-4 py-3 text-white sm:px-5">
           <Logo width={190} tone="white" />
           <p className="hidden text-center text-[10px] text-white/80 sm:block">
             Corporate Travel Made Simple
@@ -1981,11 +2547,11 @@ function TicketSectionHeading({
   return (
     <h2
       className={cn(
-        "flex items-center gap-2 font-bold text-[#13294B]",
+        "flex items-center gap-2 font-bold text-ink",
         compact ? "px-3 pt-3 text-xs" : "text-sm sm:text-base",
       )}
     >
-      <span className="text-[#BC8732]">{icon}</span>
+      <span className="text-lime-700">{icon}</span>
       {title}
     </h2>
   );
@@ -2002,55 +2568,55 @@ function NewBookingModal({
   onSelectHotel: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-[24px] bg-white shadow-2xl border border-[#EDE8E1] p-6 sm:p-7 animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="relative w-full max-w-md rounded-[28px] bg-white shadow-float p-6 sm:p-7 animate-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-[#F3F5F8] text-[#5B6478] hover:bg-[#E6EAF0] transition-colors"
+          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-muted text-secondary-foreground hover:bg-ink hover:text-white transition-colors"
         >
           <X className="size-4" />
         </button>
 
-        <h2 className="text-[20px] font-bold text-[#0D1B3E]">Start a New Booking</h2>
-        <p className="mt-1 text-[13px] text-[#5B6478]">
+        <h2 className="font-display text-[32px] leading-none font-normal text-ink">Start a New Booking</h2>
+        <p className="mt-1 text-[13px] text-secondary-foreground">
           Choose what you want to book for your next corporate business trip:
         </p>
 
         <div className="mt-5 space-y-3">
           <button
             onClick={onSelectFlight}
-            className="group flex w-full items-center gap-4 rounded-xl border border-[#EDE8E1] p-4 text-left transition-all hover:border-[#BC8732] hover:bg-[#FCF9F2] hover:shadow-sm"
+            className="group flex w-full items-center gap-4 rounded-xl border border-border p-4 text-left transition-all hover:border-ink hover:bg-lime-50 hover:shadow-sm"
           >
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FEF8ED] to-[#FDF1D8] text-[#B8842F] border border-[#FBE6C4]/60">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-ink text-lime-400">
               <Plane className="size-5 -rotate-45" />
             </div>
             <div className="flex-1">
-              <h3 className="text-[15px] font-bold text-[#0D1B3E] group-hover:text-[#8A5A12] transition-colors">
+              <h3 className="text-[15px] font-bold text-ink group-hover:text-lime-800 transition-colors">
                 Book a Flight
               </h3>
-              <p className="text-[12px] text-[#5B6478]">
+              <p className="text-[12px] text-secondary-foreground">
                 Domestic & international corporate flights with policy-checked fares.
               </p>
             </div>
-            <ArrowRight className="size-4 text-[#8A93A6] group-hover:translate-x-1 group-hover:text-[#BC8732] transition-all" />
+            <ArrowRight className="size-4 text-muted-foreground group-hover:translate-x-1 group-hover:text-lime-700 transition-all" />
           </button>
 
           <button
             onClick={onSelectHotel}
-            className="group flex w-full items-center gap-4 rounded-xl border border-[#EDE8E1] p-4 text-left transition-all hover:border-[#BC8732] hover:bg-[#FCF9F2] hover:shadow-sm"
+            className="group flex w-full items-center gap-4 rounded-xl border border-border p-4 text-left transition-all hover:border-ink hover:bg-lime-50 hover:shadow-sm"
           >
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#FEF8ED] to-[#FDF1D8] text-[#B8842F] border border-[#FBE6C4]/60">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-ink text-lime-400">
               <Hotel className="size-5" />
             </div>
             <div className="flex-1">
-              <h3 className="text-[15px] font-bold text-[#0D1B3E] group-hover:text-[#8A5A12] transition-colors">
+              <h3 className="text-[15px] font-bold text-ink group-hover:text-lime-800 transition-colors">
                 Book a Hotel
               </h3>
-              <p className="text-[12px] text-[#5B6478]">
+              <p className="text-[12px] text-secondary-foreground">
                 Preferred company rates, luxury suites & business-ready amenities.
               </p>
             </div>
-            <ArrowRight className="size-4 text-[#8A93A6] group-hover:translate-x-1 group-hover:text-[#BC8732] transition-all" />
+            <ArrowRight className="size-4 text-muted-foreground group-hover:translate-x-1 group-hover:text-lime-700 transition-all" />
           </button>
         </div>
       </div>
