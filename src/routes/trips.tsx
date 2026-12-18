@@ -620,13 +620,13 @@ export function MyTripsPage() {
       />
     ) : (
       <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-canvas p-6 text-center">
-        <h1 className="font-display text-[48px] leading-none text-ink">Trip not found</h1>
+        <h1 className="font-display text-[34px] leading-none text-ink">Trip not found</h1>
         <p className="text-sm text-secondary-foreground">
           This trip may have been removed or the link is invalid.
         </p>
         <button
           onClick={() => navigate({ to: "/trips", search: { ticket: undefined, view: "flight" } })}
-          className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-ink-3"
+          className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-2"
         >
           Back to My Trips
         </button>
@@ -671,24 +671,21 @@ export function MyTripsPage() {
       {/* ---------------------------------------------------------- header */}
       <header className="flex flex-wrap items-end justify-between gap-5 pt-2 fade-up">
         <div>
-          <p className="eyebrow inline-flex items-center gap-2 text-secondary-foreground">
-            <span className="size-1.5 rounded-full bg-lime-500" /> Travel
-          </p>
-          <h1 className="mt-2 font-display text-[60px] leading-[0.9] tracking-[-0.03em] text-ink sm:text-[76px]">
-            My <em className="text-muted-foreground">Trips</em>
+          <h1 className="font-display text-[24px] leading-tight text-ink sm:text-[26px]">
+            My <em className="text-ink">Trips</em>
           </h1>
-          <p className="mt-3 text-[14px] text-secondary-foreground">Manage all your business trips in one place.</p>
+          <p className="mt-1 text-[14px] text-secondary-foreground">Manage all your business trips in one place.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => openTrip(nextTrip.id)}
-            className="flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-[13px] font-bold transition-colors hover:border-ink"
+            className="flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-[13px] font-bold transition-colors hover:border-brand"
           >
             <Ticket className="size-4" /> Next E-ticket
           </button>
           <button
             onClick={() => setIsNewBookingOpen(true)}
-            className="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[13px] font-bold text-white transition-colors hover:bg-ink-3"
+            className="flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-[13px] font-bold text-white transition-colors hover:bg-brand-2"
           >
             <Plus className="size-4 text-lime-400" strokeWidth={2.5} /> New Booking
           </button>
@@ -706,7 +703,7 @@ export function MyTripsPage() {
           <div
             key={s.label}
             className={cn(
-              "group flex flex-col items-start gap-3 rounded-[22px] border p-4 fade-up lift sm:flex-row sm:items-center sm:gap-4",
+              "group flex flex-col items-start gap-3 rounded-[14px] border p-4 fade-up lift sm:flex-row sm:items-center sm:gap-4",
               s.lime ? "border-lime-400 bg-lime-400" : "border-border bg-card",
             )}
             style={{ animationDelay: `${60 + i * 50}ms` }}
@@ -714,7 +711,7 @@ export function MyTripsPage() {
             <span
               className={cn(
                 "flex size-11 shrink-0 items-center justify-center rounded-2xl",
-                s.lime ? "bg-ink text-lime-400" : "bg-muted text-ink transition-colors group-hover:bg-lime-400",
+                s.lime ? "bg-brand text-lime-400" : "bg-muted text-ink transition-colors group-hover:bg-lime-400",
               )}
             >
               <s.icon className="size-5" />
@@ -739,7 +736,7 @@ export function MyTripsPage() {
       <div className="mt-6 grid gap-5 lg:grid-cols-12">
         <section className="min-w-0 lg:col-span-8">
           {/* toolbar */}
-          <div className="rounded-[24px] border border-border bg-card p-3">
+          <div className="rounded-[16px] border border-border bg-card p-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full bg-muted p-1">
                 {tabs.map((t) => (
@@ -749,7 +746,7 @@ export function MyTripsPage() {
                     aria-pressed={activeTab === t.key}
                     className={cn(
                       "flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-[13px] font-bold whitespace-nowrap transition-colors",
-                      activeTab === t.key ? "bg-ink text-white" : "text-secondary-foreground hover:text-ink",
+                      activeTab === t.key ? "bg-brand text-white" : "text-secondary-foreground hover:text-ink",
                     )}
                   >
                     {t.label}
@@ -787,7 +784,7 @@ export function MyTripsPage() {
               </div>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-dashed border-border pt-3">
-              <label className="flex h-10 min-w-[220px] flex-1 items-center gap-2 rounded-full border border-border bg-surface px-4 transition-colors focus-within:border-ink">
+              <label className="flex h-10 min-w-[220px] flex-1 items-center gap-2 rounded-full border border-border bg-surface px-4 transition-colors focus-within:border-brand">
                 <Search className="size-4 text-muted-foreground" />
                 <input
                   value={searchText}
@@ -815,8 +812,8 @@ export function MyTripsPage() {
                   className={cn(
                     "h-10 rounded-full border px-3.5 text-[12.5px] font-bold transition-colors",
                     typeFilter === k
-                      ? "border-ink bg-ink text-white"
-                      : "border-border bg-card text-secondary-foreground hover:border-ink hover:text-ink",
+                      ? "border-brand bg-brand text-white"
+                      : "border-border bg-card text-secondary-foreground hover:border-brand hover:text-ink",
                   )}
                 >
                   {label}
@@ -827,7 +824,7 @@ export function MyTripsPage() {
 
           {/* list */}
           {visibleTrips.length === 0 ? (
-            <div className="mt-4 flex flex-col items-center gap-3 rounded-[24px] border border-dashed border-border bg-card px-6 py-16 text-center">
+            <div className="mt-4 flex flex-col items-center gap-3 rounded-[16px] border border-dashed border-border bg-card px-6 py-16 text-center">
               <span className="flex size-12 items-center justify-center rounded-2xl bg-muted">
                 <Luggage className="size-5" />
               </span>
@@ -838,7 +835,7 @@ export function MyTripsPage() {
                     setSearchText("");
                     setTypeFilter("all");
                   }}
-                  className="rounded-full border border-border px-4 py-2 text-[12.5px] font-bold hover:border-ink"
+                  className="rounded-full border border-border px-4 py-2 text-[12.5px] font-bold hover:border-brand"
                 >
                   Clear filters
                 </button>
@@ -926,7 +923,7 @@ function NextDepartureCard({ trip, onOpen }: { trip: TripItem; onOpen: OpenTrip 
   const to = airportCode(trip.flight.arriveTime) || trip.flight.route.split(" → ")[1];
   return (
     <section
-      className="group relative mt-5 overflow-hidden rounded-[30px] bg-ink text-white fade-up"
+      className="group relative mt-5 overflow-hidden rounded-[20px] bg-brand text-white fade-up"
       style={{ animationDelay: "260ms" }}
     >
       <img
@@ -934,7 +931,7 @@ function NextDepartureCard({ trip, onOpen }: { trip: TripItem; onOpen: OpenTrip 
         alt={trip.destination}
         className="absolute inset-y-0 right-0 h-full w-full object-cover opacity-60 transition-transform duration-[1.2s] ease-out group-hover:scale-105 lg:w-[58%] lg:opacity-100"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/20 lg:via-45%" />
+      <div className="absolute inset-0 bg-gradient-to-r from-brand via-brand/90 to-brand/15 lg:via-45%" />
       <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:linear-gradient(to_right,black,transparent_55%)]" />
 
       <div className="relative grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.25fr_1fr]">
@@ -943,14 +940,14 @@ function NextDepartureCard({ trip, onOpen }: { trip: TripItem; onOpen: OpenTrip 
             <span className="eyebrow text-white/55">Next Departure</span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-lime-400 px-2.5 py-0.5 text-[11px] font-extrabold text-ink">
               <span className="relative flex size-1.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-ink opacity-50" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-ink" />
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-50" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-brand" />
               </span>
               Check-in open
             </span>
             <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-mono text-[11px] text-white/70">{trip.id}</span>
           </div>
-          <h2 className="mt-4 font-display text-[48px] leading-[0.9] sm:text-[64px]">{trip.destination}</h2>
+          <h2 className="mt-4 font-display text-[34px] leading-[1.05] sm:text-[42px]">{trip.destination}</h2>
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-white/65">
             <span className="flex items-center gap-1.5">
               <CalendarDays className="size-3.5" /> {trip.dateRange}
@@ -960,7 +957,7 @@ function NextDepartureCard({ trip, onOpen }: { trip: TripItem; onOpen: OpenTrip 
             </span>
           </p>
 
-          <div className="mt-6 flex max-w-[520px] items-center gap-4 rounded-[22px] border border-white/10 bg-white/[0.06] p-4 backdrop-blur-md">
+          <div className="mt-6 flex max-w-[520px] items-center gap-4 rounded-[14px] border border-white/10 bg-white/[0.06] p-4 backdrop-blur-md">
             <div>
               <p className="text-[30px] leading-none font-extrabold tracking-[-0.03em]">{from}</p>
               <p className="mt-1 text-[11.5px] text-white/55">{clockTime(trip.flight.departTime)}</p>
@@ -1010,14 +1007,14 @@ function NextDepartureCard({ trip, onOpen }: { trip: TripItem; onOpen: OpenTrip 
             { k: "Terminal", v: trip.flight.terminal.replace("Terminal ", "T"), icon: Building2 },
             { k: "Return", v: trip.flight.additionalLegs?.[0]?.date ?? "—", icon: CalendarDays },
           ].map((d) => (
-            <div key={d.k} className="rounded-2xl border border-white/10 bg-ink/60 p-3 backdrop-blur-md">
+            <div key={d.k} className="rounded-2xl border border-white/10 bg-white/10 p-3 backdrop-blur-md">
               <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.12em] text-white/45 uppercase">
                 <d.icon className="size-3" /> {d.k}
               </p>
               <p className="mt-1 text-[17px] font-extrabold tracking-[-0.02em]">{d.v}</p>
             </div>
           ))}
-          <div className="rounded-2xl border border-white/10 bg-ink/60 p-3 backdrop-blur-md col-span-2">
+          <div className="rounded-2xl border border-white/10 bg-white/10 p-3 backdrop-blur-md col-span-2">
             <p className="flex items-center gap-1.5 text-[10px] font-bold tracking-[0.12em] text-white/45 uppercase">
               <Hotel className="size-3" /> Stay
             </p>
@@ -1039,7 +1036,7 @@ function TripActions({ trip, onOpen }: { trip: TripItem; onOpen: OpenTrip }) {
         aria-label={`Flight e-ticket for ${trip.id}`}
         title="Flight E-ticket"
         onClick={() => onOpen(trip.id, "flight")}
-        className="flex size-9 items-center justify-center rounded-full border border-border text-secondary-foreground transition-colors hover:border-ink hover:text-ink"
+        className="flex size-9 items-center justify-center rounded-full border border-border text-secondary-foreground transition-colors hover:border-brand hover:text-ink"
       >
         <Ticket className="size-4" />
       </button>
@@ -1047,13 +1044,13 @@ function TripActions({ trip, onOpen }: { trip: TripItem; onOpen: OpenTrip }) {
         aria-label={`Hotel voucher for ${trip.id}`}
         title="Hotel Voucher"
         onClick={() => onOpen(trip.id, "hotel")}
-        className="flex size-9 items-center justify-center rounded-full border border-border text-secondary-foreground transition-colors hover:border-ink hover:text-ink"
+        className="flex size-9 items-center justify-center rounded-full border border-border text-secondary-foreground transition-colors hover:border-brand hover:text-ink"
       >
         <Hotel className="size-4" />
       </button>
       <button
         onClick={() => onOpen(trip.id, "flight")}
-        className="group/btn inline-flex h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[12.5px] font-bold text-white transition-colors hover:bg-ink-3"
+        className="group/btn inline-flex h-9 items-center gap-1.5 rounded-full bg-brand px-4 text-[12.5px] font-bold text-white transition-colors hover:bg-brand-2"
       >
         View Details
         <ArrowRight className="size-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
@@ -1067,10 +1064,10 @@ function TripListCard({ trip, index, onOpen }: { trip: TripItem; index: number; 
   const hotel = hotelSummary(trip);
   return (
     <article
-      className="group grid gap-4 rounded-[24px] border border-border bg-card p-3 transition-all duration-300 fade-up hover:border-ink/20 hover:shadow-card-hover sm:grid-cols-[168px_1fr]"
+      className="group grid gap-4 rounded-[16px] border border-border bg-card p-3 transition-all duration-300 fade-up hover:border-ink/20 hover:shadow-card-hover sm:grid-cols-[168px_1fr]"
       style={{ animationDelay: `${index * 60}ms` }}
     >
-      <div className="relative h-40 overflow-hidden rounded-[18px] bg-muted sm:h-auto">
+      <div className="relative h-40 overflow-hidden rounded-[12px] bg-muted sm:h-auto">
         <img
           src={trip.image}
           alt={trip.destination}
@@ -1089,7 +1086,7 @@ function TripListCard({ trip, index, onOpen }: { trip: TripItem; index: number; 
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="eyebrow text-[10px] text-muted-foreground">{flight.label}</p>
-            <h2 className="mt-1 truncate font-display text-[28px] leading-none text-ink">{trip.destination}</h2>
+            <h2 className="mt-1 truncate font-display text-[22px] leading-none text-ink">{trip.destination}</h2>
             <p className="mt-1.5 flex flex-wrap items-center gap-x-3 text-[12.5px] text-secondary-foreground">
               <span className="flex items-center gap-1.5">
                 <CalendarDays className="size-3.5" /> {trip.dateRange}
@@ -1144,7 +1141,7 @@ function TripGridCard({ trip, index, onOpen }: { trip: TripItem; index: number; 
   const hotel = hotelSummary(trip);
   return (
     <article
-      className="group flex flex-col overflow-hidden rounded-[24px] border border-border bg-card transition-all duration-300 fade-up hover:border-ink/20 hover:shadow-card-hover"
+      className="group flex flex-col overflow-hidden rounded-[16px] border border-border bg-card transition-all duration-300 fade-up hover:border-ink/20 hover:shadow-card-hover"
       style={{ animationDelay: `${index * 60}ms` }}
     >
       <div className="relative h-44 overflow-hidden">
@@ -1166,7 +1163,7 @@ function TripGridCard({ trip, index, onOpen }: { trip: TripItem; index: number; 
         </div>
         <div className="absolute right-4 bottom-3 left-4 text-white">
           <p className="eyebrow text-[10px] text-white/60">{flight.label}</p>
-          <h2 className="truncate font-display text-[30px] leading-none">{trip.destination}</h2>
+          <h2 className="truncate font-display text-[24px] leading-none">{trip.destination}</h2>
         </div>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
@@ -1189,7 +1186,7 @@ function TripGridCard({ trip, index, onOpen }: { trip: TripItem; index: number; 
           <span className="text-[18px] font-extrabold tracking-[-0.03em]">{trip.amount}</span>
           <button
             onClick={() => onOpen(trip.id)}
-            className="group/btn inline-flex h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[12.5px] font-bold text-white transition-colors hover:bg-ink-3"
+            className="group/btn inline-flex h-9 items-center gap-1.5 rounded-full bg-brand px-4 text-[12.5px] font-bold text-white transition-colors hover:bg-brand-2"
           >
             View Details
             <ArrowRight className="size-3.5 transition-transform group-hover/btn:translate-x-0.5" />
@@ -1214,7 +1211,7 @@ function RailCard({
   className?: string;
 }) {
   return (
-    <section className={cn("rounded-[24px] border border-border bg-card p-5 fade-up", className)}>
+    <section className={cn("rounded-[16px] border border-border bg-card p-5 fade-up", className)}>
       <div className="mb-4 flex items-center justify-between gap-3">
         <h3 className="flex items-center gap-2 text-[15px] font-extrabold tracking-[-0.02em]">
           <span className="flex size-7 items-center justify-center rounded-lg bg-muted [&>svg]:size-3.5">{icon}</span>
@@ -1263,7 +1260,7 @@ function ChecklistCard() {
               <span
                 className={cn(
                   "flex size-5 shrink-0 items-center justify-center rounded-md border-2 transition-colors",
-                  i.done ? "border-ink bg-ink text-lime-400" : "border-border",
+                  i.done ? "border-brand bg-brand text-lime-400" : "border-border",
                 )}
               >
                 {i.done ? <CircleCheck className="size-3" strokeWidth={3} /> : null}
@@ -1318,7 +1315,7 @@ function LoyaltyCard() {
     { name: "Emirates Skywards", tier: "Silver", points: 18650, unit: "miles", next: "Gold", target: 50000 },
   ];
   return (
-    <section className="rounded-[24px] bg-ink p-5 text-white fade-up">
+    <section className="rounded-[16px] bg-brand p-5 text-white fade-up">
       <div className="mb-4 flex items-center justify-between">
         <h3 className="flex items-center gap-2 text-[15px] font-extrabold tracking-[-0.02em]">
           <span className="flex size-7 items-center justify-center rounded-lg bg-white/10 text-lime-400">
@@ -1358,7 +1355,7 @@ function ExpenseCard() {
   const rows = [
     { label: "Approved", value: 2140, color: "bg-success" },
     { label: "In review", value: 860, color: "bg-warning" },
-    { label: "To submit", value: 420, color: "bg-ink" },
+    { label: "To submit", value: 420, color: "bg-brand" },
   ];
   const total = rows.reduce((s, r) => s + r.value, 0);
   return (
@@ -1366,7 +1363,7 @@ function ExpenseCard() {
       title="Expense Claims"
       icon={<Wallet />}
       action={
-        <button className="rounded-full border border-border px-2.5 py-1 text-[11.5px] font-bold transition-colors hover:border-ink hover:bg-ink hover:text-white">
+        <button className="rounded-full border border-border px-2.5 py-1 text-[11.5px] font-bold transition-colors hover:border-brand hover:bg-brand hover:text-white">
           + New claim
         </button>
       }
@@ -1394,18 +1391,18 @@ function ExpenseCard() {
 
 function SupportCard() {
   return (
-    <section className="relative overflow-hidden rounded-[24px] border border-lime-400 bg-lime-400 p-5 fade-up">
+    <section className="relative overflow-hidden rounded-[16px] border border-lime-400 bg-lime-400 p-5 fade-up">
       <Headphones className="absolute -right-4 -bottom-4 size-28 text-ink/10" strokeWidth={1.5} />
       <p className="eyebrow text-[10px] text-ink/60">24/7 Travel Desk</p>
-      <p className="mt-2 font-display text-[28px] leading-[1] text-ink">Need to change a trip?</p>
+      <p className="mt-2 font-display text-[22px] leading-[1] text-ink">Need to change a trip?</p>
       <p className="mt-2 max-w-[240px] text-[12.5px] text-ink/70">
         Reschedule, cancel or add services — our corporate travel desk is always on.
       </p>
       <div className="relative mt-4 flex flex-wrap gap-2">
-        <button className="flex h-9 items-center gap-1.5 rounded-full bg-ink px-4 text-[12.5px] font-bold text-white transition-colors hover:bg-ink-3">
+        <button className="flex h-9 items-center gap-1.5 rounded-full bg-brand px-4 text-[12.5px] font-bold text-white transition-colors hover:bg-brand-2">
           <PhoneCall className="size-3.5 text-lime-400" /> Call support
         </button>
-        <button className="flex h-9 items-center gap-1.5 rounded-full border border-ink/20 px-4 text-[12.5px] font-bold text-ink transition-colors hover:bg-ink hover:text-white">
+        <button className="flex h-9 items-center gap-1.5 rounded-full border border-ink/20 px-4 text-[12.5px] font-bold text-ink transition-colors hover:bg-brand hover:text-white">
           Live chat
         </button>
       </div>
@@ -1430,22 +1427,22 @@ function YearInTravel() {
     { city: "Doha", img: hotelRoom, trips: 1 },
   ];
   return (
-    <section className="mt-8 rounded-[30px] border border-border bg-card p-6 fade-up sm:p-8">
+    <section className="mt-8 rounded-[20px] border border-border bg-card p-6 fade-up sm:p-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow inline-flex items-center gap-2 text-muted-foreground">
             <Sparkles className="size-3.5 text-lime-600" /> 2026 Recap
           </p>
-          <h2 className="mt-2 font-display text-[40px] leading-[0.95] tracking-[-0.02em] sm:text-[48px]">
-            Your year in <em className="text-muted-foreground">travel</em>
+          <h2 className="mt-2 font-display text-[30px] leading-[1.05] tracking-[-0.02em] sm:text-[34px]">
+            Your year in <em className="text-ink">travel</em>
           </h2>
         </div>
-        <button className="flex h-10 items-center gap-2 rounded-full border border-border px-4 text-[12.5px] font-bold transition-colors hover:border-ink">
+        <button className="flex h-10 items-center gap-2 rounded-full border border-border px-4 text-[12.5px] font-bold transition-colors hover:border-brand">
           <FileDown className="size-4" /> Download travel report
         </button>
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[22px] border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
         {stats.map((s) => (
           <div key={s.label} className="group bg-card p-4 transition-colors hover:bg-surface">
             <s.icon className="size-4 text-muted-foreground transition-colors group-hover:text-ink" />
@@ -1458,7 +1455,7 @@ function YearInTravel() {
       <p className="mt-7 mb-3 text-[13px] font-extrabold">Places you've been</p>
       <div className="no-scrollbar -mx-1 flex gap-3 overflow-x-auto px-1 pb-1">
         {places.map((p) => (
-          <div key={p.city} className="group relative h-40 w-36 shrink-0 overflow-hidden rounded-[20px] sm:w-44">
+          <div key={p.city} className="group relative h-40 w-36 shrink-0 overflow-hidden rounded-[14px] sm:w-44">
             <img
               src={p.img}
               alt={p.city}
@@ -1469,10 +1466,10 @@ function YearInTravel() {
             <span className="absolute top-2.5 right-2.5 rounded-full bg-lime-400 px-2 py-px text-[10.5px] font-extrabold text-ink">
               {p.trips} {p.trips === 1 ? "trip" : "trips"}
             </span>
-            <p className="absolute bottom-3 left-3 font-display text-[24px] leading-none text-white">{p.city}</p>
+            <p className="absolute bottom-3 left-3 font-display text-[20px] leading-none text-white">{p.city}</p>
           </div>
         ))}
-        <button className="flex h-40 w-36 shrink-0 flex-col items-center justify-center gap-2 rounded-[20px] border-2 border-dashed border-border text-secondary-foreground transition-colors hover:border-ink hover:text-ink sm:w-44">
+        <button className="flex h-40 w-36 shrink-0 flex-col items-center justify-center gap-2 rounded-[14px] border-2 border-dashed border-border text-secondary-foreground transition-colors hover:border-brand hover:text-ink sm:w-44">
           <ArrowUpRight className="size-5" />
           <span className="text-[12.5px] font-bold">Plan a new trip</span>
         </button>
@@ -1574,7 +1571,7 @@ function TripDetailsPage({
         <div className="not-print mb-4 flex flex-wrap items-center justify-between gap-3">
           <button
             onClick={onBack}
-            className="rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-ink"
+            className="rounded-full border border-border bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand"
           >
             ← Back to My Trips
           </button>
@@ -1585,8 +1582,8 @@ function TripDetailsPage({
               className={cn(
                 "rounded-full px-4 py-2 text-sm font-semibold transition-colors",
                 view === "flight"
-                  ? "bg-ink text-white"
-                  : "border border-border bg-white text-ink hover:border-ink",
+                  ? "bg-brand text-white"
+                  : "border border-border bg-white text-ink hover:border-brand",
               )}
             >
               Flight E-ticket
@@ -1597,8 +1594,8 @@ function TripDetailsPage({
               className={cn(
                 "rounded-full px-4 py-2 text-sm font-semibold transition-colors",
                 view === "hotel"
-                  ? "bg-ink text-white"
-                  : "border border-border bg-white text-ink hover:border-ink",
+                  ? "bg-brand text-white"
+                  : "border border-border bg-white text-ink hover:border-brand",
               )}
             >
               Hotel Voucher
@@ -1613,7 +1610,7 @@ function TripDetailsPage({
           </div>
         </div>
 
-        <article className="trip-ticket-print mx-auto max-w-4xl overflow-hidden rounded-[24px] border border-border bg-white text-ink shadow-float">
+        <article className="trip-ticket-print mx-auto max-w-4xl overflow-hidden rounded-[16px] border border-border bg-white text-ink shadow-float">
           {view === "flight" ? (
             <FlightVoucher
               trip={trip}
@@ -1683,7 +1680,7 @@ function FlightVoucher({
         <Logo width={205} />
       </header>
 
-      <section className="relative flex min-h-[135px] items-center overflow-hidden bg-ink px-5 py-4 sm:min-h-[160px] sm:px-8">
+      <section className="relative flex min-h-[135px] items-center overflow-hidden bg-brand px-5 py-4 sm:min-h-[160px] sm:px-8">
         <img
           src={airplaneSunset}
           alt=""
@@ -1691,7 +1688,7 @@ function FlightVoucher({
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/55 to-transparent" />
         <div className="relative z-10">
-          <h1 className="font-display text-[40px] leading-none tracking-[-0.01em] text-lime-400 sm:text-[52px]">
+          <h1 className="font-display text-[30px] leading-none tracking-[-0.01em] text-lime-400 sm:text-[36px]">
             E-TICKET
           </h1>
           <p className="mt-0.5 text-2xl font-bold leading-tight text-white sm:text-3xl">
@@ -1780,10 +1777,10 @@ function FlightVoucher({
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 bg-cobalt-50 px-2 py-1.5">
                     <div className="flex min-w-0 items-center gap-1.5 text-[10px] font-bold text-ink sm:text-xs">
-                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-sm bg-ink text-white">
+                      <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-sm bg-brand text-white">
                         {index + 1}
                       </span>
-                      <span className="rounded-sm bg-ink px-2 py-1 text-white">
+                      <span className="rounded-sm bg-brand px-2 py-1 text-white">
                         {segment.label}
                       </span>
                       <span className="truncate">
@@ -2021,7 +2018,7 @@ function FlightVoucher({
           ))}
         </section>
 
-        <footer className="flex items-center justify-between gap-2 bg-ink px-4 py-2.5 text-white">
+        <footer className="flex items-center justify-between gap-2 bg-brand px-4 py-2.5 text-white">
           <Logo width={175} tone="white" />
           <p className="text-center text-[9px] text-white/85">Corporate Travel Made Simple</p>
         </footer>
@@ -2121,7 +2118,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
       <header className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-8">
         <Logo width={190} />
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 rounded-l-lg bg-ink px-3 py-2 text-white sm:px-5">
+          <div className="flex items-center gap-2 rounded-l-lg bg-brand px-3 py-2 text-white sm:px-5">
             <Hotel className="size-5 shrink-0" />
             <div>
               <p className="text-[11px] font-extrabold uppercase tracking-wide sm:text-sm">
@@ -2147,7 +2144,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
         ))}
       </section>
 
-      <section className="relative flex min-h-[145px] items-center overflow-hidden bg-ink px-5 py-4 sm:min-h-[170px] sm:px-8">
+      <section className="relative flex min-h-[145px] items-center overflow-hidden bg-brand px-5 py-4 sm:min-h-[170px] sm:px-8">
         <img
           src={hotelRoom}
           alt=""
@@ -2155,7 +2152,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/65 to-transparent" />
         <div className="relative z-10 max-w-lg">
-          <h1 className="mt-1 font-display text-[40px] leading-none tracking-[-0.01em] text-lime-400 sm:text-[52px]">
+          <h1 className="mt-1 font-display text-[30px] leading-none tracking-[-0.01em] text-lime-400 sm:text-[36px]">
             Hotel Voucher
           </h1>
           <span className="mt-2 inline-flex rounded-md bg-lime-100 px-3 py-1 text-xs font-bold text-ink sm:text-sm">
@@ -2443,7 +2440,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
           ))}
         </section>
 
-        <footer className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink bg-ink px-4 py-3 text-white sm:px-5">
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-brand bg-brand px-4 py-3 text-white sm:px-5">
           <Logo width={190} tone="white" />
           <p className="hidden text-center text-[10px] text-white/80 sm:block">
             Corporate Travel Made Simple
@@ -2569,15 +2566,15 @@ function NewBookingModal({
 }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-[28px] bg-white shadow-float p-6 sm:p-7 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-md rounded-[18px] bg-white shadow-float p-6 sm:p-7 animate-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-muted text-secondary-foreground hover:bg-ink hover:text-white transition-colors"
+          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-muted text-secondary-foreground hover:bg-brand hover:text-white transition-colors"
         >
           <X className="size-4" />
         </button>
 
-        <h2 className="font-display text-[32px] leading-none font-normal text-ink">Start a New Booking</h2>
+        <h2 className="font-display text-[25px] leading-none font-medium text-ink">Start a New Booking</h2>
         <p className="mt-1 text-[13px] text-secondary-foreground">
           Choose what you want to book for your next corporate business trip:
         </p>
@@ -2585,9 +2582,9 @@ function NewBookingModal({
         <div className="mt-5 space-y-3">
           <button
             onClick={onSelectFlight}
-            className="group flex w-full items-center gap-4 rounded-xl border border-border p-4 text-left transition-all hover:border-ink hover:bg-lime-50 hover:shadow-sm"
+            className="group flex w-full items-center gap-4 rounded-xl border border-border p-4 text-left transition-all hover:border-brand hover:bg-lime-50 hover:shadow-sm"
           >
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-ink text-lime-400">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand text-lime-400">
               <Plane className="size-5 -rotate-45" />
             </div>
             <div className="flex-1">
@@ -2603,9 +2600,9 @@ function NewBookingModal({
 
           <button
             onClick={onSelectHotel}
-            className="group flex w-full items-center gap-4 rounded-xl border border-border p-4 text-left transition-all hover:border-ink hover:bg-lime-50 hover:shadow-sm"
+            className="group flex w-full items-center gap-4 rounded-xl border border-border p-4 text-left transition-all hover:border-brand hover:bg-lime-50 hover:shadow-sm"
           >
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-ink text-lime-400">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand text-lime-400">
               <Hotel className="size-5" />
             </div>
             <div className="flex-1">

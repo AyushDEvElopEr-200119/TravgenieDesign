@@ -95,18 +95,17 @@ export function MyProfilePage() {
         {/* Header Title & Edit Profile Button */}
         <div className="flex flex-col gap-5 pt-4 pb-7 sm:flex-row sm:items-end sm:justify-between animate-in fade-in slide-in-from-top-3 duration-400">
           <div>
-            <p className="eyebrow mb-3 inline-flex items-center gap-2 text-secondary-foreground"><span className="size-1.5 rounded-full bg-lime-500" /> Account</p>
-            <h1 className="font-display text-[56px] leading-[0.92] tracking-[-0.03em] text-ink">
-              My <em className="text-muted-foreground">Profile</em>
+            <h1 className="font-display text-[24px] leading-tight text-ink sm:text-[26px]">
+              My <em className="text-ink">Profile</em>
             </h1>
-            <p className="mt-3 text-[15px] text-secondary-foreground">
+            <p className="mt-1 text-[14px] text-secondary-foreground">
               Manage your personal information and travel preferences.
             </p>
           </div>
 
           <button
             onClick={() => setIsEditProfileOpen(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[14px] sm:text-[14.5px] font-semibold text-white shadow-sm transition-all duration-200 hover:bg-ink-3 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-98 cursor-pointer self-start sm:self-auto"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-2.5 text-[14px] sm:text-[14.5px] font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-2 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-98 cursor-pointer self-start sm:self-auto"
           >
             <Pencil className="size-4" />
             <span>Edit Profile</span>
@@ -116,14 +115,14 @@ export function MyProfilePage() {
         {/* 4-Card 2x2 Grid */}
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
           {/* Card 1: Profile Summary (Top-Left) */}
-          <div className="rounded-[24px] bg-ink p-6 text-white sm:p-7 animate-in fade-in slide-in-from-bottom-3 duration-400 [&_.text-ink]:text-white [&_.text-secondary-foreground]:text-white/55 [&_.border-dashed]:border-white/15">
+          <div className="rounded-[16px] bg-brand p-6 text-white sm:p-7 animate-in fade-in slide-in-from-bottom-3 duration-400 [&_.text-ink]:text-white [&_.text-secondary-foreground]:text-white/55 [&_.border-dashed]:border-white/15">
             {/* Top Avatar & Name Info */}
             <div className="flex items-center gap-4 sm:gap-5 pb-6 border-b border-dashed">
-              <span className="flex size-18 shrink-0 items-center justify-center rounded-[22px] bg-lime-400 text-[24px] font-extrabold text-ink">
+              <span className="flex size-18 shrink-0 items-center justify-center rounded-[14px] bg-lime-400 text-[24px] font-extrabold text-ink">
                 {profile.initials}
               </span>
               <div>
-                <h2 className="font-display text-[34px] leading-none text-ink">
+                <h2 className="font-display text-[26px] leading-none text-ink">
                   {profile.name}
                 </h2>
                 <div className="flex items-center gap-2.5 mt-1">
@@ -163,18 +162,18 @@ export function MyProfilePage() {
           </div>
 
           {/* Card 2: Travel Preferences (Top-Right) */}
-          <div className="rounded-[24px] border border-border bg-white p-6 sm:p-7 animate-in fade-in slide-in-from-bottom-3 duration-400 delay-100">
+          <div className="rounded-[16px] border border-border bg-white p-6 sm:p-7 animate-in fade-in slide-in-from-bottom-3 duration-400 delay-100">
             {/* Header */}
             <div className="flex items-center justify-between pb-4">
               <div className="flex items-center gap-2.5">
                 <Plane className="size-5 text-ink -rotate-45" />
-                <h2 className="font-display text-[28px] leading-none text-ink">
+                <h2 className="font-display text-[22px] leading-none text-ink">
                   Travel Preferences
                 </h2>
               </div>
               <button
                 onClick={() => setIsEditPreferencesOpen(true)}
-                className="rounded-full border border-border px-3.5 py-1.5 text-[12.5px] font-bold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white cursor-pointer"
+                className="rounded-full border border-border px-3.5 py-1.5 text-[12.5px] font-bold text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white cursor-pointer"
               >
                 Edit
               </button>
@@ -206,18 +205,18 @@ export function MyProfilePage() {
           </div>
 
           {/* Card 3: Notification Preferences (Bottom-Left) */}
-          <div className="rounded-[24px] border border-border bg-white p-6 sm:p-7 animate-in fade-in slide-in-from-bottom-3 duration-400 delay-200">
+          <div className="rounded-[16px] border border-border bg-white p-6 sm:p-7 animate-in fade-in slide-in-from-bottom-3 duration-400 delay-200">
             {/* Header */}
             <div className="flex items-center justify-between pb-4">
               <div className="flex items-center gap-2.5">
                 <Bell className="size-5 text-ink" />
-                <h2 className="font-display text-[28px] leading-none text-ink">
+                <h2 className="font-display text-[22px] leading-none text-ink">
                   Notification Preferences
                 </h2>
               </div>
               <button
                 onClick={() => showToast("Click individual toggles to update preferences")}
-                className="rounded-full border border-border px-3.5 py-1.5 text-[12.5px] font-bold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white cursor-pointer"
+                className="rounded-full border border-border px-3.5 py-1.5 text-[12.5px] font-bold text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white cursor-pointer"
               >
                 Edit
               </button>
@@ -276,19 +275,19 @@ export function MyProfilePage() {
           </div>
 
           {/* Card 4: Security & Login (Bottom-Right) */}
-          <div className="rounded-[24px] border border-border bg-white p-6 sm:p-7 animate-in fade-in slide-in-from-bottom-3 duration-400 delay-300 flex flex-col justify-between">
+          <div className="rounded-[16px] border border-border bg-white p-6 sm:p-7 animate-in fade-in slide-in-from-bottom-3 duration-400 delay-300 flex flex-col justify-between">
             <div>
               {/* Header */}
               <div className="flex items-center justify-between pb-4">
                 <div className="flex items-center gap-2.5">
                   <Lock className="size-5 text-lime-700" />
-                  <h2 className="font-display text-[28px] leading-none text-ink">
+                  <h2 className="font-display text-[22px] leading-none text-ink">
                     Security & Login
                   </h2>
                 </div>
                 <button
                   onClick={() => setIsManageSessionsOpen(true)}
-                  className="rounded-full border border-border px-3.5 py-1.5 text-[12.5px] font-bold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white cursor-pointer"
+                  className="rounded-full border border-border px-3.5 py-1.5 text-[12.5px] font-bold text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white cursor-pointer"
                 >
                   Edit
                 </button>
@@ -322,7 +321,7 @@ export function MyProfilePage() {
             <div className="mt-4 flex justify-end">
               <button
                 onClick={() => setIsManageSessionsOpen(true)}
-                className="rounded-full bg-ink px-5 py-2 text-[13px] font-semibold text-white transition-all duration-200 hover:bg-ink-3 active:scale-97 cursor-pointer"
+                className="rounded-full bg-brand px-5 py-2 text-[13px] font-semibold text-white transition-all duration-200 hover:bg-brand-2 active:scale-97 cursor-pointer"
               >
                 Manage Sessions
               </button>
@@ -370,7 +369,7 @@ export function MyProfilePage() {
 
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-full bg-ink px-4 py-3 text-[13.5px] font-semibold text-white shadow-xl animate-in slide-in-from-bottom-4 duration-200">
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-full bg-brand px-4 py-3 text-[13.5px] font-semibold text-white shadow-xl animate-in slide-in-from-bottom-4 duration-200">
           <CheckCircle2 className="size-4 text-lime-400" />
           <span>{toastMessage}</span>
         </div>
@@ -389,7 +388,7 @@ function Switch({ checked, onChange }: { checked: boolean; onChange: () => void 
       onClick={onChange}
       className={cn(
         "relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none",
-        checked ? "bg-ink" : "bg-muted",
+        checked ? "bg-brand" : "bg-muted",
       )}
     >
       <span
@@ -422,15 +421,15 @@ function EditProfileModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg rounded-[24px] bg-white p-6 sm:p-7 shadow-2xl border border-border animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-lg rounded-[16px] bg-white p-6 sm:p-7 shadow-2xl border border-border animate-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-muted text-secondary-foreground hover:bg-ink hover:text-white transition-colors"
+          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-muted text-secondary-foreground hover:bg-brand hover:text-white transition-colors"
         >
           <X className="size-4" />
         </button>
 
-        <h3 className="font-display text-[32px] leading-none font-normal text-ink">Edit Profile Details</h3>
+        <h3 className="font-display text-[25px] leading-none font-medium text-ink">Edit Profile Details</h3>
         <p className="mt-1 text-[13px] text-secondary-foreground">Update your personal and contact information.</p>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4 text-[13.5px]">
@@ -441,7 +440,7 @@ function EditProfileModal({
               required
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-ink focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
+              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
             />
           </div>
 
@@ -452,7 +451,7 @@ function EditProfileModal({
                 type="text"
                 value={formData.department}
                 onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-ink focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
+                className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
               />
             </div>
             <div>
@@ -461,7 +460,7 @@ function EditProfileModal({
                 type="text"
                 value={formData.designation}
                 onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
-                className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-ink focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
+                className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
               />
             </div>
           </div>
@@ -473,7 +472,7 @@ function EditProfileModal({
               required
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-ink focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
+              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
             />
           </div>
 
@@ -483,7 +482,7 @@ function EditProfileModal({
               type="tel"
               value={formData.phone}
               onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-ink focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
+              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
             />
           </div>
 
@@ -491,13 +490,13 @@ function EditProfileModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-full border border-border bg-white py-2.5 font-semibold text-ink hover:border-ink transition-colors"
+              className="flex-1 rounded-full border border-border bg-white py-2.5 font-semibold text-ink hover:border-brand transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="flex-1 rounded-full bg-ink py-2.5 font-semibold text-white shadow-xs hover:bg-ink transition-colors"
+              className="flex-1 rounded-full bg-brand py-2.5 font-semibold text-white shadow-xs hover:bg-brand transition-colors"
             >
               Save Changes
             </button>
@@ -527,15 +526,15 @@ function EditPreferencesModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg rounded-[24px] bg-white p-6 sm:p-7 shadow-2xl border border-border animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-lg rounded-[16px] bg-white p-6 sm:p-7 shadow-2xl border border-border animate-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-muted text-secondary-foreground hover:bg-ink hover:text-white transition-colors"
+          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-muted text-secondary-foreground hover:bg-brand hover:text-white transition-colors"
         >
           <X className="size-4" />
         </button>
 
-        <h3 className="font-display text-[32px] leading-none font-normal text-ink">Edit Travel Preferences</h3>
+        <h3 className="font-display text-[25px] leading-none font-medium text-ink">Edit Travel Preferences</h3>
         <p className="mt-1 text-[13px] text-secondary-foreground">Update your seating, meal, and airline priorities.</p>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4 text-[13.5px]">
@@ -544,7 +543,7 @@ function EditPreferencesModal({
             <select
               value={formData.cabinClass}
               onChange={(e) => setFormData({ ...formData, cabinClass: e.target.value })}
-              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-ink focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
+              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
             >
               <option value="Economy">Economy</option>
               <option value="Premium Economy">Premium Economy</option>
@@ -557,7 +556,7 @@ function EditPreferencesModal({
             <select
               value={formData.seat}
               onChange={(e) => setFormData({ ...formData, seat: e.target.value })}
-              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-ink focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
+              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
             >
               <option value="Aisle">Aisle</option>
               <option value="Window">Window</option>
@@ -570,7 +569,7 @@ function EditPreferencesModal({
             <select
               value={formData.meal}
               onChange={(e) => setFormData({ ...formData, meal: e.target.value })}
-              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-ink focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
+              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
             >
               <option value="Regular">Regular</option>
               <option value="Vegetarian">Vegetarian</option>
@@ -587,7 +586,7 @@ function EditPreferencesModal({
               placeholder="e.g. EK 123456789"
               value={formData.frequentFlyer === "Not Added" ? "" : formData.frequentFlyer}
               onChange={(e) => setFormData({ ...formData, frequentFlyer: e.target.value || "Not Added" })}
-              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-ink focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
+              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-ink outline-none focus:border-brand focus:bg-white focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
             />
           </div>
 
@@ -595,13 +594,13 @@ function EditPreferencesModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 rounded-full border border-border bg-white py-2.5 font-semibold text-ink hover:border-ink transition-colors"
+              className="flex-1 rounded-full border border-border bg-white py-2.5 font-semibold text-ink hover:border-brand transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="flex-1 rounded-full bg-ink py-2.5 font-semibold text-white shadow-xs hover:bg-ink transition-colors"
+              className="flex-1 rounded-full bg-brand py-2.5 font-semibold text-white shadow-xs hover:bg-brand transition-colors"
             >
               Save Preferences
             </button>
@@ -622,15 +621,15 @@ function ManageSessionsModal({
 }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-[24px] bg-white p-6 sm:p-7 shadow-2xl border border-border animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-md rounded-[16px] bg-white p-6 sm:p-7 shadow-2xl border border-border animate-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-muted text-secondary-foreground hover:bg-ink hover:text-white transition-colors"
+          className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-muted text-secondary-foreground hover:bg-brand hover:text-white transition-colors"
         >
           <X className="size-4" />
         </button>
 
-        <h3 className="font-display text-[32px] leading-none font-normal text-ink">Active Device Sessions</h3>
+        <h3 className="font-display text-[25px] leading-none font-medium text-ink">Active Device Sessions</h3>
         <p className="mt-1 text-[13px] text-secondary-foreground">Manage where your corporate account is currently signed in.</p>
 
         <div className="mt-5 space-y-3">
@@ -652,13 +651,13 @@ function ManageSessionsModal({
         <div className="mt-6 pt-3 flex gap-3">
           <button
             onClick={onClose}
-            className="flex-1 rounded-full border border-border bg-white py-2.5 font-semibold text-ink hover:border-ink transition-colors text-[13.5px]"
+            className="flex-1 rounded-full border border-border bg-white py-2.5 font-semibold text-ink hover:border-brand transition-colors text-[13.5px]"
           >
             Close
           </button>
           <button
             onClick={onTerminateOthers}
-            className="flex-1 rounded-full bg-ink py-2.5 font-semibold text-white shadow-xs hover:bg-ink transition-colors text-[13.5px]"
+            className="flex-1 rounded-full bg-brand py-2.5 font-semibold text-white shadow-xs hover:bg-brand transition-colors text-[13.5px]"
           >
             Log Out Other Devices
           </button>

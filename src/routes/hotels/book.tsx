@@ -64,7 +64,7 @@ function HotelBookPage() {
 
   return (
     <AppShell active="hotels" service="hotel" user={{ initials: "AZ", name: "Azim" }}>
-      <PageHeader eyebrow="Hotel Booking" title={<>Rove Downtown <em className="text-muted-foreground">Dubai</em></>} />
+      <PageHeader eyebrow="Hotel Booking" title={<>Rove Downtown <em className="text-brand">Dubai</em></>} />
       <div className="pb-6">
         <Stepper
           current={1}
@@ -81,8 +81,8 @@ function HotelBookPage() {
           <div className="min-w-0 flex-1 space-y-5">
             <Card className="p-5">
               <div className="mb-4 flex items-center justify-between gap-3">
-                <h2 className="font-display text-[30px] leading-none tracking-[-0.01em]">Selected Hotel &amp; Room</h2>
-                <button className="rounded-full border border-border px-4 py-2 text-[13px] font-semibold text-ink transition-colors hover:border-ink">
+                <h2 className="font-display text-[24px] leading-none tracking-[-0.01em]">Selected Hotel &amp; Room</h2>
+                <button className="rounded-full border border-border px-4 py-2 text-[13px] font-semibold text-ink transition-colors hover:border-brand">
                   Change Hotel
                 </button>
               </div>
@@ -156,9 +156,9 @@ function HotelBookPage() {
             </Card>
 
             <Card className="p-5">
-              <h2 className="mb-4 font-display text-[30px] leading-none tracking-[-0.01em]">Traveller Details</h2>
+              <h2 className="mb-4 font-display text-[24px] leading-none tracking-[-0.01em]">Traveller Details</h2>
               <div className="rounded-2xl bg-surface p-5">
-                <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-ink px-3 py-1 text-[12.5px] font-bold text-white"><span className="size-1.5 rounded-full bg-lime-400" />Traveller 1 (Primary Traveller)</p>
+                <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-brand px-3 py-1 text-[12.5px] font-bold text-white"><span className="size-1.5 rounded-full bg-lime-400" />Traveller 1 (Primary Traveller)</p>
 
                 <div className="grid gap-4 sm:grid-cols-[110px_1fr_1fr]">
                   <Field label="Title">
@@ -257,8 +257,8 @@ function HotelBookPage() {
           </div>
 
           <div className="w-full shrink-0 space-y-5 xl:sticky xl:top-24 xl:h-fit xl:w-[380px]">
-            <Card className="border-ink bg-ink p-6 text-white">
-              <h2 className="font-display text-[30px] leading-none tracking-[-0.01em]">Booking Summary</h2>
+            <Card className="border-brand bg-brand p-6 text-white">
+              <h2 className="font-display text-[24px] leading-none tracking-[-0.01em]">Booking Summary</h2>
               <div className="mt-4 flex gap-3">
                 <img
                   src={rove.image}
@@ -322,7 +322,7 @@ function HotelBookPage() {
             </Card>
 
             <Card className="p-5">
-              <h2 className="font-display text-[30px] leading-none tracking-[-0.01em]">Payment Method</h2>
+              <h2 className="font-display text-[24px] leading-none tracking-[-0.01em]">Payment Method</h2>
               <div role="radiogroup" aria-label="Payment method" className="mt-4 space-y-1.5">
                 {[
                   ["card", "Personal Card"],

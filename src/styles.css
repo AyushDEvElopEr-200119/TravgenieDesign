@@ -3,23 +3,26 @@
 @import "tw-animate-css";
 
 /*
- * TravGenie — "Atlas" design system.
- * Ink + genie gold on a cool paper canvas. Manrope for UI, Instrument Serif for display.
- * Legacy token names (gold-*, navy) are kept as aliases onto the new palette so
- * any remaining usage stays on-system.
+ * TravGenie — "Horizon" design system (light).
+ * Warm white canvas, deep-navy primary ("brand") and genie-gold accent.
+ * DM Sans for UI, Outfit for display. Legacy token names are mapped onto the
+ * new palette so every screen stays on-system:
+ *   lime-*  -> genie-gold accent scale
+ *   ink     -> near-black text colour
+ *   brand   -> deep-navy primary fills; brand-50..200 are gold tints for selection
  */
 
 @theme inline {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "DM Sans", ui-sans-serif, sans-serif;
+  --font-serif: "Outfit", "DM Sans", ui-sans-serif, sans-serif;
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-2xl: 24px;
-  --radius-3xl: 32px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-3xl: 18px;
 
   --color-background: var(--canvas);
   --color-canvas: var(--canvas);
@@ -39,6 +42,11 @@
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
   --color-ink-3: var(--ink-3);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
   --color-lime: var(--lime-400);
   --color-lime-50: var(--lime-50);
   --color-lime-100: var(--lime-100);
@@ -50,6 +58,8 @@
   --color-lime-800: var(--lime-800);
   --color-cobalt: var(--cobalt);
   --color-cobalt-50: var(--cobalt-50);
+  --color-coral: var(--coral);
+  --color-coral-50: var(--coral-50);
 
   /* legacy aliases */
   --color-navy: var(--ink);
@@ -64,10 +74,10 @@
   --color-gold-100: var(--lime-100);
   --color-gold-50: var(--lime-50);
 
-  --color-primary: var(--ink);
+  --color-primary: var(--brand);
   --color-primary-foreground: oklch(1 0 0);
-  --color-accent: var(--lime-100);
-  --color-accent-foreground: var(--lime-800);
+  --color-accent: var(--brand-50);
+  --color-accent-foreground: var(--brand);
 
   --color-success: var(--success);
   --color-success-bg: var(--success-bg);
@@ -77,54 +87,62 @@
   --color-danger-bg: var(--danger-bg);
   --color-destructive: var(--danger);
   --color-destructive-foreground: oklch(1 0 0);
-  --color-link: var(--cobalt);
-  --color-chart-blue: var(--cobalt);
-  --color-chart-gold: var(--ink);
+  --color-link: var(--brand);
+  --color-chart-blue: var(--brand);
+  --color-chart-gold: var(--lime-400);
   --color-hold: var(--hold);
   --color-chip: var(--muted);
   --color-input: var(--border);
-  --color-ring: var(--ink);
+  --color-ring: var(--brand);
 }
 
 :root {
-  --canvas: #f2f3ef;
+  --canvas: #f7f7f4;
   --card: #ffffff;
-  --surface: #f7f8f5;
-  --muted: #eceee8;
-  --border: #e2e5dd;
-  --divider: #eaece6;
+  --surface: #f4f3ef;
+  --muted: #ecebe6;
+  --border: #e6e4dd;
+  --divider: #ecebe6;
 
-  --ink: #121418;
-  --ink-2: #1c1f25;
-  --ink-3: #2a2e36;
-  --text-secondary: #575d68;
-  --muted-foreground: #8b919b;
+  --ink: #141414;
+  --ink-2: #1f1f1f;
+  --ink-3: #2e2e2e;
+  --text-secondary: #57544d;
+  --muted-foreground: #8f8b82;
 
-  --lime-50: #fdf8ec;
-  --lime-100: #faefd2;
-  --lime-200: #f5dfa6;
-  --lime-300: #f0cd78;
-  --lime-400: #e8b44a;
-  --lime-500: #cf982e;
-  --lime-700: #7a5410;
-  --lime-800: #5a3d0a;
+  --brand: #14213d;
+  --brand-2: #0b1530;
+  --brand-50: #fbf6ea;
+  --brand-100: #f5e8c8;
+  --brand-200: #e6cc8e;
 
-  --cobalt: #3b63f3;
-  --cobalt-50: #ecf0fe;
+  --lime-50: #fbf6ea;
+  --lime-100: #f6eacf;
+  --lime-200: #edd6a3;
+  --lime-300: #e0bb6e;
+  --lime-400: #c9963b;
+  --lime-500: #a97c28;
+  --lime-700: #7a5714;
+  --lime-800: #573e0d;
 
-  --success: #16a35a;
-  --success-bg: #e5f6ec;
-  --success-text: #0f7a43;
-  --warning: #e07b0c;
-  --warning-bg: #fdf1e1;
-  --danger: #e2483d;
-  --danger-bg: #fde9e7;
-  --hold: #8b919b;
-  --row-hover: #f7f8f4;
+  --cobalt: #c9963b;
+  --cobalt-50: #fbf6ea;
+  --coral: #f2694b;
+  --coral-50: #fef0ec;
 
-  --shadow-card: 0 1px 0 rgba(18, 20, 24, 0.03);
-  --shadow-card-hover: 0 18px 40px -18px rgba(18, 20, 24, 0.25);
-  --shadow-float: 0 24px 60px -24px rgba(18, 20, 24, 0.35);
+  --success: #12a35e;
+  --success-bg: #e4f7ed;
+  --success-text: #0b7a45;
+  --warning: #d9730d;
+  --warning-bg: #fdf2e3;
+  --danger: #e0443a;
+  --danger-bg: #fdeae8;
+  --hold: #8f8b82;
+  --row-hover: #f8f7f3;
+
+  --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.04), 0 2px 10px -4px rgba(20, 20, 20, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(20, 20, 20, 0.04), 0 16px 32px -14px rgba(20, 20, 20, 0.18);
+  --shadow-float: 0 2px 6px rgba(20, 20, 20, 0.05), 0 24px 56px -20px rgba(20, 20, 20, 0.22);
   --shadow-gold: none;
 }
 
@@ -150,8 +168,15 @@
   }
 
   ::selection {
-    background: var(--lime-300);
+    background: var(--brand-100);
     color: var(--ink);
+  }
+
+  /* Display emphasis: a coloured word instead of italics. */
+  .font-display em,
+  h1 em,
+  h2 em {
+    font-style: normal;
   }
 
   ::-webkit-scrollbar {
@@ -159,39 +184,44 @@
     height: 6px;
   }
   ::-webkit-scrollbar-thumb {
-    background: #c9cdc4;
+    background: #d3d0c7;
     border-radius: 999px;
   }
 }
 
 @utility font-display {
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 @utility card-surface {
   background: var(--color-card);
   border: 1px solid var(--color-border);
-  border-radius: 20px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
 }
 
 @utility card-hover {
+  box-shadow: var(--shadow-card);
   transition:
     transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 200ms ease;
   &:hover {
-    border-color: #cfd3c9;
+    border-color: var(--brand-200);
+    box-shadow: var(--shadow-card-hover);
   }
 }
 
 @utility lift {
   transition:
     transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease;
   &:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+    border-color: var(--brand-200);
     box-shadow: var(--shadow-card-hover);
   }
 }
@@ -209,7 +239,7 @@
 }
 
 @utility bg-gradient-gold {
-  background-color: var(--ink);
+  background-color: var(--brand);
 }
 
 @utility bg-gradient-gold-soft {
@@ -217,25 +247,33 @@
 }
 
 @utility bg-gradient-navy {
-  background-color: var(--ink);
+  background-color: var(--brand);
+}
+
+/* Soft sky wash used behind page heroes. */
+@utility bg-horizon {
+  background:
+    radial-gradient(55% 90% at 100% 0%, rgba(201, 150, 59, 0.16), transparent 60%),
+    radial-gradient(65% 100% at 0% 0%, rgba(20, 20, 20, 0.035), transparent 60%),
+    var(--card);
 }
 
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 @utility bg-dots {
-  background-image: radial-gradient(rgba(18, 20, 24, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(20, 20, 20, 0.09) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
 @utility eyebrow {
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 

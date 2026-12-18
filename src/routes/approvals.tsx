@@ -276,24 +276,24 @@ function ApprovalsPage() {
       {/* header */}
       <header className="flex flex-wrap items-end justify-between gap-5 pt-2 fade-up">
         <div>
-          <p className="eyebrow inline-flex items-center gap-2 text-secondary-foreground">
+          <p className="mb-1.5 inline-flex items-center gap-2 rounded-md bg-warning-bg px-2 py-0.5 text-[12px] font-semibold text-warning">
             <span className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-warning opacity-60" />
               <span className="relative inline-flex size-2 rounded-full bg-warning" />
             </span>
             {counts.pending} waiting on you
           </p>
-          <h1 className="mt-2 font-display text-[60px] leading-[0.9] tracking-[-0.03em] text-ink sm:text-[76px]">
-            Approvals<span className="text-lime-500">.</span>
+          <h1 className="font-display text-[24px] leading-tight text-ink sm:text-[26px]">
+            Approvals
           </h1>
-          <p className="mt-3 text-[14px] text-secondary-foreground">
+          <p className="mt-1 text-[14px] text-secondary-foreground">
             Review and act on out-of-policy travel requests from your team.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/policies"
-            className="flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-[13px] font-bold transition-colors hover:border-ink"
+            className="flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-[13px] font-bold transition-colors hover:border-brand"
           >
             <ShieldCheck className="size-4" /> Approval rules
           </Link>
@@ -306,7 +306,7 @@ function ApprovalsPage() {
                 "Auto-approved: within 15% tolerance.",
               )
             }
-            className="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[13px] font-bold text-white transition-colors hover:bg-ink-3 disabled:opacity-40"
+            className="flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-[13px] font-bold text-white transition-colors hover:bg-brand-2 disabled:opacity-40"
           >
             <CheckCheck className="size-4 text-lime-400" /> Approve all within 15%
           </button>
@@ -325,8 +325,8 @@ function ApprovalsPage() {
           <div
             key={k.label}
             className={cn(
-              "group flex flex-col gap-3 rounded-[22px] border p-4 fade-up lift",
-              k.featured ? "col-span-2 border-ink bg-ink text-white lg:col-span-1" : "border-border bg-card",
+              "group flex flex-col gap-3 rounded-[14px] border p-4 fade-up lift",
+              k.featured ? "col-span-2 border-brand bg-brand text-white lg:col-span-1" : "border-border bg-card",
             )}
             style={enter(i)}
           >
@@ -356,7 +356,7 @@ function ApprovalsPage() {
       <div className="mt-6 grid gap-5 lg:grid-cols-12">
         {/* queue */}
         <section className="min-w-0 lg:col-span-8">
-          <div className="z-20 rounded-[24px] lg:sticky lg:top-[76px] border border-border bg-card/95 p-3 backdrop-blur">
+          <div className="z-20 rounded-[16px] lg:sticky lg:top-[76px] border border-border bg-card/95 p-3 backdrop-blur">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full bg-muted p-1">
                 {(["pending", "approved", "rejected", "all"] as const).map((t) => (
@@ -368,7 +368,7 @@ function ApprovalsPage() {
                     }}
                     className={cn(
                       "flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-[13px] font-bold capitalize transition-colors",
-                      tab === t ? "bg-ink text-white" : "text-secondary-foreground hover:text-ink",
+                      tab === t ? "bg-brand text-white" : "text-secondary-foreground hover:text-ink",
                     )}
                   >
                     {t}
@@ -406,12 +406,12 @@ function ApprovalsPage() {
                     type="checkbox"
                     checked={allSelected}
                     onChange={() => setSelected(allSelected ? [] : pendingVisible.map((r) => r.id))}
-                    className="size-4 accent-[#121418]"
+                    className="size-4 accent-[#14213D]"
                   />
                   Select all
                 </label>
               ) : null}
-              <label className="flex h-10 min-w-[200px] flex-1 items-center gap-2 rounded-full border border-border bg-surface px-4 transition-colors focus-within:border-ink">
+              <label className="flex h-10 min-w-[200px] flex-1 items-center gap-2 rounded-full border border-border bg-surface px-4 transition-colors focus-within:border-brand">
                 <Search className="size-4 text-muted-foreground" />
                 <input
                   value={query}
@@ -422,7 +422,7 @@ function ApprovalsPage() {
               </label>
             </div>
             {selected.length > 0 ? (
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-ink px-4 py-2.5 text-white animate-in fade-in slide-in-from-top-1">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-brand px-4 py-2.5 text-white animate-in fade-in slide-in-from-top-1">
                 <span className="text-[13px] font-bold">{selected.length} selected</span>
                 <span className="flex gap-2">
                   <button
@@ -443,11 +443,11 @@ function ApprovalsPage() {
           </div>
 
           {visible.length === 0 ? (
-            <div className="mt-4 flex flex-col items-center gap-3 rounded-[24px] border border-dashed border-border bg-card px-6 py-16 text-center">
+            <div className="mt-4 flex flex-col items-center gap-3 rounded-[16px] border border-dashed border-border bg-card px-6 py-16 text-center">
               <span className="flex size-14 items-center justify-center rounded-2xl bg-lime-400">
                 <CheckCheck className="size-6" />
               </span>
-              <p className="font-display text-[30px] leading-none">All caught up</p>
+              <p className="font-display text-[24px] leading-none">All caught up</p>
               <p className="text-[13px] text-secondary-foreground">No requests match this view.</p>
             </div>
           ) : (
@@ -499,7 +499,7 @@ function ApprovalsPage() {
       ) : null}
 
       {toast ? (
-        <div className="fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-2xl bg-ink px-5 py-3.5 text-white shadow-float animate-in slide-in-from-bottom-5 duration-300">
+        <div className="fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-2xl bg-brand px-5 py-3.5 text-white shadow-float animate-in slide-in-from-bottom-5 duration-300">
           <CircleCheckBig className="size-4 text-lime-400" />
           <span className="text-[13.5px] font-medium">{toast}</span>
         </div>
@@ -537,8 +537,8 @@ function RequestCard({
   return (
     <li
       className={cn(
-        "overflow-hidden rounded-[24px] border bg-card transition-all duration-300 fade-up",
-        selected ? "border-ink ring-2 ring-lime-400" : "border-border hover:border-ink/20",
+        "overflow-hidden rounded-[16px] border bg-card transition-all duration-300 fade-up",
+        selected ? "border-brand ring-2 ring-lime-400" : "border-border hover:border-ink/20",
         !pending && "opacity-90",
       )}
       style={enter(index)}
@@ -550,13 +550,13 @@ function RequestCard({
             aria-label={`Select ${r.id}`}
             checked={selected}
             onChange={onToggleSelect}
-            className="mt-3 size-4 shrink-0 accent-[#121418]"
+            className="mt-3 size-4 shrink-0 accent-[#14213D]"
           />
         ) : null}
         <span
           className={cn(
             "flex size-11 shrink-0 items-center justify-center rounded-2xl text-[12.5px] font-extrabold",
-            pending ? "bg-ink text-lime-400" : "bg-muted text-ink",
+            pending ? "bg-brand text-lime-400" : "bg-muted text-ink",
           )}
         >
           {r.initials}
@@ -620,7 +620,7 @@ function RequestCard({
               <button
                 onClick={() => onApprove(comment)}
                 aria-label={`Approve ${r.id}`}
-                className="flex h-9 flex-1 items-center justify-center gap-1 rounded-full bg-ink px-3 text-[12.5px] font-bold text-white transition-colors hover:bg-ink-3"
+                className="flex h-9 flex-1 items-center justify-center gap-1 rounded-full bg-brand px-3 text-[12.5px] font-bold text-white transition-colors hover:bg-brand-2"
               >
                 <Check className="size-3.5 text-lime-400" strokeWidth={3} /> Approve
               </button>
@@ -665,7 +665,7 @@ function RequestCard({
                 <p className="eyebrow text-[10px] text-muted-foreground">Cost vs. policy cap</p>
                 <div className="mt-2 rounded-2xl bg-card p-3">
                   <span className="relative block h-2.5 overflow-hidden rounded-full bg-danger-bg">
-                    <span className="absolute inset-y-0 left-0 rounded-full bg-ink" style={{ width: `${pct}%` }} />
+                    <span className="absolute inset-y-0 left-0 rounded-full bg-brand" style={{ width: `${pct}%` }} />
                   </span>
                   <div className="mt-2 flex justify-between text-[11.5px] font-bold">
                     <span>Cap {usd(r.cap)}</span>
@@ -713,7 +713,7 @@ function RequestCard({
               {pending ? (
                 <label className="block">
                   <span className="eyebrow text-[10px] text-muted-foreground">Comment (optional)</span>
-                  <span className="mt-1.5 flex items-center gap-2 rounded-2xl border border-border bg-card px-3 py-2 focus-within:border-ink">
+                  <span className="mt-1.5 flex items-center gap-2 rounded-2xl border border-border bg-card px-3 py-2 focus-within:border-brand">
                     <MessageSquare className="size-4 text-muted-foreground" />
                     <input
                       value={comment}
@@ -750,11 +750,11 @@ function RejectDialog({
   const presets = ["Choose an economy fare", "Pick a preferred hotel", "Book within the fare cap", "Not business critical"];
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-4 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="w-full max-w-md rounded-[28px] bg-card p-6 shadow-float animate-in zoom-in-95 duration-200">
+      <div className="w-full max-w-md rounded-[18px] bg-card p-6 shadow-float animate-in zoom-in-95 duration-200">
         <span className="flex size-12 items-center justify-center rounded-2xl bg-danger-bg text-destructive">
           <XCircle className="size-6" />
         </span>
-        <h2 className="mt-4 font-display text-[34px] leading-none">
+        <h2 className="mt-4 font-display text-[26px] leading-none">
           Reject {count} request{count > 1 ? "s" : ""}?
         </h2>
         <p className="mt-1.5 text-[13px] text-secondary-foreground">The traveller will see your reason and can rebook.</p>
@@ -765,7 +765,7 @@ function RejectDialog({
               onClick={() => setNote(p)}
               className={cn(
                 "rounded-full border px-3 py-1.5 text-[12px] font-bold transition-colors",
-                note === p ? "border-ink bg-ink text-white" : "border-border hover:border-ink",
+                note === p ? "border-brand bg-brand text-white" : "border-border hover:border-brand",
               )}
             >
               {p}
@@ -777,12 +777,12 @@ function RejectDialog({
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Reason for rejection (required)"
-          className="mt-3 w-full rounded-2xl border border-border bg-surface p-3 text-[13px] outline-none focus:border-ink"
+          className="mt-3 w-full rounded-2xl border border-border bg-surface p-3 text-[13px] outline-none focus:border-brand"
         />
         <div className="mt-4 flex gap-2">
           <button
             onClick={onCancel}
-            className="h-11 flex-1 rounded-full border border-border text-[13px] font-bold transition-colors hover:border-ink"
+            className="h-11 flex-1 rounded-full border border-border text-[13px] font-bold transition-colors hover:border-brand"
           >
             Cancel
           </button>
@@ -815,7 +815,7 @@ function RailCard({
   action?: ReactNode;
 }) {
   return (
-    <section className={cn("rounded-[24px] p-5 fade-up", dark ? "bg-ink text-white" : "border border-border bg-card")}>
+    <section className={cn("rounded-[16px] p-5 fade-up", dark ? "bg-brand text-white" : "border border-border bg-card")}>
       <div className="mb-4 flex items-center justify-between gap-2">
         <h3 className="flex items-center gap-2 text-[15px] font-extrabold tracking-[-0.02em]">
           <span
@@ -849,7 +849,7 @@ function SlaCard({ pending, urgent }: { pending: number; urgent: number }) {
               cy="50"
               r="40"
               fill="none"
-              stroke="#E8B44A"
+              stroke="#E0B865"
               strokeWidth="10"
               strokeLinecap="round"
               strokeDasharray={`${(onTime / 100) * C} ${C}`}
@@ -899,7 +899,7 @@ function DelegationCard({ onChange }: { onChange: (msg: string) => void }) {
             setOn(!on);
             onChange(on ? "Delegation turned off." : `Approvals delegated to ${to} until 20 Nov.`);
           }}
-          className={cn("relative h-6 w-11 rounded-full transition-colors", on ? "bg-ink" : "bg-muted")}
+          className={cn("relative h-6 w-11 rounded-full transition-colors", on ? "bg-brand" : "bg-muted")}
         >
           <span
             className={cn(
@@ -919,7 +919,7 @@ function DelegationCard({ onChange }: { onChange: (msg: string) => void }) {
           <select
             value={to}
             onChange={(e) => setTo(e.target.value)}
-            className="mt-1 h-10 w-full rounded-xl border border-border bg-surface px-3 text-[13px] font-semibold outline-none focus:border-ink"
+            className="mt-1 h-10 w-full rounded-xl border border-border bg-surface px-3 text-[13px] font-semibold outline-none focus:border-brand"
           >
             <option>Leena Thomas</option>
             <option>Ravi Menon</option>
@@ -953,7 +953,7 @@ function ChainCard() {
       action={
         <Link
           to="/policies"
-          className="flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11.5px] font-bold transition-colors hover:border-ink hover:bg-ink hover:text-white"
+          className="flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11.5px] font-bold transition-colors hover:border-brand hover:bg-brand hover:text-white"
         >
           Policy <ArrowUpRight className="size-3.5" />
         </Link>
@@ -1017,7 +1017,7 @@ function WeeklyCard() {
   const max = Math.max(...weekly.map((w) => w.approved));
 
   return (
-    <section className="flex flex-col rounded-[24px] border border-border bg-card p-5 fade-up lg:col-span-5">
+    <section className="flex flex-col rounded-[16px] border border-border bg-card p-5 fade-up lg:col-span-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-[15px] font-extrabold tracking-[-0.02em]">Decisions per week</h3>
@@ -1031,7 +1031,7 @@ function WeeklyCard() {
       <div className="mt-4 grid grid-cols-3 gap-2">
         <div className="rounded-2xl bg-surface p-3">
           <p className="flex items-center gap-1.5 text-[11px] font-bold text-secondary-foreground">
-            <span className="size-2 rounded-full bg-ink" /> Approved
+            <span className="size-2 rounded-full bg-brand" /> Approved
           </p>
           <p className="mt-1 text-[22px] leading-none font-extrabold tracking-[-0.03em]">{approved}</p>
         </div>
@@ -1041,7 +1041,7 @@ function WeeklyCard() {
           </p>
           <p className="mt-1 text-[22px] leading-none font-extrabold tracking-[-0.03em]">{rejected}</p>
         </div>
-        <div className="rounded-2xl bg-ink p-3 text-white">
+        <div className="rounded-2xl bg-brand p-3 text-white">
           <p className="text-[11px] font-bold text-white/55">{cur.week === weekly[weekly.length - 1]!.week ? "This week" : cur.week}</p>
           <p className="mt-1 text-[22px] leading-none font-extrabold tracking-[-0.03em]">
             {cur.approved}
@@ -1079,7 +1079,7 @@ function WeeklyCard() {
                   textAnchor="middle"
                   fontSize={10.5}
                   fontWeight={index === active ? 800 : 600}
-                  fill={index === active ? "#121418" : "#8B919B"}
+                  fill={index === active ? "#14213D" : "#8F8B82"}
                 >
                   {payload.value}
                 </text>
@@ -1087,10 +1087,10 @@ function WeeklyCard() {
               }}
             />
             <Tooltip cursor={false} content={() => null} />
-            <ReferenceLine y={0} stroke="#E2E5DD" strokeWidth={1.5} />
+            <ReferenceLine y={0} stroke="#E6E4DD" strokeWidth={1.5} />
             <Bar dataKey="approved" stackId="d" radius={[8, 8, 8, 8]} isAnimationActive={false}>
               {data.map((w, i) => (
-                <Cell key={w.week} fill={i === active ? "#121418" : "#D7DAD3"} />
+                <Cell key={w.week} fill={i === active ? "#14213D" : "#DEDCD5"} />
               ))}
               <LabelList
                 dataKey="approved"
@@ -1104,7 +1104,7 @@ function WeeklyCard() {
                       textAnchor="middle"
                       fontSize={11}
                       fontWeight={800}
-                      fill="#121418"
+                      fill="#14213D"
                     >
                       {String(value)}
                     </text>
@@ -1132,7 +1132,7 @@ function ReasonsCard() {
     { label: "Cabin upgrade", value: 13 },
   ];
   return (
-    <section className="rounded-[24px] border border-border bg-card p-5 fade-up lg:col-span-4">
+    <section className="rounded-[16px] border border-border bg-card p-5 fade-up lg:col-span-4">
       <h3 className="mb-4 text-[15px] font-extrabold tracking-[-0.02em]">Why approvals are needed</h3>
       <ul className="space-y-3">
         {reasons.map((r, i) => (
@@ -1142,7 +1142,7 @@ function ReasonsCard() {
               <span className="font-extrabold">{r.value}%</span>
             </div>
             <span className="block h-2 overflow-hidden rounded-full bg-muted">
-              <span className={cn("block h-full rounded-full", i === 0 ? "bg-lime-500" : "bg-ink")} style={{ width: `${r.value}%` }} />
+              <span className={cn("block h-full rounded-full", i === 0 ? "bg-lime-500" : "bg-brand")} style={{ width: `${r.value}%` }} />
             </span>
           </li>
         ))}
@@ -1159,7 +1159,7 @@ function TeamCard() {
     { name: "Management", requests: 2, rate: 100 },
   ];
   return (
-    <section className="rounded-[24px] border border-lime-400 bg-lime-400 p-5 fade-up lg:col-span-3">
+    <section className="rounded-[16px] border border-lime-400 bg-lime-400 p-5 fade-up lg:col-span-3">
       <h3 className="mb-4 text-[15px] font-extrabold tracking-[-0.02em] text-ink">Requests by team</h3>
       <ul className="space-y-2.5">
         {team.map((t) => (

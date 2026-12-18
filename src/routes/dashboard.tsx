@@ -90,11 +90,11 @@ export const Route = createFileRoute("/dashboard")({
 const kpiIcons = { plane: Plane, building: Building2, coins: Coins, hourglass: Hourglass };
 const updateIcons = { tag: Tag, doc: FileText, building: Building2 };
 
-const INK = "#121418";
-const COBALT = "#3B63F3";
-const LIME = "#E8B44A";
-const GRID = "#EAECE6";
-const TICK = "#8B919B";
+const INK = "#14213D";
+const COBALT = "#C9963B";
+const LIME = "#E0B865";
+const GRID = "#ECEBE6";
+const TICK = "#8F8B82";
 
 const usd = (n: number) => `USD ${n.toLocaleString()}`;
 
@@ -108,7 +108,7 @@ function ViewAllLink({ label = "View All", to }: { label?: string; to?: string }
     </>
   );
   const cls =
-    "group flex shrink-0 items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11.5px] font-bold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-white";
+    "group flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[12.5px] font-semibold text-brand transition-colors hover:bg-brand-50";
   return to ? (
     <Link to={to} search={{} as any} className={cls}>
       {content}
@@ -135,15 +135,15 @@ function CardHead({
     <div className="mb-4 flex items-center justify-between gap-3">
       <h2
         className={cn(
-          "flex min-w-0 items-center gap-2 truncate text-[15px] font-extrabold tracking-[-0.02em]",
+          "flex min-w-0 items-center gap-2.5 truncate font-display text-[16px] font-semibold",
           dark ? "text-white" : "text-ink",
         )}
       >
         {icon ? (
           <span
             className={cn(
-              "flex size-7 shrink-0 items-center justify-center rounded-lg [&>svg]:size-3.5",
-              dark ? "bg-white/10 text-lime-400" : "bg-muted text-ink",
+              "flex size-8 shrink-0 items-center justify-center rounded-lg [&>svg]:size-4",
+              dark ? "bg-white/15 text-white" : "bg-brand-50 text-brand",
             )}
           >
             {icon}
@@ -171,14 +171,14 @@ function Segmented<T extends string>({
   options: { value: T; label: string }[];
 }) {
   return (
-    <div className="inline-flex shrink-0 rounded-full bg-muted p-0.5 text-[11.5px] font-bold">
+    <div className="inline-flex shrink-0 rounded-lg border border-border bg-surface p-0.5 text-[12px] font-semibold">
       {options.map((o) => (
         <button
           key={o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "rounded-full px-2.5 py-1 whitespace-nowrap transition-colors",
-            value === o.value ? "bg-ink text-white" : "text-secondary-foreground hover:text-ink",
+            "rounded-md px-2.5 py-1 whitespace-nowrap transition-colors",
+            value === o.value ? "bg-card text-brand shadow-[0_1px_2px_rgba(20,20,20,0.12)]" : "text-secondary-foreground hover:text-ink",
           )}
         >
           {o.label}
@@ -196,8 +196,8 @@ function ChartTooltip({
   rows: { label: string; value: string; color: string }[];
 }) {
   return (
-    <div className="rounded-2xl bg-ink px-3.5 py-2.5 text-[11.5px] text-white shadow-float">
-      <p className="mb-1.5 font-bold text-white/60">{title}</p>
+    <div className="rounded-xl border border-border bg-card px-3.5 py-2.5 text-[12px] text-ink shadow-float">
+      <p className="mb-1.5 font-semibold text-muted-foreground">{title}</p>
       {rows.map((r) => (
         <div key={r.label} className="flex items-center justify-between gap-4">
           <span className="flex items-center gap-1.5">
@@ -217,36 +217,28 @@ const enter = (i: number): CSSProperties => ({ animationDelay: `${i * 45}ms` });
 
 function Greeting() {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-5 pt-2 pb-1 fade-up">
+    <div className="flex flex-wrap items-end justify-between gap-4 fade-up">
       <div>
-        <p className="eyebrow inline-flex items-center gap-2 text-secondary-foreground">
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime-500 opacity-60" />
-            <span className="relative inline-flex size-2 rounded-full bg-lime-500" />
-          </span>
-          Good Evening,
+        <h1 className="font-display text-[24px] leading-tight text-ink sm:text-[26px]">Good evening, Azim</h1>
+        <p className="mt-1 text-[14px] text-secondary-foreground">
+          Here's your travel overview for DCB Bank · Tue, 12 Nov 2026
         </p>
-        <h1 className="mt-2 font-display text-[56px] leading-[0.9] tracking-[-0.03em] text-ink sm:text-[68px]">
-          Azim<span className="text-lime-500">.</span>{" "}
-          <em className="text-muted-foreground">Let's plan your next trip</em>
-        </h1>
-        <p className="mt-3 text-[14px] text-secondary-foreground">Exclusive corporate fares. Greater control.</p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-[13px] font-semibold">
-          <CalendarDays className="size-4 text-muted-foreground" /> Tue, 12 Nov 2026
+        <span className="flex h-9 items-center gap-2 rounded-lg border border-border bg-card px-3 text-[13px] font-medium text-secondary-foreground">
+          <CalendarDays className="size-4" /> Apr – Sep 2026
         </span>
         <Link
           to="/hotels"
-          className="flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-[13px] font-bold transition-colors hover:border-ink"
+          className="flex h-9 items-center gap-2 rounded-lg border border-border bg-card px-3 text-[13px] font-semibold text-ink transition-colors hover:border-brand-200 hover:text-brand"
         >
-          <Building2 className="size-4" /> Book a Hotel
+          <Building2 className="size-4" /> Book hotel
         </Link>
         <Link
           to="/flights"
-          className="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[13px] font-bold text-white transition-colors hover:bg-ink-3"
+          className="flex h-9 items-center gap-2 rounded-lg bg-brand px-3.5 text-[13px] font-semibold text-white transition-colors hover:bg-brand-2"
         >
-          <Plane className="size-4 text-lime-400" /> Book a Flight
+          <Plane className="size-4" /> Book flight
         </Link>
       </div>
     </div>
@@ -259,50 +251,53 @@ function NextTripCard() {
   const t = nextTrip;
   return (
     <div
-      className="group relative flex flex-col overflow-hidden rounded-[28px] bg-ink text-white fade-up md:flex-row lg:col-span-8"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card fade-up md:flex-row lg:col-span-8"
       style={enter(1)}
     >
-      <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_65%)]" />
-
       {/* main ticket */}
       <div className="relative flex-1 p-6 sm:p-7">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="eyebrow text-white/50">Next Trip</span>
-          <span className="rounded-full bg-lime-400 px-2 py-0.5 text-[10.5px] font-extrabold text-ink">
+          <span className="flex size-8 items-center justify-center rounded-lg bg-brand-50 text-brand">
+            <Plane className="size-4" />
+          </span>
+          <span className="text-[14px] font-semibold text-ink">Your next trip</span>
+          <span className="rounded-md bg-success-bg px-2 py-0.5 text-[11.5px] font-semibold text-success-text">
             {t.status}
           </span>
-          <span className="ml-auto font-mono text-[11.5px] text-white/50">PNR {t.pnr}</span>
+          <span className="ml-auto rounded-md bg-surface px-2 py-0.5 font-mono text-[11.5px] text-secondary-foreground">
+            PNR {t.pnr}
+          </span>
         </div>
 
         <div className="mt-6 flex items-center gap-4">
           <div>
-            <p className="font-display text-[64px] leading-[0.85] sm:text-[76px]">{t.from.code}</p>
-            <p className="mt-2 text-[12.5px] text-white/55">
-              {t.from.city} · <span className="font-bold text-white">{t.from.time}</span>
+            <p className="font-display text-[44px] leading-none text-ink sm:text-[52px]">{t.from.code}</p>
+            <p className="mt-2 text-[13px] text-secondary-foreground">
+              {t.from.city} · <span className="font-semibold text-ink">{t.from.time}</span>
             </p>
           </div>
           <div className="flex flex-1 flex-col items-center gap-1.5 px-2">
-            <span className="text-[11px] font-semibold text-white/50">{t.duration}</span>
+            <span className="text-[11.5px] font-medium text-muted-foreground">{t.duration}</span>
             <span className="relative flex w-full items-center">
-              <span className="size-2 rounded-full border-2 border-white/60" />
-              <span className="h-0 flex-1 border-t-2 border-dashed border-white/25" />
-              <span className="flex size-8 items-center justify-center rounded-full bg-lime-400 text-ink transition-transform duration-500 group-hover:translate-x-3">
+              <span className="size-2.5 rounded-full border-2 border-brand bg-card" />
+              <span className="h-0 flex-1 border-t-2 border-dashed border-brand-200" />
+              <span className="flex size-9 items-center justify-center rounded-full bg-brand text-white shadow-[0_6px_14px_-4px_rgba(20,20,20,0.55)] transition-transform duration-500 group-hover:translate-x-3">
                 <Plane className="size-4 rotate-45" />
               </span>
-              <span className="h-0 flex-1 border-t-2 border-dashed border-white/25" />
-              <span className="size-2 rounded-full bg-white" />
+              <span className="h-0 flex-1 border-t-2 border-dashed border-brand-200" />
+              <span className="size-2.5 rounded-full bg-brand" />
             </span>
-            <span className="text-[11px] font-semibold text-lime-400">Direct</span>
+            <span className="text-[11.5px] font-semibold text-lime-500">Direct</span>
           </div>
           <div className="text-right">
-            <p className="font-display text-[64px] leading-[0.85] sm:text-[76px]">{t.to.code}</p>
-            <p className="mt-2 text-[12.5px] text-white/55">
-              {t.to.city} · <span className="font-bold text-white">{t.to.time}</span>
+            <p className="font-display text-[44px] leading-none text-ink sm:text-[52px]">{t.to.code}</p>
+            <p className="mt-2 text-[13px] text-secondary-foreground">
+              {t.to.city} · <span className="font-semibold text-ink">{t.to.time}</span>
             </p>
           </div>
         </div>
 
-        <dl className="mt-7 grid grid-cols-3 gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-6">
+        <dl className="mt-7 grid grid-cols-3 gap-2 2xl:grid-cols-6">
           {[
             ["Date", t.date.replace(/^\w+, /, "").replace(" 2026", "")],
             ["Flight", t.flight],
@@ -311,9 +306,9 @@ function NextTripCard() {
             ["Terminal", t.terminal],
             ["Boarding", t.boarding],
           ].map(([k, v]) => (
-            <div key={k} className="bg-ink px-3 py-2.5">
-              <dt className="text-[9.5px] font-bold tracking-[0.12em] text-white/40 uppercase">{k}</dt>
-              <dd className="mt-0.5 truncate text-[13px] font-extrabold">{v}</dd>
+            <div key={k} className="rounded-xl bg-surface px-3 py-2.5">
+              <dt className="text-[11px] font-medium text-muted-foreground">{k}</dt>
+              <dd className="mt-0.5 truncate text-[13.5px] font-semibold text-ink">{v}</dd>
             </div>
           ))}
         </dl>
@@ -321,28 +316,29 @@ function NextTripCard() {
 
       {/* perforation */}
       <div className="relative hidden w-0 md:block">
-        <span className="absolute -top-3 -left-3 size-6 rounded-full bg-canvas" />
-        <span className="absolute -bottom-3 -left-3 size-6 rounded-full bg-canvas" />
-        <span className="absolute inset-y-4 left-0 border-l-2 border-dashed border-white/15" />
+        <span className="absolute -top-3 -left-3 size-6 rounded-full border border-border bg-canvas" />
+        <span className="absolute -bottom-3 -left-3 size-6 rounded-full border border-border bg-canvas" />
+        <span className="absolute inset-y-5 left-0 border-l-2 border-dashed border-border" />
       </div>
 
       {/* stub */}
-      <div className="relative flex flex-col justify-between gap-5 border-t border-dashed border-white/15 p-6 md:w-[230px] md:border-t-0">
-        <div>
-          <p className="eyebrow text-[10px] text-white/45">Stay</p>
-          <p className="mt-1.5 font-display text-[26px] leading-[1]">{t.hotel}</p>
-          <p className="mt-1 text-[12px] text-white/55">
+      <div className="relative flex flex-col justify-between gap-5 border-t border-dashed border-border bg-brand p-6 text-white md:w-[240px] md:border-t-0">
+        <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+        <div className="relative">
+          <p className="text-[12px] font-medium text-white/70">Stay</p>
+          <p className="mt-1 font-display text-[22px] leading-[1.1]">{t.hotel}</p>
+          <p className="mt-1 text-[12.5px] text-white/70">
             {t.nights} nights · {t.airline} {t.cabin}
           </p>
         </div>
-        <div className="flex items-end justify-between gap-3">
-          <span className="flex size-16 items-center justify-center rounded-2xl bg-white text-ink">
+        <div className="relative flex items-end justify-between gap-3">
+          <span className="flex size-16 items-center justify-center rounded-xl bg-white text-ink">
             <QrCode className="size-10" strokeWidth={1.5} />
           </span>
           <Link
             to="/trips"
             search={{ ticket: t.pnr, view: "flight" } as any}
-            className="flex h-10 items-center gap-1.5 rounded-full bg-lime-400 px-4 text-[12.5px] font-extrabold text-ink transition-colors hover:bg-lime-300"
+            className="flex h-10 items-center gap-1.5 rounded-lg bg-white px-3.5 text-[13px] font-semibold text-brand transition-colors hover:bg-brand-50"
           >
             View trip <ArrowUpRight className="size-3.5" />
           </Link>
@@ -356,65 +352,44 @@ function NextTripCard() {
 
 function QuickActions() {
   const actions = [
-    { to: "/flights", icon: Plane, title: "Book a Flight", sub: "Domestic & International", lime: true },
-    { to: "/hotels", icon: Building2, title: "Book a Hotel", sub: "Worldwide stays" },
-    { to: "/trips", icon: Briefcase, title: "My Trips", sub: "Vouchers & e-tickets" },
-    { to: "/policies", icon: ShieldCheck, title: "Travel Policy", sub: "Limits & rules" },
-    { to: "/approvals", icon: CircleCheckBig, title: "Approvals", sub: "3 waiting", badge: "3" },
-    { to: "/reports", icon: BarChart3, title: "Reports", sub: "Spend analytics" },
+    { to: "/flights", icon: Plane, title: "Book a Flight", sub: "Domestic & International", tone: "bg-brand-50 text-brand" },
+    { to: "/hotels", icon: Building2, title: "Book a Hotel", sub: "Worldwide stays", tone: "bg-lime-50 text-lime-700" },
+    { to: "/trips", icon: Briefcase, title: "My Trips", sub: "Vouchers & e-tickets", tone: "bg-coral-50 text-coral" },
+    { to: "/policies", icon: ShieldCheck, title: "Travel Policy", sub: "Limits & rules", tone: "bg-warning-bg text-warning" },
+    { to: "/approvals", icon: CircleCheckBig, title: "Approvals", sub: "3 waiting", badge: "3", tone: "bg-success-bg text-success-text" },
+    { to: "/reports", icon: BarChart3, title: "Reports", sub: "Spend analytics", tone: "bg-muted text-ink" },
   ];
   return (
     <div
-      className="grid grid-cols-2 gap-3 fade-up sm:grid-cols-3 lg:col-span-4 lg:grid-cols-2"
+      className="rounded-2xl border border-border bg-card p-5 shadow-card fade-up lg:col-span-4"
       style={enter(2)}
     >
-      {actions.map((a) => {
-        const inner = (
-          <>
-            <div className="flex items-start justify-between">
-              <span
-                className={cn(
-                  "flex size-10 items-center justify-center rounded-2xl transition-colors",
-                  a.lime ? "bg-ink text-lime-400" : "bg-muted text-ink group-hover:bg-lime-400",
-                )}
-              >
-                <a.icon className="size-[18px]" />
+      <p className="font-display text-[16px] font-semibold text-ink">Quick actions</p>
+      <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-2">
+        {actions.map((a) => (
+          <Link
+            key={a.title}
+            to={a.to}
+            search={{} as any}
+            className="group relative flex flex-col gap-3 rounded-2xl border border-border p-3.5 transition-[border-color,background-color] hover:border-brand-200 hover:bg-brand-50/40"
+          >
+            <span className={cn("flex size-10 items-center justify-center rounded-xl", a.tone)}>
+              <a.icon className="size-[18px]" />
+            </span>
+            {a.badge ? (
+              <span className="absolute top-3 right-3 flex size-5 items-center justify-center rounded-full bg-coral text-[11px] font-bold text-white">
+                {a.badge}
               </span>
-              {a.badge ? (
-                <span className="flex size-6 items-center justify-center rounded-full bg-ink text-[11px] font-extrabold text-lime-400">
-                  {a.badge}
-                </span>
-              ) : (
-                <ArrowUpRight
-                  className={cn(
-                    "size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
-                    a.lime ? "text-ink" : "text-muted-foreground",
-                  )}
-                />
-              )}
-            </div>
-            <div className="text-left">
-              <p className="text-[14px] leading-tight font-extrabold tracking-[-0.01em]">{a.title}</p>
-              <p className={cn("mt-0.5 text-[11.5px]", a.lime ? "text-ink/65" : "text-muted-foreground")}>
-                {a.sub}
-              </p>
-            </div>
-          </>
-        );
-        const cls = cn(
-          "group flex min-h-[108px] flex-col justify-between rounded-[22px] border p-4 lift",
-          a.lime ? "border-lime-400 bg-lime-400" : "border-border bg-card",
-        );
-        return a.to ? (
-          <Link key={a.title} to={a.to} search={{} as any} className={cls}>
-            {inner}
+            ) : (
+              <ArrowUpRight className="absolute top-3.5 right-3.5 size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand" />
+            )}
+            <span>
+              <span className="block text-[14px] leading-tight font-semibold text-ink">{a.title}</span>
+              <span className="mt-0.5 block text-[12px] text-muted-foreground">{a.sub}</span>
+            </span>
           </Link>
-        ) : (
-          <button key={a.title} className={cls}>
-            {inner}
-          </button>
-        );
-      })}
+        ))}
+      </div>
     </div>
   );
 }
@@ -430,7 +405,7 @@ function Sparkline({
   chart: "area" | "bar";
   tone: "gold" | "blue" | "grey" | "red";
 }) {
-  const colors = { gold: INK, blue: COBALT, grey: "#B9BEC6", red: "#E2483D" } as const;
+  const colors = { gold: INK, blue: COBALT, grey: "#C9C6BD", red: "#E2483D" } as const;
   const color = colors[tone];
   const rows = data.map((v, i) => ({ i, v }));
   return (
@@ -471,7 +446,7 @@ function KpiRow() {
         return (
           <div
             key={kpi.label}
-            className="group flex flex-col gap-4 rounded-[22px] border border-border bg-card p-4 fade-up lift"
+            className="group flex flex-col gap-4 rounded-[14px] border border-border bg-card p-4 fade-up lift"
             style={enter(3 + i)}
           >
             <div className="flex items-center justify-between gap-2">
@@ -483,7 +458,7 @@ function KpiRow() {
               </span>
               <button
                 aria-label={`Open ${kpi.label}`}
-                className="flex size-7 items-center justify-center rounded-full border border-border text-secondary-foreground transition-colors hover:border-ink hover:bg-ink hover:text-white"
+                className="flex size-7 items-center justify-center rounded-full border border-border text-secondary-foreground transition-colors hover:border-brand hover:bg-brand hover:text-white"
               >
                 <ArrowUpRight className="size-3.5" />
               </button>
@@ -568,7 +543,7 @@ function TrendCard() {
           <span className="relative">
             <select
               aria-label="Period"
-              className="h-8 cursor-pointer appearance-none rounded-full border border-border bg-card pr-7 pl-3 text-[11.5px] font-bold outline-none transition-colors hover:border-ink"
+              className="h-8 cursor-pointer appearance-none rounded-full border border-border bg-card pr-7 pl-3 text-[11.5px] font-bold outline-none transition-colors hover:border-brand"
             >
               <option>Last 6 Months</option>
               <option>Last 12 Months</option>
@@ -583,7 +558,7 @@ function TrendCard() {
           {metric === "spend" ? (
             <AreaChart data={spendTrend} margin={{ top: 6, right: 8, left: 8, bottom: 0 }}>
               <defs>
-                <linearGradient id="fill-ink" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient id="fill-brand" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor={INK} stopOpacity={0.14} />
                   <stop offset="100%" stopColor={INK} stopOpacity={0} />
                 </linearGradient>
@@ -624,7 +599,7 @@ function TrendCard() {
                 stroke={INK}
                 strokeWidth={series === "flights" ? 2.5 : 1.5}
                 strokeOpacity={series === "flights" ? 1 : 0.3}
-                fill="url(#fill-ink)"
+                fill="url(#fill-brand)"
                 dot={false}
                 activeDot={{ r: 5, stroke: INK, strokeWidth: 2, fill: LIME }}
                 isAnimationActive={false}
@@ -683,7 +658,7 @@ function TrendCard() {
 
       <div className="mt-3 flex gap-4 text-[11.5px] font-semibold text-secondary-foreground">
         <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-ink" /> Flights
+          <span className="size-2.5 rounded-full bg-brand" /> Flights
         </span>
         <span className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-cobalt" /> Hotels
@@ -703,7 +678,7 @@ function BudgetCard() {
     { name: "left", value: annual - used },
   ];
   return (
-    <div className="rounded-[20px] bg-ink p-5 text-white fade-up lg:col-span-4" style={enter(8)}>
+    <div className="rounded-[14px] bg-brand p-5 text-white fade-up lg:col-span-4" style={enter(8)}>
       <CardHead
         dark
         title="Travel Budget"
@@ -796,10 +771,10 @@ function ApprovalsCard() {
             <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-[12px] font-extrabold">
               {a.initials}
             </span>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-[150px] flex-1">
               <p className="flex items-center gap-2 text-[13px] font-extrabold">
-                <span className="truncate">{a.traveller}</span>
-                <span className="flex items-center gap-1 rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-bold text-secondary-foreground">
+                <span className="min-w-0 truncate">{a.traveller}</span>
+                <span className="flex shrink-0 items-center gap-1 rounded-full bg-muted px-1.5 py-0.5 text-[10px] font-bold text-secondary-foreground">
                   {a.kind === "Flight" ? <Plane className="size-2.5" /> : <Building2 className="size-2.5" />}
                   {a.kind}
                 </span>
@@ -834,7 +809,7 @@ function ApprovalsCard() {
                   <button
                     onClick={() => decide(a.id, "approved")}
                     aria-label={`Approve ${a.id}`}
-                    className="flex size-8 items-center justify-center rounded-full bg-ink text-lime-400 transition-colors hover:bg-ink-3"
+                    className="flex size-8 items-center justify-center rounded-full bg-brand text-lime-400 transition-colors hover:bg-brand-2"
                   >
                     <Check className="size-4" strokeWidth={3} />
                   </button>
@@ -854,20 +829,20 @@ function SavingsCard() {
   const max = Math.max(...savings.items.map((i) => i.value));
   return (
     <div
-      className="flex flex-col justify-between rounded-[20px] border border-lime-400 bg-lime-400 p-5 fade-up md:col-span-1 lg:col-span-3"
+      className="flex flex-col justify-between rounded-[14px] border border-lime-200 bg-lime-50 p-5 fade-up md:col-span-1 lg:col-span-3"
       style={enter(10)}
     >
       <div>
         <div className="flex items-center justify-between">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-ink text-lime-400">
+          <span className="flex size-9 items-center justify-center rounded-xl bg-lime-500 text-white">
             <PiggyBank className="size-[18px]" />
           </span>
-          <span className="rounded-full bg-ink px-2 py-0.5 text-[11px] font-extrabold text-lime-400">
+          <span className="rounded-md bg-card px-2 py-0.5 text-[11.5px] font-semibold text-lime-700">
             {savings.pct} saved
           </span>
         </div>
-        <p className="mt-4 text-[12.5px] font-bold text-ink/70">Corporate Savings</p>
-        <p className="text-[32px] leading-none font-extrabold tracking-[-0.04em] text-ink">{usd(savings.total)}</p>
+        <p className="mt-4 text-[13px] font-semibold text-lime-800">Corporate Savings</p>
+        <p className="text-[32px] leading-none font-display font-semibold text-ink">{usd(savings.total)}</p>
         <p className="mt-1 text-[11.5px] text-ink/60">vs. public fares this year</p>
       </div>
       <ul className="mt-5 space-y-2.5">
@@ -877,8 +852,8 @@ function SavingsCard() {
               <span>{i.label}</span>
               <span>{usd(i.value)}</span>
             </div>
-            <span className="block h-1.5 overflow-hidden rounded-full bg-ink/15">
-              <span className="block h-full rounded-full bg-ink" style={{ width: `${(i.value / max) * 100}%` }} />
+            <span className="block h-1.5 overflow-hidden rounded-full bg-lime-200/70">
+              <span className="block h-full rounded-full bg-lime-500" style={{ width: `${(i.value / max) * 100}%` }} />
             </span>
           </li>
         ))}
@@ -923,7 +898,7 @@ function CarbonCard() {
       </div>
       <div className="mt-3">
         <span className="flex h-2 overflow-hidden rounded-full">
-          <span className="bg-ink" style={{ width: `${flightPct}%` }} />
+          <span className="bg-brand" style={{ width: `${flightPct}%` }} />
           <span className="flex-1 bg-cobalt" />
         </span>
         <div className="mt-1.5 flex justify-between text-[10.5px] font-semibold text-secondary-foreground">
@@ -1037,7 +1012,7 @@ function UpcomingTripsCard() {
               search={{} as any}
               className="group flex w-full items-center gap-3 rounded-2xl p-1.5 text-left transition-colors hover:bg-surface"
             >
-              <span className="relative z-10 flex size-[26px] shrink-0 translate-x-[0px] items-center justify-center rounded-full border-2 border-card bg-ink text-lime-400 ring-1 ring-border">
+              <span className="relative z-10 flex size-[26px] shrink-0 translate-x-[0px] items-center justify-center rounded-full border-2 border-card bg-brand text-lime-400 ring-1 ring-border">
                 {trip.kind === "flight" ? <Plane className="size-3" /> : <Building2 className="size-3" />}
               </span>
               <span className="min-w-0 flex-1 rounded-xl bg-surface p-2.5 transition-colors group-hover:bg-muted">
@@ -1157,7 +1132,7 @@ function PolicyComplianceCard() {
 function CalendarCard() {
   const days = Array.from({ length: 30 }, (_, i) => i + 1);
   return (
-    <div className="rounded-[20px] bg-ink p-5 text-white fade-up md:col-span-1 lg:col-span-4" style={enter(16)}>
+    <div className="rounded-[14px] bg-brand p-5 text-white fade-up md:col-span-1 lg:col-span-4" style={enter(16)}>
       <div className="mb-3 flex items-center justify-between">
         <h2 className="text-[15px] font-extrabold tracking-[-0.02em]">My Travel Calendar</h2>
         <div className="flex gap-1">
@@ -1175,7 +1150,7 @@ function CalendarCard() {
           </button>
         </div>
       </div>
-      <p className="mb-2 font-display text-[24px] leading-none">November 2026</p>
+      <p className="mb-2 font-display text-[20px] leading-none">November 2026</p>
       <div className="mb-1 grid grid-cols-7 text-center text-[10px] font-bold text-white/40">
         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
           <span key={d} className="py-1">
@@ -1232,7 +1207,7 @@ function TopDestinationsCard() {
               </span>
               <span className="mt-1 block h-1.5 overflow-hidden rounded-full bg-muted">
                 <span
-                  className={cn("block h-full rounded-full", i === 0 ? "bg-lime-500" : "bg-ink")}
+                  className={cn("block h-full rounded-full", i === 0 ? "bg-lime-500" : "bg-brand")}
                   style={{ width: `${(d.count / max) * 100}%` }}
                 />
               </span>
@@ -1259,7 +1234,7 @@ function TeamCard() {
             {teamOnTheMove.map((m) => (
               <span
                 key={m.initials}
-                className="flex size-7 items-center justify-center rounded-full border-2 border-card bg-ink text-[9.5px] font-extrabold text-lime-400"
+                className="flex size-7 items-center justify-center rounded-full border-2 border-card bg-brand text-[9.5px] font-extrabold text-lime-400"
               >
                 {m.initials}
               </span>
@@ -1325,7 +1300,7 @@ function AdvisoriesCard() {
 
 function SectionLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="eyebrow col-span-full mt-4 flex items-center gap-3 text-muted-foreground after:h-px after:flex-1 after:bg-border">
+    <p className="col-span-full mt-3 flex items-center gap-3 text-[12px] font-semibold tracking-[0.06em] text-muted-foreground uppercase after:h-px after:flex-1 after:bg-border">
       {children}
     </p>
   );
@@ -1335,14 +1310,14 @@ function DashboardPage() {
   return (
     <AppShell active="dashboard" search>
       <Greeting />
-      <div className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-12">
-        <NextTripCard />
-        <QuickActions />
-
-        <SectionLabel>Overview</SectionLabel>
+      <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12">
         <KpiRow />
         <TrendCard />
         <BudgetCard />
+
+        <SectionLabel>Upcoming</SectionLabel>
+        <NextTripCard />
+        <QuickActions />
 
         <SectionLabel>Action Centre</SectionLabel>
         <ApprovalsCard />
@@ -1377,7 +1352,7 @@ function UpdatesStrip() {
         return (
           <div
             key={u.title}
-            className="group flex gap-3 rounded-[20px] border border-border bg-card p-4 fade-up lift"
+            className="group flex gap-3 rounded-[14px] border border-border bg-card p-4 fade-up lift"
             style={enter(20 + i)}
           >
             <span

@@ -85,9 +85,9 @@ function FlightSearchPage() {
       tab="flight"
       user={{ initials: "RP", name: "Richard" }}
       image={skyClouds}
-      kicker="Business Travel"
-      headline="Made Simple"
-      tagline="Better Choices. Greater Control."
+      kicker="Corporate fares"
+      headline="Book a flight"
+      tagline="Search negotiated corporate fares for domestic and international flights."
       benefits={[
         { icon: "policy", title: "Policy Compliant Travel", sub: "Stay within company policy" },
         { icon: "fare", title: "Best Corporate Fares", sub: "Exclusive negotiated rates" },
@@ -106,12 +106,12 @@ function FlightSearchPage() {
             { value: "multi", label: "Multi City" },
           ]}
         />
-        <button className="flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-[13px] font-semibold text-secondary-foreground transition-colors hover:border-ink hover:text-ink">
+        <button className="flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-[13px] font-semibold text-secondary-foreground transition-colors hover:border-brand hover:text-ink">
           Travel Policy <Info className="size-4" />
         </button>
       </div>
 
-      <div className="relative mt-5 grid gap-px overflow-hidden rounded-[20px] border border-border bg-border lg:grid-cols-[1fr_1fr_1fr_1fr_1.1fr]">
+      <div className="relative mt-5 grid gap-px overflow-hidden rounded-[14px] border border-border bg-border lg:grid-cols-[1fr_1fr_1fr_1fr_1.1fr]">
         <FieldCell
           label="From"
           icon={<PlaneTakeoff />}

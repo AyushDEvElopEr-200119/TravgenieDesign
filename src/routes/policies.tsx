@@ -262,17 +262,14 @@ export function PoliciesPage() {
       {/* ---------------------------------------------------------- header */}
       <header className="flex flex-wrap items-end justify-between gap-5 pt-2 fade-up">
         <div>
-          <p className="eyebrow inline-flex items-center gap-2 text-secondary-foreground">
-            <span className="size-1.5 rounded-full bg-lime-500" /> Guidelines
-          </p>
-          <h1 className="mt-2 font-display text-[52px] leading-[0.9] tracking-[-0.03em] text-ink sm:text-[72px]">
-            Corporate Travel <em className="text-muted-foreground">Policies</em>
+          <h1 className="font-display text-[24px] leading-tight text-ink sm:text-[26px]">
+            Corporate Travel <em className="text-ink">Policies</em>
           </h1>
-          <p className="mt-3 text-[14px] text-secondary-foreground">
+          <p className="mt-1 text-[14px] text-secondary-foreground">
             Guidelines for a compliant and cost-efficient travel experience.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-2 text-[11.5px] font-bold">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-2.5 py-1 text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-2.5 py-1 text-white">
               <Building2 className="size-3 text-lime-400" /> {selectedCompany}
             </span>
             <span className="rounded-full border border-border bg-card px-2.5 py-1 text-secondary-foreground">
@@ -287,13 +284,13 @@ export function PoliciesPage() {
           <button
             onClick={handleDownload}
             disabled={isDownloading}
-            className="flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-[13px] font-bold transition-colors hover:border-ink disabled:opacity-50"
+            className="flex h-11 items-center gap-2 rounded-full border border-border bg-card px-4 text-[13px] font-bold transition-colors hover:border-brand disabled:opacity-50"
           >
             <Download className="size-4" /> {isDownloading ? "Downloading..." : "Download Policy"}
           </button>
           <button
             onClick={() => setIsPolicyChangeOpen(true)}
-            className="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-[13px] font-bold text-white transition-colors hover:bg-ink-3"
+            className="flex h-11 items-center gap-2 rounded-full bg-brand px-5 text-[13px] font-bold text-white transition-colors hover:bg-brand-2"
           >
             <Edit3 className="size-4 text-lime-400" /> Request Policy Change
           </button>
@@ -325,7 +322,7 @@ export function PoliciesPage() {
                 onClick={() => setGroup(k)}
                 className={cn(
                   "rounded-full px-3 py-1.5 whitespace-nowrap transition-colors",
-                  group === k ? "bg-ink text-white" : "text-secondary-foreground hover:text-ink",
+                  group === k ? "bg-brand text-white" : "text-secondary-foreground hover:text-ink",
                 )}
               >
                 {label}
@@ -367,13 +364,13 @@ export function PoliciesPage() {
       <PartnersStrip />
 
       {/* ------------------------------------------------- FAQ + updates + help */}
-      <div className="mt-10 grid gap-3 lg:grid-cols-12">
+      <div className="mt-10 grid grid-cols-1 gap-3 lg:grid-cols-12">
         <FaqCard />
         <div className="flex flex-col gap-3 lg:col-span-5">
           <UpdatesCard />
           {/* Quick Actions */}
-          <div className="rounded-[24px] bg-ink p-6 text-white fade-up">
-            <h2 className="font-display text-[30px] leading-none">Quick Actions</h2>
+          <div className="rounded-[16px] bg-brand p-6 text-white fade-up">
+            <h2 className="font-display text-[24px] leading-none">Quick Actions</h2>
             <div className="mt-5 space-y-3">
               <div className="flex items-center justify-between gap-3 rounded-2xl bg-white/[0.06] p-3 transition-colors hover:bg-white/10">
                 <div className="flex min-w-0 items-center gap-3">
@@ -447,7 +444,7 @@ export function PoliciesPage() {
 
       {/* Success Toast */}
       {policyChangeSuccess && (
-        <div className="fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-2xl bg-ink px-5 py-3.5 text-white shadow-float animate-in slide-in-from-bottom-5 duration-300">
+        <div className="fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-2xl bg-brand px-5 py-3.5 text-white shadow-float animate-in slide-in-from-bottom-5 duration-300">
           <CheckCircle2 className="size-5 text-lime-400" />
           <span className="text-[14px] font-medium">Policy change request submitted to HR & Travel Desk!</span>
         </div>
@@ -476,7 +473,7 @@ function SectionHead({ eyebrow, title, action }: { eyebrow: string; title: strin
     <div className="mt-10 mb-4 flex flex-wrap items-end justify-between gap-3">
       <div>
         <p className="eyebrow text-muted-foreground">{eyebrow}</p>
-        <h2 className="mt-1 font-display text-[34px] leading-none tracking-[-0.02em] text-ink sm:text-[40px]">{title}</h2>
+        <h2 className="mt-1 font-display text-[26px] leading-none tracking-[-0.02em] text-ink sm:text-[30px]">{title}</h2>
       </div>
       {action}
     </div>
@@ -493,7 +490,7 @@ function ComplianceHero() {
   const C = 2 * Math.PI * 52;
   let offset = 0;
   return (
-    <section className="relative overflow-hidden rounded-[28px] bg-ink p-6 text-white fade-up sm:p-7 lg:col-span-7">
+    <section className="relative overflow-hidden rounded-[18px] bg-brand p-6 text-white fade-up sm:p-7 lg:col-span-7">
       <img
         src={corporatePolicyHero}
         alt=""
@@ -502,7 +499,7 @@ function ComplianceHero() {
       <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_60%)]" />
       <div className="relative">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display text-[30px] leading-none">Policy Compliance Summary</h2>
+          <h2 className="font-display text-[24px] leading-none">Policy Compliance Summary</h2>
           <span className="inline-flex items-center gap-1 rounded-full bg-lime-400 px-2.5 py-1 text-[11px] font-extrabold text-ink">
             <BadgeCheck className="size-3.5" /> Top 10% of peers
           </span>
@@ -566,16 +563,16 @@ function AtAGlance() {
   ];
   return (
     <section
-      className="rounded-[28px] border border-lime-400 bg-lime-400 p-5 fade-up sm:p-6 lg:col-span-5"
+      className="rounded-[18px] border border-lime-400 bg-lime-400 p-5 fade-up sm:p-6 lg:col-span-5"
       style={{ animationDelay: "80ms" }}
     >
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-[30px] leading-none text-ink">At a glance</h2>
+        <h2 className="font-display text-[24px] leading-none text-ink">At a glance</h2>
         <Gauge className="size-5 text-ink/60" />
       </div>
       <div className="mt-5 grid grid-cols-2 gap-2">
         {tiles.map((t) => (
-          <div key={t.label} className="group rounded-2xl bg-ink/[0.06] p-3 transition-colors hover:bg-ink hover:text-white">
+          <div key={t.label} className="group rounded-2xl bg-ink/[0.06] p-3 transition-colors hover:bg-brand hover:text-white">
             <t.icon className="size-4 text-ink/60 transition-colors group-hover:text-lime-400" />
             <p className="mt-2 text-[19px] leading-none font-extrabold tracking-[-0.03em]">
               {t.value} <span className="text-[11px] font-semibold opacity-55">{t.unit}</span>
@@ -602,21 +599,21 @@ function PolicyCard({
   const Icon = card.icon;
   return (
     <article
-      className="group relative flex flex-col overflow-hidden rounded-[24px] border border-border bg-card p-5 transition-all duration-300 fade-up hover:-translate-y-1 hover:border-ink/20 hover:shadow-card-hover"
+      className="group relative flex flex-col overflow-hidden rounded-[16px] border border-border bg-card p-5 transition-all duration-300 fade-up hover:-translate-y-1 hover:border-ink/20 hover:shadow-card-hover"
       style={{ animationDelay: `${delay * 60}ms` }}
     >
-      <span className="pointer-events-none absolute -top-6 -right-2 font-display text-[110px] leading-none text-muted transition-colors group-hover:text-lime-100">
+      <span className="pointer-events-none absolute -top-6 -right-2 font-display text-[72px] leading-none text-muted transition-colors group-hover:text-lime-100">
         {String(index + 1).padStart(2, "0")}
       </span>
       <div className="relative flex items-center gap-3">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-ink text-lime-400 transition-transform duration-300 group-hover:rotate-[-6deg]">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand text-lime-400 transition-transform duration-300 group-hover:rotate-[-6deg]">
           <Icon className={cn("size-[22px]", card.id === "flight" && "-rotate-45")} />
         </span>
         <span className="rounded-full bg-muted px-2 py-0.5 text-[10.5px] font-bold text-secondary-foreground capitalize">
           {policyGroups[card.id] === "booking" ? "Booking rules" : policyGroups[card.id]}
         </span>
       </div>
-      <h3 className="relative mt-5 font-display text-[30px] leading-none text-ink">{card.title}</h3>
+      <h3 className="relative mt-5 font-display text-[24px] leading-none text-ink">{card.title}</h3>
       <p className="relative mt-1.5 text-[13px] leading-relaxed text-secondary-foreground">{card.subtitle}</p>
 
       <ul className="relative mt-4 space-y-1.5">
@@ -635,7 +632,7 @@ function PolicyCard({
         </span>
         <button
           onClick={onOpen}
-          className="group/btn inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12.5px] font-semibold text-white transition-all duration-200 hover:bg-ink-3 active:scale-97"
+          className="group/btn inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-[12.5px] font-semibold text-white transition-all duration-200 hover:bg-brand-2 active:scale-97"
         >
           <span>View Details</span>
           <ArrowRight className="size-3.5 transition-transform duration-200 group-hover/btn:translate-x-1" />
@@ -656,7 +653,7 @@ function Seg<T extends string>({ value, onChange, options }: { value: T; onChang
           onClick={() => onChange(o)}
           className={cn(
             "flex-1 rounded-xl px-3 py-2 text-[12px] font-bold whitespace-nowrap capitalize transition-colors",
-            value === o ? "bg-ink text-white" : "text-secondary-foreground hover:text-ink",
+            value === o ? "bg-brand text-white" : "text-secondary-foreground hover:text-ink",
           )}
         >
           {o}
@@ -695,7 +692,7 @@ function Slider({
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full accent-[#121418]"
+        className="w-full accent-[#14213D]"
       />
     </label>
   );
@@ -721,7 +718,7 @@ function PolicyChecker() {
   const ok = issues.length === 0;
 
   return (
-    <section className="grid gap-5 rounded-[28px] border border-border bg-card p-5 fade-up sm:p-6 md:grid-cols-[1.2fr_1fr] lg:col-span-8">
+    <section className="grid gap-5 rounded-[18px] border border-border bg-card p-5 fade-up sm:p-6 md:grid-cols-[1.2fr_1fr] lg:col-span-8">
       <div className="space-y-4">
         <div>
           <p className="mb-1.5 text-[12px] font-bold text-secondary-foreground">Travel type</p>
@@ -738,8 +735,8 @@ function PolicyChecker() {
 
       <div
         className={cn(
-          "flex flex-col rounded-[22px] p-5 transition-colors duration-300",
-          ok ? "bg-ink text-white" : "bg-warning-bg text-ink",
+          "flex flex-col rounded-[14px] p-5 transition-colors duration-300",
+          ok ? "bg-brand text-white" : "bg-warning-bg text-ink",
         )}
       >
         <span
@@ -751,7 +748,7 @@ function PolicyChecker() {
           {ok ? <ShieldCheck className="size-6" /> : <TriangleAlert className="size-6" />}
         </span>
         <p className={cn("mt-4 eyebrow text-[10px]", ok ? "text-white/50" : "text-warning")}>Result</p>
-        <p className="mt-1 font-display text-[34px] leading-[0.95]">{ok ? "Within policy" : "Needs approval"}</p>
+        <p className="mt-1 font-display text-[26px] leading-[1.05]">{ok ? "Within policy" : "Needs approval"}</p>
         <ul className="mt-4 space-y-2 text-[12.5px] leading-snug">
           {ok ? (
             <li className="flex gap-2 text-white/75">
@@ -775,7 +772,7 @@ function PolicyChecker() {
           to="/flights"
           className={cn(
             "mt-auto inline-flex h-10 items-center justify-center gap-1.5 rounded-full pt-0 text-[12.5px] font-extrabold transition-colors",
-            ok ? "mt-6 bg-lime-400 text-ink hover:bg-lime-300" : "mt-6 bg-ink text-white hover:bg-ink-3",
+            ok ? "mt-6 bg-lime-400 text-ink hover:bg-lime-300" : "mt-6 bg-brand text-white hover:bg-brand-2",
           )}
         >
           {ok ? "Search flights" : "Book & request approval"} <ArrowUpRight className="size-3.5" />
@@ -794,7 +791,7 @@ function ApprovalFlow() {
     { icon: TicketCheck, title: "Ticketed", sub: "E-ticket & voucher issued", time: "Instant" },
   ];
   return (
-    <section className="rounded-[28px] border border-border bg-card p-5 fade-up sm:p-6 lg:col-span-4" style={{ animationDelay: "80ms" }}>
+    <section className="rounded-[18px] border border-border bg-card p-5 fade-up sm:p-6 lg:col-span-4" style={{ animationDelay: "80ms" }}>
       <h3 className="flex items-center gap-2 text-[15px] font-extrabold tracking-[-0.02em]">
         <span className="flex size-7 items-center justify-center rounded-lg bg-muted">
           <Clock className="size-3.5" />
@@ -807,7 +804,7 @@ function ApprovalFlow() {
             <span
               className={cn(
                 "relative z-10 flex size-9 shrink-0 items-center justify-center rounded-xl border-2 border-card transition-colors",
-                i === 0 || i === steps.length - 1 ? "bg-ink text-lime-400" : "bg-muted text-ink group-hover:bg-lime-400",
+                i === 0 || i === steps.length - 1 ? "bg-brand text-lime-400" : "bg-muted text-ink group-hover:bg-lime-400",
               )}
             >
               <s.icon className="size-4" />
@@ -837,9 +834,9 @@ function CabinMatrix() {
     { grade: "VP & above", cells: ["Economy", "Premium Economy", "Business"] },
   ];
   const tone = (c: string) =>
-    c === "Business" ? "bg-ink text-lime-400" : c === "Premium Economy" ? "bg-cobalt-50 text-cobalt" : "bg-surface text-secondary-foreground";
+    c === "Business" ? "bg-brand text-lime-400" : c === "Premium Economy" ? "bg-cobalt-50 text-cobalt" : "bg-surface text-secondary-foreground";
   return (
-    <section className="min-w-0 rounded-[28px] border border-border bg-card p-5 fade-up sm:p-6 lg:col-span-7">
+    <section className="min-w-0 rounded-[18px] border border-border bg-card p-5 fade-up sm:p-6 lg:col-span-7">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h3 className="flex items-center gap-2 text-[15px] font-extrabold tracking-[-0.02em]">
           <span className="flex size-7 items-center justify-center rounded-lg bg-muted">
@@ -899,7 +896,7 @@ function AllowancesCard() {
     { label: "Visa & passport fees", value: "100% covered" },
   ];
   return (
-    <section className="rounded-[28px] bg-ink p-5 text-white fade-up sm:p-6 lg:col-span-5" style={{ animationDelay: "80ms" }}>
+    <section className="rounded-[18px] bg-brand p-5 text-white fade-up sm:p-6 lg:col-span-5" style={{ animationDelay: "80ms" }}>
       <h3 className="flex items-center gap-2 text-[15px] font-extrabold tracking-[-0.02em]">
         <span className="flex size-7 items-center justify-center rounded-lg bg-white/10 text-lime-400">
           <Wallet className="size-3.5" />
@@ -945,7 +942,7 @@ function PartnersStrip() {
       {partners.map((p, i) => (
         <div
           key={p.name}
-          className="group flex w-[190px] shrink-0 flex-col gap-4 rounded-[22px] border border-border bg-card p-4 fade-up lift"
+          className="group flex w-[190px] shrink-0 flex-col gap-4 rounded-[14px] border border-border bg-card p-4 fade-up lift"
           style={{ animationDelay: `${i * 40}ms` }}
         >
           <div className="flex items-center justify-between">
@@ -998,9 +995,9 @@ const faqs = [
 function FaqCard() {
   const [open, setOpen] = useState(0);
   return (
-    <section className="rounded-[28px] border border-border bg-card p-5 fade-up sm:p-6 lg:col-span-7">
+    <section className="min-w-0 rounded-[18px] border border-border bg-card p-5 fade-up sm:p-6 lg:col-span-7">
       <p className="eyebrow text-muted-foreground">FAQ</p>
-      <h2 className="mt-1 font-display text-[34px] leading-none tracking-[-0.02em]">Common questions</h2>
+      <h2 className="mt-1 font-display text-[26px] leading-none tracking-[-0.02em]">Common questions</h2>
       <ul className="mt-5 divide-y divide-border">
         {faqs.map((f, i) => (
           <li key={f.q}>
@@ -1009,8 +1006,8 @@ function FaqCard() {
               aria-expanded={open === i}
               className="flex w-full items-center justify-between gap-4 py-4 text-left"
             >
-              <span className="flex items-center gap-3 text-[14px] font-extrabold">
-                <span className="font-display text-[18px] font-normal text-muted-foreground">
+              <span className="flex min-w-0 items-center gap-3 text-[14px] font-extrabold">
+                <span className="shrink-0 font-display text-[18px] font-medium text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {f.q}
@@ -1018,7 +1015,7 @@ function FaqCard() {
               <span
                 className={cn(
                   "flex size-8 shrink-0 items-center justify-center rounded-full border transition-all duration-300",
-                  open === i ? "rotate-180 border-ink bg-ink text-lime-400" : "border-border",
+                  open === i ? "rotate-180 border-brand bg-brand text-lime-400" : "border-border",
                 )}
               >
                 <ChevronDown className="size-4" />
@@ -1026,7 +1023,7 @@ function FaqCard() {
             </button>
             <div
               className={cn(
-                "grid transition-[grid-template-rows] duration-300",
+                "grid grid-cols-[minmax(0,1fr)] transition-[grid-template-rows] duration-300",
                 open === i ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
               )}
             >
@@ -1048,7 +1045,7 @@ function UpdatesCard() {
     { date: "22 Sep 2026", tag: "Hotels", text: "New partner hotels added in Dubai and Singapore." },
   ];
   return (
-    <section className="rounded-[24px] border border-border bg-card p-5 fade-up">
+    <section className="rounded-[16px] border border-border bg-card p-5 fade-up">
       <h3 className="mb-4 flex items-center gap-2 text-[15px] font-extrabold tracking-[-0.02em]">
         <span className="flex size-7 items-center justify-center rounded-lg bg-muted">
           <History className="size-3.5" />
@@ -1090,7 +1087,7 @@ function PolicyDetailModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-ink/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[28px] bg-white shadow-float p-6 sm:p-8 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[18px] bg-white shadow-float p-6 sm:p-8 animate-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
           className="absolute top-5 right-5 flex size-9 items-center justify-center rounded-full bg-muted text-secondary-foreground hover:bg-muted hover:text-ink transition-colors cursor-pointer"
@@ -1177,7 +1174,7 @@ function PolicyDetailModal({
           <div className="pt-2 flex justify-end">
             <button
               onClick={onClose}
-              className="rounded-full bg-ink px-6 py-2.5 text-[14px] font-semibold text-white shadow-xs hover:bg-ink transition-colors cursor-pointer"
+              className="rounded-full bg-brand px-6 py-2.5 text-[14px] font-semibold text-white shadow-xs hover:bg-brand transition-colors cursor-pointer"
             >
               Close
             </button>
@@ -1208,7 +1205,7 @@ function RequestPolicyChangeModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md rounded-[28px] bg-white shadow-float p-6 sm:p-7 animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-md rounded-[18px] bg-white shadow-float p-6 sm:p-7 animate-in zoom-in-95 duration-200">
         <button
           onClick={onClose}
           className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-muted text-secondary-foreground hover:bg-muted transition-colors cursor-pointer"
@@ -1216,7 +1213,7 @@ function RequestPolicyChangeModal({
           <X className="size-4" />
         </button>
 
-        <h2 className="font-display text-[32px] leading-none font-normal text-ink">Request Policy Exception / Change</h2>
+        <h2 className="font-display text-[25px] leading-none font-medium text-ink">Request Policy Exception / Change</h2>
         <p className="mt-1 text-[13px] text-secondary-foreground">
           Submit a request to update limits for{" "}
           <span className="font-semibold text-ink">{company}</span>.
@@ -1230,7 +1227,7 @@ function RequestPolicyChangeModal({
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-[14px] text-ink outline-none focus:border-ink"
+              className="w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-[14px] text-ink outline-none focus:border-brand"
             >
               <option value="Flight Cap">Flight Fare Threshold Increase</option>
               <option value="Hotel Cap">Hotel Nightly Cap Adjustment</option>
@@ -1250,7 +1247,7 @@ function RequestPolicyChangeModal({
               placeholder="State the commercial project, client commitment, or emergency rationale..."
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full rounded-xl border border-border bg-white p-3 text-[13.5px] text-ink outline-none placeholder:text-muted-foreground focus:border-ink"
+              className="w-full rounded-xl border border-border bg-white p-3 text-[13.5px] text-ink outline-none placeholder:text-muted-foreground focus:border-brand"
             />
           </div>
 
@@ -1264,7 +1261,7 @@ function RequestPolicyChangeModal({
             </button>
             <button
               type="submit"
-              className="flex-1 rounded-full bg-ink py-2.5 text-[14px] font-semibold text-white shadow-xs hover:bg-ink transition-colors cursor-pointer"
+              className="flex-1 rounded-full bg-brand py-2.5 text-[14px] font-semibold text-white shadow-xs hover:bg-brand transition-colors cursor-pointer"
             >
               Submit Request
             </button>

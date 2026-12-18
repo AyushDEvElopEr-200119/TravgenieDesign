@@ -139,7 +139,7 @@ export function NotificationDropdown({ className }: { className?: string }) {
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
           "relative flex size-10 cursor-pointer items-center justify-center rounded-full border transition-colors",
-          isOpen ? "border-ink bg-ink text-white" : "border-border bg-card text-ink hover:border-ink/40",
+          isOpen ? "border-brand bg-brand text-white" : "border-border bg-card text-ink hover:border-ink/40",
         )}
         aria-label={`${unreadCount} Unread notifications`}
         aria-expanded={isOpen}
@@ -153,11 +153,11 @@ export function NotificationDropdown({ className }: { className?: string }) {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full right-[-96px] z-50 mt-3 w-[min(92vw,440px)] origin-top-right overflow-hidden rounded-[24px] border border-border bg-card shadow-float animate-in fade-in zoom-in-95 duration-150 sm:right-0">
-          <div className="flex items-end justify-between bg-ink px-5 pt-5 pb-4 text-white">
+        <div className="absolute top-full right-[-96px] z-50 mt-3 w-[min(92vw,440px)] origin-top-right overflow-hidden rounded-[16px] border border-border bg-card shadow-float animate-in fade-in zoom-in-95 duration-150 sm:right-0">
+          <div className="flex items-end justify-between bg-brand px-5 pt-5 pb-4 text-white">
             <div>
               <p className="eyebrow text-[10px] text-white/45">Inbox</p>
-              <h3 className="font-display text-[30px] leading-none">Notifications</h3>
+              <h3 className="font-display text-[24px] leading-none">Notifications</h3>
             </div>
             <button
               onClick={markAllAsRead}
@@ -230,7 +230,7 @@ export function NotificationDropdown({ className }: { className?: string }) {
             <Link
               to="/notifications"
               onClick={() => setIsOpen(false)}
-              className="group flex h-11 w-full items-center justify-center gap-2 rounded-full bg-ink text-[13.5px] font-semibold text-white transition-colors hover:bg-ink-3"
+              className="group flex h-11 w-full items-center justify-center gap-2 rounded-full bg-brand text-[13.5px] font-semibold text-white transition-colors hover:bg-brand-2"
             >
               <span>View All Notifications</span>
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
