@@ -219,7 +219,7 @@ function Greeting() {
   return (
     <div className="flex flex-wrap items-end justify-between gap-4 fade-up">
       <div>
-        <h1 className="font-display text-[24px] leading-tight text-ink sm:text-[26px]">Good evening, Azim</h1>
+        <h1 className="font-display text-[24px] leading-tight text-ink sm:text-[26px]">Good evening, Richard</h1>
         <p className="mt-1 text-[14px] text-secondary-foreground">
           Here's your travel overview for DCB Bank · Tue, 12 Nov 2026
         </p>

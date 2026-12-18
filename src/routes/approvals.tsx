@@ -185,8 +185,8 @@ const seedRequests: Request[] = [
   },
   {
     id: "TG264859",
-    traveller: "Azim Robario",
-    initials: "AR",
+    traveller: "Richard Robario",
+    initials: "RR",
     role: "Head of Travel",
     dept: "Management",
     kind: "Flight",

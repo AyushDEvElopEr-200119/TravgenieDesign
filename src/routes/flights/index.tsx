@@ -83,7 +83,7 @@ function FlightSearchPage() {
   return (
     <SearchShell
       tab="flight"
-      user={{ initials: "RP", name: "Richard" }}
+      user={{ initials: "RR", name: "Richard" }}
       image={skyClouds}
       kicker="Corporate fares"
       headline="Book a flight"

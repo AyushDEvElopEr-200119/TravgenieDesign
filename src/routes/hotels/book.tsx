@@ -52,9 +52,9 @@ function HotelBookPage() {
   const [saveFf, setSaveFf] = useState(false);
   const [form, setForm] = useState({
     title: "Mr",
-    first: "Azim",
+    first: "Richard",
     last: "Robario",
-    email: "azim.robario@company.com",
+    email: "richard.robario@company.com",
     code: "+968",
     mobile: "9876 5432",
     nationality: "India",
@@ -63,7 +63,7 @@ function HotelBookPage() {
   });
 
   return (
-    <AppShell active="hotels" service="hotel" user={{ initials: "AZ", name: "Azim" }}>
+    <AppShell active="hotels" service="hotel" user={{ initials: "RR", name: "Richard" }}>
       <PageHeader eyebrow="Hotel Booking" title={<>Rove Downtown <em className="text-brand">Dubai</em></>} />
       <div className="pb-6">
         <Stepper

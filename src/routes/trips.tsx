@@ -1738,7 +1738,7 @@ function FlightVoucher({
           <TicketSectionHeading icon={<User className="size-4" />} title="Traveller Details" />
           <div className="mt-1 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-surface sm:grid-cols-5">
             {[
-              ["Name", "Azim Robario"],
+              ["Name", "Richard Robario"],
               ["Employee ID", "EMP001"],
               ["Department", "Management"],
               ["Company", "DCB Bank"],
@@ -1893,7 +1893,7 @@ function FlightVoucher({
               <tbody>
                 <tr className="border-t border-border text-ink">
                   <td className="px-2 py-1.5">1</td>
-                  <td className="px-2 py-1.5 font-semibold">Azim Robario</td>
+                  <td className="px-2 py-1.5 font-semibold">Richard Robario</td>
                   <td className="px-2 py-1.5">Adult</td>
                   <td className="px-2 py-1.5">{firstSegment.ticketNumber ?? "Not provided"}</td>
                   <td className="px-2 py-1.5">
@@ -2171,7 +2171,7 @@ function HotelVoucher({ trip }: { trip: TripItem }) {
           <TicketSectionHeading icon={<User className="size-4" />} title="Guest Details" />
           <div className="mt-2 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-surface sm:grid-cols-5">
             {[
-              ["Guest Name", "Azim Robario"],
+              ["Guest Name", "Richard Robario"],
               ["Employee ID", "EMP001"],
               ["Department", "Management"],
               ["Company", "DCB Bank"],

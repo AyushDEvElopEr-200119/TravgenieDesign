@@ -103,260 +103,286 @@ function LoginPage() {
   const step = otpSent ? 1 : 0;
 
   return (
-    <div className="grid min-h-screen bg-card lg:grid-cols-2">
-      {/* ------------------------------------------------------------- form */}
-      <main className="flex min-h-screen flex-col px-5 py-6 sm:px-10 xl:px-14">
-        <header className="flex items-center justify-between gap-4">
-          <Logo width={136} />
-          <label className="relative flex h-10 items-center gap-2 rounded-xl px-3 text-[13px] font-semibold transition-colors focus-within:outline-2 focus-within:outline-brand hover:bg-surface">
-            <Globe className="size-4 text-secondary-foreground" />
-            <select
-              aria-label="Language"
-              className="cursor-pointer appearance-none bg-transparent pr-5 outline-none"
-            >
-              <option>English</option>
-              <option>العربية</option>
-            </select>
-            <ChevronDown className="pointer-events-none absolute right-3 size-3.5 text-secondary-foreground" />
-          </label>
-        </header>
+    <div className="relative flex h-dvh flex-col overflow-hidden bg-canvas">
+      <div className="pointer-events-none absolute inset-0 bg-dots opacity-60 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
 
-        <div className="mx-auto flex w-full max-w-[420px] flex-1 flex-col justify-center py-10 [@media(max-height:820px)]:py-5">
-          {/* progress */}
-          <ol className="grid grid-cols-3 gap-2">
-            {["Identify", "Verify", "Travel"].map((s, i) => (
-              <li
-                key={s}
-                aria-current={i === step ? "step" : undefined}
-                className={cn(
-                  "border-t-2 pt-2 text-[12.5px] font-semibold transition-colors duration-300",
-                  i <= step ? "border-brand text-ink" : "border-muted text-secondary-foreground",
-                )}
-              >
-                <span className="flex items-center gap-1.5">
-                  {i < step ? <Check className="size-3.5" strokeWidth={3} /> : <span>{i + 1}</span>}
-                  {s}
-                </span>
-              </li>
-            ))}
-          </ol>
+      <header className="relative mx-auto flex w-full max-w-[1160px] shrink-0 items-center justify-between gap-4 px-5 py-3 sm:px-8">
+        <Logo width={136} />
+        <label className="relative flex h-9 items-center gap-2 rounded-lg border border-border bg-card px-3 text-[13px] font-semibold transition-colors focus-within:outline-2 focus-within:outline-brand hover:border-brand-200">
+          <Globe className="size-4 text-secondary-foreground" />
+          <select aria-label="Language" className="cursor-pointer appearance-none bg-transparent pr-5 outline-none">
+            <option>English</option>
+            <option>العربية</option>
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-3 size-3.5 text-secondary-foreground" />
+        </label>
+      </header>
 
-          <h1 className="mt-8 text-[28px] leading-tight font-semibold tracking-[-0.02em] text-ink [@media(max-height:820px)]:mt-6">
-            <span className="mb-1 block text-[15px] leading-snug font-normal tracking-normal text-secondary-foreground">
-              {otpSent ? "Almost there," : "Welcome to"}
-            </span>
-            {otpSent ? "Check your inbox" : "Smarter Business Travel"}
-          </h1>
+      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-8">
+        <div className="grid h-full max-h-[700px] w-full max-w-[1160px] overflow-hidden rounded-3xl border border-border bg-card shadow-float lg:grid-cols-[1.05fr_1fr]">
+          <BrandPanel variant={variant} />
 
-          {!otpSent ? (
-            <div>
-              <div className="mt-7 flex gap-6 border-b border-border [@media(max-height:820px)]:mt-5">
-                {(
-                  [
-                    ["email", "Email ID", Mail],
-                    ["employee", "Employee Number", BadgeCheck],
-                  ] as const
-                ).map(([key, label, Icon]) => (
-                  <button
-                    key={key}
-                    aria-pressed={mode === key}
-                    onClick={() => {
-                      setMode(key);
-                      setValue("");
-                      setError(null);
-                    }}
-                    className={cn(
-                      "-mb-px flex h-11 items-center gap-2 border-b-2 text-[14px] font-semibold transition-colors",
-                      mode === key
-                        ? "border-brand text-ink"
-                        : "border-transparent text-secondary-foreground hover:text-ink",
-                    )}
+          {/* ------------------------------------------------------------- form */}
+          <main className="flex min-h-0 flex-col justify-center overflow-y-auto px-6 py-6 sm:px-12 [@media(max-height:640px)]:py-4">
+            <div className="mx-auto w-full max-w-[400px]">
+              {/* progress */}
+              <ol className="flex items-center" aria-label="Sign-in progress">
+                {["Identify", "Verify", "Travel"].map((s, i) => (
+                  <li
+                    key={s}
+                    aria-current={i === step ? "step" : undefined}
+                    className={cn("flex items-center", i < 2 && "flex-1")}
                   >
-                    <Icon className="size-4" />
-                    {label}
-                  </button>
-                ))}
-              </div>
-
-              <TextInput
-                className="mt-5 h-12 rounded-xl"
-                invalid={!!error}
-                leading={mode === "email" ? <Mail /> : <BadgeCheck />}
-                placeholder={
-                  mode === "email" ? "Enter your email ID" : "Enter your employee number"
-                }
-                value={value}
-                onChange={(e) => setValue(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && sendOtp()}
-                aria-label={mode === "email" ? "Email ID" : "Employee number"}
-                aria-invalid={!!error}
-              />
-              {error ? (
-                <p role="alert" className="mt-2 text-[13px] font-medium text-destructive">
-                  {error}
-                </p>
-              ) : null}
-
-              <label className="mt-4 flex w-fit cursor-pointer items-center gap-2.5 text-[13.5px] font-medium text-secondary-foreground">
-                <input
-                  type="checkbox"
-                  checked={remember}
-                  onChange={(e) => setRemember(e.target.checked)}
-                  className="size-[18px] accent-brand"
-                />
-                Remember this device for 30 days
-              </label>
-
-              <Button
-                variant="lime"
-                size="lg"
-                loading={loading}
-                onClick={sendOtp}
-                className="mt-6 h-12 w-full rounded-xl [@media(max-height:820px)]:mt-5"
-                icon={<ArrowRight className="size-5" />}
-              >
-                Send OTP
-              </Button>
-
-              <p className="mt-7 mb-3 text-[13px] text-secondary-foreground first-letter:uppercase [@media(max-height:820px)]:mt-5">
-                or continue with
-              </p>
-              <div className="grid grid-cols-3 gap-2">
-                {[
-                  { label: "Company SSO", icon: <KeyRound className="size-4 shrink-0" /> },
-                  { label: "Microsoft", icon: <MicrosoftMark /> },
-                  { label: "Google", icon: <GoogleMark /> },
-                ].map((p) => (
-                  <button
-                    key={p.label}
-                    aria-label={p.label}
-                    onClick={() =>
-                      setSsoNote(`${p.label} sign-in is enabled by your company admin.`)
-                    }
-                    className="flex h-12 items-center justify-center gap-2 rounded-xl border border-border text-[13px] font-semibold whitespace-nowrap transition-colors hover:border-ink/40 hover:bg-surface"
-                  >
-                    {p.icon}
-                    <span className="hidden sm:inline">{p.label}</span>
-                  </button>
-                ))}
-              </div>
-              {ssoNote ? (
-                <p
-                  role="status"
-                  className="mt-3 flex animate-in items-center gap-2 text-[13px] text-secondary-foreground fade-in"
-                >
-                  <Info className="size-4 shrink-0" /> {ssoNote}
-                </p>
-              ) : null}
-            </div>
-          ) : (
-            <div>
-              <div className="mt-7 flex items-center justify-between gap-4 border-y border-border py-4">
-                <span className="flex min-w-0 items-center gap-3">
-                  {mode === "email" ? (
-                    <Mail className="size-5 shrink-0 text-lime-500" />
-                  ) : (
-                    <BadgeCheck className="size-5 shrink-0 text-lime-500" />
-                  )}
-                  <span className="min-w-0">
-                    <span className="block text-[12.5px] text-secondary-foreground">
-                      Code sent to
+                    <span className="flex items-center gap-2">
+                      <span
+                        className={cn(
+                          "flex size-7 items-center justify-center rounded-full border-2 text-[12px] font-bold transition-colors duration-300",
+                          i < step && "border-lime-500 bg-lime-500 text-white",
+                          i === step && "border-brand bg-brand text-lime-300",
+                          i > step && "border-border bg-card text-muted-foreground",
+                        )}
+                      >
+                        {i < step ? <Check className="size-3.5" strokeWidth={3} /> : i + 1}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-[12.5px] font-semibold",
+                          i <= step ? "text-ink" : "text-muted-foreground",
+                        )}
+                      >
+                        {s}
+                      </span>
                     </span>
-                    <span className="block truncate text-[15px] font-semibold">{value}</span>
-                  </span>
-                </span>
-                <button
-                  onClick={reset}
-                  className="h-10 shrink-0 rounded-xl border border-border px-4 text-[13px] font-semibold transition-colors hover:border-ink/40 hover:bg-surface"
-                >
-                  Change
-                </button>
-              </div>
+                    {i < 2 ? (
+                      <span
+                        className={cn(
+                          "mx-3 h-[2px] flex-1 rounded-full transition-colors duration-300",
+                          i < step ? "bg-lime-500" : "bg-border",
+                        )}
+                      />
+                    ) : null}
+                  </li>
+                ))}
+              </ol>
 
-              <p className="mt-6 mb-3 text-[14px] font-medium text-secondary-foreground">
-                Enter the 6-digit code
+              <h1 className="mt-6 font-display text-[26px] leading-tight text-ink [@media(max-height:700px)]:mt-4">
+                {otpSent ? "Check your inbox" : "Sign in to TravGenie"}
+              </h1>
+              <p className="mt-1 text-[14px] text-secondary-foreground [@media(max-height:640px)]:hidden">
+                {otpSent
+                  ? "We sent a one-time code to confirm it's you."
+                  : "Use your work email or employee number to get a one-time code."}
               </p>
-              <OtpInput value={otp} onChange={setOtp} />
-              {error ? (
-                <p role="alert" className="mt-2 text-[13px] font-medium text-destructive">
-                  {error}
-                </p>
-              ) : null}
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[13px] text-secondary-foreground">
-                <span className="flex items-center gap-1.5">
-                  <Clock className="size-4" /> Code expires in 10 minutes
-                </span>
-                {resendIn > 0 ? (
-                  <span className="font-medium tabular-nums">
-                    Resend in 0:{String(resendIn).padStart(2, "0")}
-                  </span>
-                ) : (
-                  <button
-                    onClick={() => {
-                      setOtp(["", "", "", "", "", ""]);
-                      setResendIn(30);
-                    }}
-                    className={textLink}
+              {!otpSent ? (
+                <div>
+                  <div
+                    role="tablist"
+                    className="mt-5 grid grid-cols-2 gap-1 rounded-lg border border-border bg-surface p-1 [@media(max-height:700px)]:mt-4"
                   >
-                    Resend code
-                  </button>
-                )}
-              </div>
+                    {(
+                      [
+                        ["email", "Email ID", Mail],
+                        ["employee", "Employee No.", BadgeCheck],
+                      ] as const
+                    ).map(([key, label, Icon]) => (
+                      <button
+                        key={key}
+                        role="tab"
+                        aria-selected={mode === key}
+                        onClick={() => {
+                          setMode(key);
+                          setValue("");
+                          setError(null);
+                        }}
+                        className={cn(
+                          "flex h-9 items-center justify-center gap-2 rounded-md text-[13.5px] font-semibold transition-all",
+                          mode === key
+                            ? "bg-card text-ink shadow-[0_1px_3px_rgba(20,20,20,0.12)] [&_svg]:text-lime-500"
+                            : "text-secondary-foreground hover:text-ink",
+                        )}
+                      >
+                        <Icon className="size-4" />
+                        {label}
+                      </button>
+                    ))}
+                  </div>
 
-              <Button
-                variant="lime"
-                size="lg"
-                loading={verifying}
-                onClick={verify}
-                disabled={code.length < 6}
-                className="mt-7 h-12 w-full rounded-xl"
-                icon={<ArrowRight className="size-5" />}
-              >
-                Verify &amp; Continue
-              </Button>
+                  <label className="mt-4 mb-1.5 block text-[13px] font-semibold text-ink" htmlFor="login-id">
+                    {mode === "email" ? "Work email" : "Employee number"}
+                  </label>
+                  <TextInput
+                    id="login-id"
+                    className="h-12"
+                    invalid={!!error}
+                    leading={mode === "email" ? <Mail /> : <BadgeCheck />}
+                    placeholder={mode === "email" ? "name@company.com" : "e.g. EMP001"}
+                    value={value}
+                    onChange={(e) => setValue(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && sendOtp()}
+                    aria-invalid={!!error}
+                  />
+                  {error ? (
+                    <p role="alert" className="mt-2 text-[13px] font-medium text-destructive">
+                      {error}
+                    </p>
+                  ) : null}
+
+                  <label className="mt-3 flex w-fit cursor-pointer items-center gap-2.5 text-[13.5px] font-medium text-secondary-foreground">
+                    <input
+                      type="checkbox"
+                      checked={remember}
+                      onChange={(e) => setRemember(e.target.checked)}
+                      className="size-[18px] accent-brand"
+                    />
+                    Remember this device for 30 days
+                  </label>
+
+                  <Button
+                    variant="lime"
+                    size="lg"
+                    loading={loading}
+                    onClick={sendOtp}
+                    className="mt-5 h-12 w-full [@media(max-height:700px)]:mt-4"
+                    icon={<ArrowRight className="size-5" />}
+                  >
+                    Send OTP
+                  </Button>
+
+                  <div className="mt-5 mb-3 flex items-center gap-3 text-[12.5px] text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">
+                    or continue with
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { label: "SSO", full: "Company SSO", icon: <KeyRound className="size-4 shrink-0" /> },
+                      { label: "Microsoft", full: "Microsoft", icon: <MicrosoftMark /> },
+                      { label: "Google", full: "Google", icon: <GoogleMark /> },
+                    ].map((p) => (
+                      <button
+                        key={p.label}
+                        aria-label={p.full}
+                        onClick={() => setSsoNote(`${p.full} sign-in is enabled by your company admin.`)}
+                        className="flex h-11 items-center justify-center gap-2 rounded-lg border border-border text-[13px] font-semibold whitespace-nowrap transition-colors hover:border-brand-200 hover:bg-brand-50"
+                      >
+                        {p.icon}
+                        <span className="hidden sm:inline">{p.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                  {ssoNote ? (
+                    <p
+                      role="status"
+                      className="mt-3 flex animate-in items-center gap-2 text-[13px] text-secondary-foreground fade-in"
+                    >
+                      <Info className="size-4 shrink-0" /> {ssoNote}
+                    </p>
+                  ) : null}
+                </div>
+              ) : (
+                <div>
+                  <div className="mt-5 flex items-center justify-between gap-4 rounded-xl border border-border bg-surface px-4 py-3">
+                    <span className="flex min-w-0 items-center gap-3">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-lime-50 text-lime-500">
+                        {mode === "email" ? <Mail className="size-[18px]" /> : <BadgeCheck className="size-[18px]" />}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[12px] text-secondary-foreground">Code sent to</span>
+                        <span className="block truncate text-[14.5px] font-semibold">{value}</span>
+                      </span>
+                    </span>
+                    <button
+                      onClick={reset}
+                      className="h-9 shrink-0 rounded-lg border border-border bg-card px-3.5 text-[13px] font-semibold transition-colors hover:border-brand-200"
+                    >
+                      Change
+                    </button>
+                  </div>
+
+                  <p className="mt-5 mb-2 text-[13px] font-semibold text-ink">Enter the 6-digit code</p>
+                  <OtpInput value={otp} onChange={setOtp} />
+                  {error ? (
+                    <p role="alert" className="mt-2 text-[13px] font-medium text-destructive">
+                      {error}
+                    </p>
+                  ) : null}
+
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[13px] text-secondary-foreground">
+                    <span className="flex items-center gap-1.5">
+                      <Clock className="size-4" /> Code expires in 10 minutes
+                    </span>
+                    {resendIn > 0 ? (
+                      <span className="font-medium tabular-nums">
+                        Resend in 0:{String(resendIn).padStart(2, "0")}
+                      </span>
+                    ) : (
+                      <button
+                        onClick={() => {
+                          setOtp(["", "", "", "", "", ""]);
+                          setResendIn(30);
+                        }}
+                        className={textLink}
+                      >
+                        Resend code
+                      </button>
+                    )}
+                  </div>
+
+                  <Button
+                    variant="lime"
+                    size="lg"
+                    loading={verifying}
+                    onClick={verify}
+                    disabled={code.length < 6}
+                    className="mt-5 h-12 w-full"
+                    icon={<ArrowRight className="size-5" />}
+                  >
+                    Verify &amp; Continue
+                  </Button>
+                </div>
+              )}
+
+              <p className="mt-4 text-[14px] text-secondary-foreground">
+                New to TravGenie? <button className={textLink}>Request access</button>
+              </p>
+
+              <ul className="mt-4 flex flex-wrap gap-2 [@media(max-height:760px)]:hidden">
+                {[
+                  { icon: Lock, label: "Encrypted sign-in" },
+                  { icon: ShieldCheck, label: "Policy compliant" },
+                  { icon: Headphones, label: "24/7 travel desk" },
+                ].map((t) => (
+                  <li
+                    key={t.label}
+                    className="flex items-center gap-1.5 rounded-md bg-surface px-2.5 py-1 text-[12px] font-medium text-secondary-foreground"
+                  >
+                    <t.icon className="size-3.5 text-lime-500" />
+                    {t.label}
+                  </li>
+                ))}
+              </ul>
             </div>
-          )}
-
-          <p className="mt-6 text-[14px] text-secondary-foreground">
-            New to TravGenie? <button className={textLink}>Request access</button>
-          </p>
-
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[12.5px] font-medium text-secondary-foreground [@media(max-height:760px)]:hidden">
-            {[
-              { icon: Lock, label: "Encrypted sign-in" },
-              { icon: ShieldCheck, label: "Policy compliant" },
-              { icon: Headphones, label: "24/7 travel desk" },
-            ].map((t) => (
-              <li key={t.label} className="flex items-center gap-1.5">
-                <t.icon className="size-3.5" />
-                {t.label}
-              </li>
-            ))}
-          </ul>
+          </main>
         </div>
+      </div>
 
-        <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[13px] text-secondary-foreground">
-          <p>
-            Need help? <button className={textLink}>Contact Support</button>
-          </p>
-          <p className="flex gap-4">
-            <button className="hover:text-ink">Privacy</button>
-            <button className="hover:text-ink">Terms</button>
-            <span>© 2026 TravGenie</span>
-          </p>
-        </footer>
-      </main>
-
-      <SidePanel variant={variant} />
+      <footer className="relative mx-auto flex w-full max-w-[1160px] shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-2.5 text-[12.5px] text-secondary-foreground sm:px-8">
+        <p>
+          Need help? <button className={textLink}>Contact Support</button>
+        </p>
+        <p className="flex gap-4">
+          <button className="hover:text-ink">Privacy</button>
+          <button className="hover:text-ink">Terms</button>
+          <span>© 2026 TravGenie</span>
+        </p>
+      </footer>
     </div>
   );
 }
 
 const textLink =
-  "font-semibold text-ink underline decoration-brand-200 decoration-2 underline-offset-4 transition-colors hover:decoration-brand";
+  "font-semibold text-ink underline decoration-lime-300 decoration-2 underline-offset-4 transition-colors hover:decoration-lime-500";
 
-/* ------------------------------------------------------------ side panel */
+/* ----------------------------------------------------------- brand panel */
 
 const FEATURES = [
   {
@@ -376,55 +402,40 @@ const FEATURES = [
   },
 ];
 
-function SidePanel({ variant }: { variant: Variant }) {
+/** Photo panel tinted navy: headline and the product promises. */
+function BrandPanel({ variant }: { variant: Variant }) {
   return (
-    <aside className="hidden border-l border-border bg-surface px-10 py-6 lg:flex lg:items-center lg:justify-center">
-      <div className="w-full max-w-[520px]">
-        <p className="text-[14px] text-secondary-foreground">Corporate Business Travel</p>
-        <p className="mt-1 text-[28px] leading-tight font-semibold tracking-[-0.02em]">
-          Travel for a Bigger Tomorrow
-        </p>
+    <aside className="relative hidden h-full min-h-0 overflow-hidden lg:block">
+      <img
+        src={variant === "dubai" ? dubaiSkyline : skyClouds}
+        alt=""
+        className="absolute inset-0 size-full object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-brand via-brand/80 to-brand/20" />
 
-        <img
-          src={variant === "dubai" ? dubaiSkyline : skyClouds}
-          alt=""
-          className="mt-6 h-[26vh] max-h-[260px] w-full rounded-xl object-cover"
-        />
+      <div className="relative flex h-full flex-col justify-between p-8 text-white">
+        <span className="w-fit rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[12px] font-semibold backdrop-blur">
+          Corporate Business Travel
+        </span>
 
-        <div className="mt-4 grid grid-cols-2 gap-4">
-          <div className="rounded-xl border border-border bg-card p-4">
-            <p className="text-[13px] text-secondary-foreground">Next trip</p>
-            <p className="mt-1 flex items-center gap-2 text-[20px] font-semibold">
-              MCT <ArrowRight className="size-4 text-secondary-foreground" /> DXB
-            </p>
-            <p className="mt-1 text-[13px] text-secondary-foreground">WY 611 · 12A</p>
-          </div>
-          <div className="rounded-xl border border-border bg-card p-4">
-            <p className="text-[13px] text-secondary-foreground">Within policy</p>
-            <p className="mt-1 text-[20px] font-semibold">92%</p>
-            <div className="mt-3 h-1.5 rounded-full bg-muted">
-              <div className="h-full w-[92%] rounded-full bg-lime-500" />
-            </div>
-          </div>
-          <div className="col-span-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card px-4 py-3 text-[13px]">
-            <span className="flex items-center gap-1.5 font-semibold text-success-text">
-              <Check className="size-4" /> Trip approved
-            </span>
-            <span className="text-secondary-foreground">Dubai · 12 – 15 Nov · USD 420</span>
-          </div>
+        <div>
+          <p className="font-display text-[34px] leading-[1.08]">
+            Travel for a <span className="text-lime-300">bigger tomorrow</span>
+          </p>
+          <ul className="mt-5 space-y-3 [@media(max-height:620px)]:hidden">
+            {FEATURES.map((f) => (
+              <li key={f.title} className="flex gap-3">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-lime-300">
+                  <f.icon className="size-4" />
+                </span>
+                <span>
+                  <span className="block text-[14px] font-semibold">{f.title}</span>
+                  <span className="block text-[13px] text-white/70">{f.sub}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
-
-        <ul className="mt-6 space-y-3">
-          {FEATURES.map((f) => (
-            <li key={f.title} className="flex gap-3">
-              <f.icon className="mt-0.5 size-4 shrink-0 text-lime-500" />
-              <span>
-                <span className="block text-[14px] font-semibold">{f.title}</span>
-                <span className="block text-[13px] text-secondary-foreground">{f.sub}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
       </div>
     </aside>
   );
@@ -539,7 +550,7 @@ function OtpInput({ value, onChange }: { value: string[]; onChange: (next: strin
             e.preventDefault();
             fill(i, e.clipboardData.getData("text"));
           }}
-          className="h-14 w-full min-w-0 rounded-xl border border-border bg-surface text-center text-xl font-semibold caret-transparent outline-none transition-shadow focus:border-brand focus:bg-card focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
+          className="h-14 w-full min-w-0 rounded-lg border border-border bg-card text-center text-xl font-semibold caret-transparent outline-none transition-shadow focus:border-brand focus:bg-card focus:shadow-[0_0_0_4px_rgba(201,150,59,0.28)]"
         />
       ))}
     </div>
