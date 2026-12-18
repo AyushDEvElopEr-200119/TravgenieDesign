@@ -63,11 +63,11 @@ export const Route = createFileRoute("/reports")({
 
 /* ------------------------------------------------------------------ data */
 
-const INK = "#121418";
-const COBALT = "#3B63F3";
-const LIME = "#E8B44A";
-const GRID = "#EAECE6";
-const TICK = "#8B919B";
+const INK = "#2448C9";
+const COBALT = "#F2694B";
+const LIME = "#34D3A6";
+const GRID = "#E9EDF4";
+const TICK = "#8592A8";
 
 type Period = "30d" | "qtd" | "ytd";
 
@@ -157,7 +157,7 @@ const leadTime = [
 const violations = [
   { reason: "Fare above sector cap", count: 3, color: "#E2483D" },
   { reason: "Booked < 7 days ahead", count: 2, color: "#E07B0C" },
-  { reason: "Cabin class exception", count: 1, color: "#3B63F3" },
+  { reason: "Cabin class exception", count: 1, color: "#F2694B" },
 ];
 
 const insights = [
@@ -213,8 +213,8 @@ function Panel({
   return (
     <section
       className={cn(
-        "min-w-0 rounded-[24px] p-5 fade-up",
-        dark ? "bg-ink text-white" : "border border-border bg-card",
+        "min-w-0 rounded-[16px] p-5 fade-up",
+        dark ? "bg-brand text-white" : "border border-border bg-card",
         className,
       )}
       style={style}
@@ -255,7 +255,7 @@ function Seg<T extends string>({
           onClick={() => onChange(o.value)}
           className={cn(
             "rounded-full px-3 py-1.5 whitespace-nowrap transition-colors",
-            value === o.value ? "bg-ink text-white" : "text-secondary-foreground hover:text-ink",
+            value === o.value ? "bg-brand text-white" : "text-secondary-foreground hover:text-ink",
           )}
         >
           {o.label}
@@ -275,7 +275,7 @@ function SectionLabel({ children }: { children: ReactNode }) {
 
 function ChartTip({ title, rows }: { title: string; rows: { label: string; value: string; color: string }[] }) {
   return (
-    <div className="rounded-2xl bg-ink px-3.5 py-2.5 text-[11.5px] text-white shadow-float">
+    <div className="rounded-2xl bg-brand px-3.5 py-2.5 text-[11.5px] text-white shadow-float">
       <p className="mb-1.5 font-bold text-white/60">{title}</p>
       {rows.map((r) => (
         <div key={r.label} className="flex items-center justify-between gap-4">
@@ -316,13 +316,10 @@ function ReportsPage() {
       {/* header */}
       <header className="flex flex-wrap items-end justify-between gap-5 pt-2 fade-up">
         <div>
-          <p className="eyebrow inline-flex items-center gap-2 text-secondary-foreground">
-            <span className="size-1.5 rounded-full bg-lime-500" /> Analytics
-          </p>
-          <h1 className="mt-2 font-display text-[56px] leading-[0.9] tracking-[-0.03em] text-ink sm:text-[72px]">
-            Reports <em className="text-muted-foreground">&amp; Insights</em>
+          <h1 className="font-display text-[24px] leading-tight text-ink sm:text-[26px]">
+            Reports <em className="text-ink">&amp; Insights</em>
           </h1>
-          <p className="mt-3 text-[14px] text-secondary-foreground">
+          <p className="mt-1 text-[14px] text-secondary-foreground">
             Spend, compliance and traveller activity across DCB Bank.
           </p>
         </div>
@@ -338,13 +335,13 @@ function ReportsPage() {
           />
           <button
             onClick={() => notify("Filters coming soon — showing all departments.")}
-            className="flex h-10 items-center gap-2 rounded-full border border-border bg-card px-4 text-[12.5px] font-bold transition-colors hover:border-ink"
+            className="flex h-10 items-center gap-2 rounded-full border border-border bg-card px-4 text-[12.5px] font-bold transition-colors hover:border-brand"
           >
             <Filter className="size-4" /> All departments
           </button>
           <button
             onClick={downloadCsv}
-            className="flex h-10 items-center gap-2 rounded-full bg-ink px-4 text-[12.5px] font-bold text-white transition-colors hover:bg-ink-3"
+            className="flex h-10 items-center gap-2 rounded-full bg-brand px-4 text-[12.5px] font-bold text-white transition-colors hover:bg-brand-2"
           >
             <Download className="size-4 text-lime-400" /> Export CSV
           </button>
@@ -376,7 +373,7 @@ function ReportsPage() {
       </div>
 
       {toast ? (
-        <div className="fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-2xl bg-ink px-5 py-3.5 text-white shadow-float animate-in slide-in-from-bottom-5 duration-300">
+        <div className="fixed right-6 bottom-6 z-50 flex items-center gap-3 rounded-2xl bg-brand px-5 py-3.5 text-white shadow-float animate-in slide-in-from-bottom-5 duration-300">
           <Sparkles className="size-4 text-lime-400" />
           <span className="text-[13.5px] font-medium">{toast}</span>
         </div>
@@ -398,8 +395,8 @@ function KpiStrip({ period }: { period: Period }) {
           <div
             key={k.label}
             className={cn(
-              "group flex flex-col gap-3 rounded-[22px] border p-4 fade-up lift",
-              featured ? "col-span-2 border-ink bg-ink text-white lg:col-span-1" : "border-border bg-card",
+              "group flex flex-col gap-3 rounded-[14px] border p-4 fade-up lift",
+              featured ? "col-span-2 border-brand bg-brand text-white lg:col-span-1" : "border-border bg-card",
             )}
             style={enter(i)}
           >
@@ -529,7 +526,7 @@ function SpendChart() {
                     rows={[
                       { label: "Flights", value: usd(row.flights), color: LIME },
                       { label: "Hotels", value: usd(row.hotels), color: COBALT },
-                      { label: "Budget", value: usd(row.budget), color: "#B9BEC6" },
+                      { label: "Budget", value: usd(row.budget), color: "#B9C3D4" },
                     ]}
                   />
                 );
@@ -549,7 +546,7 @@ function SpendChart() {
             <Line
               type="stepAfter"
               dataKey="budget"
-              stroke="#B9BEC6"
+              stroke="#B9C3D4"
               strokeWidth={2}
               strokeDasharray="5 4"
               dot={false}
@@ -560,13 +557,13 @@ function SpendChart() {
       </div>
       <div className="mt-3 flex flex-wrap gap-4 text-[11.5px] font-semibold text-secondary-foreground">
         <span className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-full bg-ink" /> Flights
+          <span className="size-2.5 rounded-full bg-brand" /> Flights
         </span>
         <span className="flex items-center gap-1.5">
           <span className="size-2.5 rounded-full bg-cobalt" /> Hotels
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-0 w-4 border-t-2 border-dashed border-[#B9BEC6]" /> Monthly budget
+          <span className="h-0 w-4 border-t-2 border-dashed border-[#B9C3D4]" /> Monthly budget
         </span>
       </div>
     </Panel>
@@ -576,7 +573,7 @@ function SpendChart() {
 function InsightsCard() {
   return (
     <section
-      className="relative flex flex-col overflow-hidden rounded-[24px] bg-ink p-5 text-white fade-up md:col-span-2 lg:col-span-4"
+      className="relative flex flex-col overflow-hidden rounded-[16px] bg-brand p-5 text-white fade-up md:col-span-2 lg:col-span-4"
       style={enter(6)}
     >
       <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_65%)]" />
@@ -631,7 +628,7 @@ function DepartmentCard() {
               </div>
               <span className="relative block h-3 overflow-hidden rounded-full bg-muted" style={{ width: `${(d.budget / max) * 100}%` }}>
                 <span
-                  className={cn("absolute inset-y-0 left-0 rounded-full", pct > 50 ? "bg-ink" : "bg-lime-500")}
+                  className={cn("absolute inset-y-0 left-0 rounded-full", pct > 50 ? "bg-brand" : "bg-lime-500")}
                   style={{ width: `${pct}%` }}
                 />
               </span>
@@ -703,7 +700,7 @@ function ProductSplitCard() {
         {cabins.map((c, i) => (
           <span
             key={c.name}
-            className={cn("rounded-full", i === 0 ? "bg-ink" : i === 1 ? "bg-cobalt" : "bg-lime-400")}
+            className={cn("rounded-full", i === 0 ? "bg-brand" : i === 1 ? "bg-cobalt" : "bg-lime-400")}
             style={{ width: `${c.pct}%` }}
           />
         ))}
@@ -763,7 +760,7 @@ function TravellersCard() {
                     <span
                       className={cn(
                         "flex size-9 items-center justify-center rounded-xl text-[11px] font-extrabold",
-                        i === 0 ? "bg-ink text-lime-400" : "bg-muted",
+                        i === 0 ? "bg-brand text-lime-400" : "bg-muted",
                       )}
                     >
                       {t.initials}
@@ -778,7 +775,7 @@ function TravellersCard() {
                 <td className="px-3 py-3">
                   <span className="block font-extrabold">{usd(t.spend)}</span>
                   <span className="mt-1 block h-1 w-24 overflow-hidden rounded-full bg-muted">
-                    <span className="block h-full rounded-full bg-ink" style={{ width: `${(t.spend / max) * 100}%` }} />
+                    <span className="block h-full rounded-full bg-brand" style={{ width: `${(t.spend / max) * 100}%` }} />
                   </span>
                 </td>
                 <td className="px-3 py-3 pr-5">
@@ -906,7 +903,7 @@ function LeadTimeCard() {
             />
             <Bar dataKey="trips" radius={[8, 8, 8, 8]} isAnimationActive={false}>
               {leadTime.map((b, i) => (
-                <Cell key={b.bucket} fill={i < 2 ? "#E07B0C" : i === 3 ? INK : "#C9CDD3"} />
+                <Cell key={b.bucket} fill={i < 2 ? "#E07B0C" : i === 3 ? INK : "#C7D0DE"} />
               ))}
             </Bar>
           </BarChart>
@@ -932,7 +929,7 @@ function ViolationsCard() {
       action={
         <Link
           to="/policies"
-          className="flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11.5px] font-bold transition-colors hover:border-ink hover:bg-ink hover:text-white"
+          className="flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-[11.5px] font-bold transition-colors hover:border-brand hover:bg-brand hover:text-white"
         >
           Policy <ArrowUpRight className="size-3.5" />
         </Link>
@@ -1045,7 +1042,7 @@ function ReportLibrary({ onAction }: { onAction: (msg: string) => void }) {
                     {r.owner} · Last run {r.last}
                   </span>
                 </span>
-                <span className="rounded-md bg-ink px-1.5 py-0.5 font-mono text-[10px] font-bold text-lime-400">{r.format}</span>
+                <span className="rounded-md bg-brand px-1.5 py-0.5 font-mono text-[10px] font-bold text-lime-400">{r.format}</span>
               </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-2 py-0.5 text-[11px] font-bold text-secondary-foreground">
@@ -1055,14 +1052,14 @@ function ReportLibrary({ onAction }: { onAction: (msg: string) => void }) {
                   <button
                     aria-label={`Email ${r.name}`}
                     onClick={() => onAction(`"${r.name}" will be emailed to you shortly.`)}
-                    className="flex size-8 items-center justify-center rounded-full border border-border text-secondary-foreground transition-colors hover:border-ink hover:text-ink"
+                    className="flex size-8 items-center justify-center rounded-full border border-border text-secondary-foreground transition-colors hover:border-brand hover:text-ink"
                   >
                     <Mail className="size-3.5" />
                   </button>
                   <button
                     aria-label={`Download ${r.name}`}
                     onClick={() => onAction(`Preparing "${r.name}" (${r.format})…`)}
-                    className="flex size-8 items-center justify-center rounded-full bg-ink text-lime-400 transition-colors hover:bg-ink-3"
+                    className="flex size-8 items-center justify-center rounded-full bg-brand text-lime-400 transition-colors hover:bg-brand-2"
                   >
                     <Download className="size-3.5" />
                   </button>
@@ -1082,13 +1079,13 @@ function CustomReportCard({ onAction }: { onAction: (msg: string) => void }) {
   const toggle = (m: string) => setMetrics((p) => (p.includes(m) ? p.filter((x) => x !== m) : [...p, m]));
   return (
     <section
-      className="flex flex-col rounded-[24px] border border-lime-400 bg-lime-400 p-5 fade-up md:col-span-2 lg:col-span-4"
+      className="flex flex-col rounded-[16px] border border-lime-400 bg-lime-400 p-5 fade-up md:col-span-2 lg:col-span-4"
       style={enter(15)}
     >
-      <span className="flex size-10 items-center justify-center rounded-xl bg-ink text-lime-400">
+      <span className="flex size-10 items-center justify-center rounded-xl bg-brand text-lime-400">
         <Plus className="size-5" />
       </span>
-      <p className="mt-4 font-display text-[30px] leading-[0.95] text-ink">Build a custom report</p>
+      <p className="mt-4 font-display text-[24px] leading-[1.05] text-ink">Build a custom report</p>
       <p className="mt-1.5 text-[12.5px] text-ink/70">Pick the metrics you need and we'll schedule it for you.</p>
       <div className="mt-4 mb-6 flex flex-wrap gap-1.5">
         {all.map((m) => {
@@ -1100,7 +1097,7 @@ function CustomReportCard({ onAction }: { onAction: (msg: string) => void }) {
               aria-pressed={on}
               className={cn(
                 "rounded-full border px-3 py-1.5 text-[12px] font-bold transition-colors",
-                on ? "border-ink bg-ink text-white" : "border-ink/20 text-ink hover:border-ink",
+                on ? "border-brand bg-brand text-white" : "border-ink/20 text-ink hover:border-brand",
               )}
             >
               {m}
@@ -1111,7 +1108,7 @@ function CustomReportCard({ onAction }: { onAction: (msg: string) => void }) {
       <button
         disabled={metrics.length === 0}
         onClick={() => onAction(`Custom report created with ${metrics.join(", ")}.`)}
-        className="mt-auto flex h-11 items-center justify-center gap-2 rounded-full bg-ink text-[13px] font-bold text-white transition-colors hover:bg-ink-3 disabled:opacity-40"
+        className="mt-auto flex h-11 items-center justify-center gap-2 rounded-full bg-brand text-[13px] font-bold text-white transition-colors hover:bg-brand-2 disabled:opacity-40"
       >
         Create report · {metrics.length} metric{metrics.length === 1 ? "" : "s"}
         <ArrowUpRight className="size-4 text-lime-400" />

@@ -236,10 +236,9 @@ export function NotificationsCenterPage() {
         {/* Title & Controls Bar */}
         <div className="flex flex-col gap-5 pt-4 pb-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow mb-3 inline-flex items-center gap-2 text-secondary-foreground"><span className="size-1.5 rounded-full bg-lime-500" /> Inbox</p>
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="font-display text-[56px] leading-[0.92] tracking-[-0.03em] text-ink">
-                Notifications <em className="text-muted-foreground">Center</em>
+              <h1 className="font-display text-[24px] leading-tight text-ink sm:text-[26px]">
+                Notifications <em className="text-ink">Center</em>
               </h1>
               {unreadCount > 0 && (
                 <span className="flex items-center justify-center rounded-full bg-lime-400 px-2.5 py-1 text-[12px] font-extrabold text-ink">
@@ -247,7 +246,7 @@ export function NotificationsCenterPage() {
                 </span>
               )}
             </div>
-            <p className="mt-3 text-[15px] text-secondary-foreground">
+            <p className="mt-1 text-[14px] text-secondary-foreground">
               Stay updated on flight changes, approvals, vouchers, and corporate policies.
             </p>
           </div>
@@ -257,7 +256,7 @@ export function NotificationsCenterPage() {
             {unreadCount > 0 && (
               <button
                 onClick={markAllAsRead}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-4 py-2 text-[13px] font-semibold text-ink transition-all hover:border-ink active:scale-98 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-4 py-2 text-[13px] font-semibold text-ink transition-all hover:border-brand active:scale-98 cursor-pointer"
               >
                 <CheckCheck className="size-4" />
                 <span>Mark all as read</span>
@@ -270,8 +269,8 @@ export function NotificationsCenterPage() {
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[13px] font-semibold transition-all cursor-pointer",
                 onlyUnread
-                  ? "bg-ink text-white shadow-xs"
-                  : "bg-white border border-border text-secondary-foreground hover:border-ink hover:text-ink",
+                  ? "bg-brand text-white shadow-xs"
+                  : "bg-white border border-border text-secondary-foreground hover:border-brand hover:text-ink",
               )}
             >
               <Filter className="size-3.5" />
@@ -289,8 +288,8 @@ export function NotificationsCenterPage() {
               className={cn(
                 "rounded-full px-4 py-2 text-[13px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "all"
-                  ? "border border-ink bg-ink font-semibold text-white"
-                  : "bg-white border border-border font-medium text-secondary-foreground hover:border-ink hover:text-ink",
+                  ? "border border-brand bg-brand font-semibold text-white"
+                  : "bg-white border border-border font-medium text-secondary-foreground hover:border-brand hover:text-ink",
               )}
             >
               All ({notifications.length})
@@ -301,8 +300,8 @@ export function NotificationsCenterPage() {
               className={cn(
                 "rounded-full px-4 py-2 text-[13px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "travel"
-                  ? "border border-ink bg-ink font-semibold text-white"
-                  : "bg-white border border-border font-medium text-secondary-foreground hover:border-ink hover:text-ink",
+                  ? "border border-brand bg-brand font-semibold text-white"
+                  : "bg-white border border-border font-medium text-secondary-foreground hover:border-brand hover:text-ink",
               )}
             >
               Travel ({travelCount})
@@ -313,8 +312,8 @@ export function NotificationsCenterPage() {
               className={cn(
                 "rounded-full px-4 py-2 text-[13px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "approvals"
-                  ? "border border-ink bg-ink font-semibold text-white"
-                  : "bg-white border border-border font-medium text-secondary-foreground hover:border-ink hover:text-ink",
+                  ? "border border-brand bg-brand font-semibold text-white"
+                  : "bg-white border border-border font-medium text-secondary-foreground hover:border-brand hover:text-ink",
               )}
             >
               Approvals ({approvalsCount})
@@ -325,8 +324,8 @@ export function NotificationsCenterPage() {
               className={cn(
                 "rounded-full px-4 py-2 text-[13px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "policy"
-                  ? "border border-ink bg-ink font-semibold text-white"
-                  : "bg-white border border-border font-medium text-secondary-foreground hover:border-ink hover:text-ink",
+                  ? "border border-brand bg-brand font-semibold text-white"
+                  : "bg-white border border-border font-medium text-secondary-foreground hover:border-brand hover:text-ink",
               )}
             >
               Policy ({policyCount})
@@ -337,8 +336,8 @@ export function NotificationsCenterPage() {
               className={cn(
                 "rounded-full px-4 py-2 text-[13px] transition-all cursor-pointer whitespace-nowrap",
                 activeTab === "system"
-                  ? "border border-ink bg-ink font-semibold text-white"
-                  : "bg-white border border-border font-medium text-secondary-foreground hover:border-ink hover:text-ink",
+                  ? "border border-brand bg-brand font-semibold text-white"
+                  : "bg-white border border-border font-medium text-secondary-foreground hover:border-brand hover:text-ink",
               )}
             >
               System ({systemCount})
@@ -353,7 +352,7 @@ export function NotificationsCenterPage() {
               placeholder="Search notifications..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-full border border-border bg-white py-2.5 pr-4 pl-9 text-[13.5px] font-medium text-ink outline-none placeholder:text-muted-foreground focus:border-ink focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
+              className="w-full rounded-full border border-border bg-white py-2.5 pr-4 pl-9 text-[13.5px] font-medium text-ink outline-none placeholder:text-muted-foreground focus:border-brand focus:shadow-[0_0_0_4px_rgba(232,180,74,0.45)]"
             />
           </div>
         </div>
@@ -361,9 +360,9 @@ export function NotificationsCenterPage() {
         {/* 3. GROUPED NOTIFICATIONS LIST */}
         <div className="mt-6 space-y-7">
           {filtered.length === 0 ? (
-            <div className="rounded-[24px] border border-dashed border-border bg-white p-12 text-center">
+            <div className="rounded-[16px] border border-dashed border-border bg-white p-12 text-center">
               <Bell className="mx-auto size-10 text-muted-foreground" />
-              <h3 className="mt-3 font-display text-[30px] text-ink">No notifications found</h3>
+              <h3 className="mt-3 font-display text-[24px] text-ink">No notifications found</h3>
               <p className="mt-1 text-[13.5px] text-secondary-foreground">
                 {onlyUnread
                   ? "You have no unread notifications right now."
@@ -383,7 +382,7 @@ export function NotificationsCenterPage() {
                   </h3>
 
                   {/* Group Items Card */}
-                  <div className="overflow-hidden rounded-[24px] border border-border bg-white divide-y divide-dashed divide-border">
+                  <div className="overflow-hidden rounded-[16px] border border-border bg-white divide-y divide-dashed divide-border">
                     {grpItems.map((item) => {
                       const ItemIcon = item.icon;
                       return (
@@ -464,10 +463,10 @@ export function NotificationsCenterPage() {
       {/* 4. MODAL: DETAILED NOTIFICATION VIEWER */}
       {selectedNotif && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="relative w-full max-w-lg rounded-[28px] bg-white p-6 sm:p-7 shadow-float animate-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-lg rounded-[18px] bg-white p-6 sm:p-7 shadow-float animate-in zoom-in-95 duration-200">
             <button
               onClick={() => setSelectedNotif(null)}
-              className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-muted text-secondary-foreground hover:bg-ink hover:text-white transition-colors"
+              className="absolute top-5 right-5 flex size-8 items-center justify-center rounded-full bg-muted text-secondary-foreground hover:bg-brand hover:text-white transition-colors"
             >
               <X className="size-4" />
             </button>
@@ -484,7 +483,7 @@ export function NotificationsCenterPage() {
                 <selectedNotif.icon className="size-6" />
               </div>
               <div>
-                <h3 className="font-display text-[28px] leading-none text-ink">{selectedNotif.title}</h3>
+                <h3 className="font-display text-[22px] leading-none text-ink">{selectedNotif.title}</h3>
                 <span className="text-[12.5px] text-muted-foreground">{selectedNotif.time}</span>
               </div>
             </div>
@@ -513,7 +512,7 @@ export function NotificationsCenterPage() {
               <div className="pt-2 flex gap-3">
                 <button
                   onClick={() => setSelectedNotif(null)}
-                  className="flex-1 rounded-full border border-border bg-white py-2.5 font-semibold text-ink hover:border-ink transition-colors"
+                  className="flex-1 rounded-full border border-border bg-white py-2.5 font-semibold text-ink hover:border-brand transition-colors"
                 >
                   Dismiss
                 </button>
@@ -524,7 +523,7 @@ export function NotificationsCenterPage() {
                       setSelectedNotif(null);
                       navigate({ to: dest as any });
                     }}
-                    className="flex-1 rounded-full bg-ink py-2.5 font-semibold text-white shadow-xs hover:bg-ink-3 transition-colors inline-flex items-center justify-center gap-1.5"
+                    className="flex-1 rounded-full bg-brand py-2.5 font-semibold text-white shadow-xs hover:bg-brand-2 transition-colors inline-flex items-center justify-center gap-1.5"
                   >
                     <span>{selectedNotif.actionLabel || "View Page"}</span>
                     <ArrowRight className="size-4" />

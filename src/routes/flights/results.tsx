@@ -71,11 +71,11 @@ function FlightCard({ flight }: { flight: (typeof flights)[number] }) {
             <div className="flex min-w-[110px] flex-1 flex-col items-center gap-1.5">
               <span className="text-[12px] font-semibold text-secondary-foreground">{flight.duration}</span>
               <span className="flex w-full items-center">
-                <span className="size-2 rounded-full border-2 border-ink" />
+                <span className="size-2 rounded-full border-2 border-brand" />
                 <span className="h-0 flex-1 border-t-2 border-dashed border-ink/20" />
                 <Plane className="size-4 rotate-45 text-ink" />
                 <span className="h-0 flex-1 border-t-2 border-dashed border-ink/20" />
-                <span className="size-2 rounded-full bg-ink" />
+                <span className="size-2 rounded-full bg-brand" />
               </span>
               <span className="rounded-full bg-success-bg px-2 py-0.5 text-[11px] font-bold text-success-text">
                 {flight.stops}
@@ -131,7 +131,7 @@ function FlightCard({ flight }: { flight: (typeof flights)[number] }) {
         )}
       >
         <div className="min-h-0">
-          <div className="m-3 mt-0 rounded-2xl bg-ink p-4 text-[13px] text-white/70">
+          <div className="m-3 mt-0 rounded-2xl bg-brand p-4 text-[13px] text-white/70">
             <p className="font-bold text-white">
               {flight.airline} {flight.id} · Economy (Y)
             </p>
@@ -171,15 +171,15 @@ function FlightResultsPage() {
 
   return (
     <AppShell active="flights" service="flight" user={{ initials: "RP", name: "Richard" }}>
-      <section className="relative overflow-hidden rounded-[28px] bg-ink p-6 text-white sm:p-8">
+      <section className="relative overflow-hidden rounded-[18px] bg-brand p-6 text-white sm:p-8">
         <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:linear-gradient(to_left,black,transparent_70%)]" />
         <div className="relative flex flex-wrap items-center gap-x-8 gap-y-5">
           <div className="flex items-center gap-4">
-            <span className="font-display text-[44px] leading-none sm:text-[56px]">Muscat (MCT)</span>
+            <span className="font-display text-[32px] leading-none sm:text-[38px]">Muscat (MCT)</span>
             <span className="flex size-10 items-center justify-center rounded-full bg-lime-400 text-ink">
               <ArrowLeftRight className="size-4" />
             </span>
-            <span className="font-display text-[44px] leading-none sm:text-[56px]">Dubai (DXB)</span>
+            <span className="font-display text-[32px] leading-none sm:text-[38px]">Dubai (DXB)</span>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[13px] font-semibold">
             {["Tue, 12 Nov 2026 – Fri, 15 Nov 2026", "1 Traveller", "Economy"].map((t) => (
@@ -197,7 +197,7 @@ function FlightResultsPage() {
       <div className="mt-6 flex flex-col gap-6 lg:flex-row">
         <Card className="h-fit shrink-0 space-y-5 p-5 lg:sticky lg:top-24 lg:w-[270px]">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-[26px] leading-none">Filter Results</h2>
+            <h2 className="font-display text-[21px] leading-none">Filter Results</h2>
             <button onClick={clearAll} className="text-[13px] font-semibold text-secondary-foreground hover:text-ink">
               Clear All
             </button>
@@ -283,7 +283,7 @@ function FlightResultsPage() {
               shown.map((f) => <FlightCard key={f.id} flight={f} />)
             ) : (
               <Card className="p-12 text-center">
-                <p className="font-display text-[30px]">No flights match your filters</p>
+                <p className="font-display text-[24px]">No flights match your filters</p>
                 <Button variant="link" className="mt-3" onClick={clearAll}>
                   Clear All
                 </Button>

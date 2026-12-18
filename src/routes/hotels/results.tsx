@@ -104,7 +104,7 @@ function HotelCard({ hotel }: { hotel: (typeof hotels)[number] }) {
 
       <div className="flex min-w-0 flex-1 flex-col justify-center gap-2.5 p-5">
         <Stars count={hotel.stars} />
-        <h3 className="font-display text-[30px] leading-[1.02]">{hotel.name}</h3>
+        <h3 className="font-display text-[24px] leading-[1.02]">{hotel.name}</h3>
         <p className="flex items-center gap-1.5 text-[13.5px] font-medium text-secondary-foreground">
           <MapPin className="size-4" />
           {hotel.area} · {hotel.distance}
@@ -138,7 +138,7 @@ function HotelResultsPage() {
 
   return (
     <AppShell active="hotels" service="hotel" user={{ initials: "AZ", name: "Azim" }}>
-      <section className="relative overflow-hidden rounded-[28px] bg-ink p-6 text-white sm:p-8">
+      <section className="relative overflow-hidden rounded-[18px] bg-brand p-6 text-white sm:p-8">
         <div className="pointer-events-none absolute inset-0 bg-grid [mask-image:linear-gradient(to_left,black,transparent_70%)]" />
         <div className="relative flex flex-wrap items-center gap-x-8 gap-y-5">
           <div className="flex items-center gap-4">
@@ -147,7 +147,7 @@ function HotelResultsPage() {
             </span>
             <span>
               <span className="eyebrow block text-[10px] text-white/50">Hotel Search</span>
-              <span className="font-display block text-[40px] leading-none sm:text-[48px]">
+              <span className="font-display block text-[30px] leading-none sm:text-[34px]">
                 Dubai, United Arab Emirates
               </span>
             </span>
@@ -172,7 +172,7 @@ function HotelResultsPage() {
       <div className="mt-6 flex flex-col gap-6 lg:flex-row">
         <Card className="h-fit shrink-0 space-y-5 p-5 lg:sticky lg:top-24 lg:w-[270px]">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-[26px] leading-none">Filter Results</h2>
+            <h2 className="font-display text-[21px] leading-none">Filter Results</h2>
             <button
               onClick={() => {
                 setPolicies([]);

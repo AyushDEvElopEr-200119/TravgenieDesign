@@ -69,9 +69,9 @@ function HotelSearchPage() {
       tab="hotel"
       user={{ initials: "AZ", name: "Azim" }}
       image={hotelRoom}
-      kicker="Business Travel"
-      headline="Made Simple"
-      tagline="Better Stays. Higher Productivity."
+      kicker="Corporate rates"
+      headline="Book a hotel"
+      tagline="Find policy-compliant stays at your company rates, worldwide."
       benefits={[
         { icon: "policy", title: "Policy Compliant Stays", sub: "Stay within company policy" },
         { icon: "fare", title: "Exclusive Corporate Rates", sub: "Negotiated hotel rates" },
@@ -90,13 +90,13 @@ function HotelSearchPage() {
             { value: "multi", label: "Multiple Cities" },
           ]}
         />
-        <button className="flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-[13px] font-semibold text-secondary-foreground transition-colors hover:border-ink hover:text-ink">
+        <button className="flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-[13px] font-semibold text-secondary-foreground transition-colors hover:border-brand hover:text-ink">
           Travel Policy <Info className="size-4" />
         </button>
       </div>
 
       <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-stretch">
-        <div className="grid flex-1 gap-px overflow-hidden rounded-[20px] border border-border bg-border lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="grid flex-1 gap-px overflow-hidden rounded-[14px] border border-border bg-border lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <Cell
             label="Destination"
             icon={<MapPin />}
@@ -114,7 +114,7 @@ function HotelSearchPage() {
         </div>
         <Button
           size="lg"
-          className="h-auto min-h-[56px] w-full shrink-0 rounded-[20px] lg:w-[200px]"
+          className="h-auto min-h-[56px] w-full shrink-0 rounded-[14px] lg:w-[200px]"
           icon={<ArrowRight className="size-5" />}
           onClick={() => navigate({ to: "/hotels/results" })}
         >
