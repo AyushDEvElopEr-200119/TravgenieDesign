@@ -33,9 +33,9 @@ export function Button({
         size === "md" && "h-11 px-5 text-[14px]",
         size === "sm" && "h-9 px-4 text-[13px]",
         variant === "primary" &&
-          "bg-brand text-white shadow-[0_1px_2px_rgba(14,26,47,0.12)] hover:bg-brand-2 active:scale-[0.98] [&_svg]:transition-transform hover:[&_svg]:translate-x-0.5",
+          "bg-brand text-white shadow-[0_1px_2px_rgba(20,20,20,0.12)] hover:bg-brand-2 active:scale-[0.98] [&_svg]:transition-transform hover:[&_svg]:translate-x-0.5",
         variant === "lime" &&
-          "bg-brand text-white shadow-[0_8px_20px_-8px_rgba(36,72,201,0.65)] hover:bg-brand-2 active:scale-[0.98]",
+          "bg-brand text-white shadow-[0_8px_20px_-8px_rgba(20,20,20,0.65)] hover:bg-brand-2 active:scale-[0.98]",
         variant === "outline" &&
           "border border-border bg-card text-ink hover:border-brand-200 hover:bg-brand-50 hover:text-brand",
         variant === "ghost" && "text-secondary-foreground hover:bg-muted hover:text-ink",
@@ -108,7 +108,7 @@ export function TextInput({
       className={cn(
         "flex h-12 items-center gap-3 rounded-lg border bg-card px-4 transition-[box-shadow,border-color] duration-150",
         invalid ? "border-destructive" : "border-border",
-        "focus-within:border-brand focus-within:shadow-[0_0_0_4px_rgba(36,72,201,0.12)]",
+        "focus-within:border-brand focus-within:shadow-[0_0_0_4px_rgba(201,150,59,0.28)]",
         className,
       )}
     >
@@ -146,7 +146,7 @@ export function Field({
 }
 
 const fieldBase =
-  "h-12 w-full rounded-lg border bg-card px-3.5 text-[15px] font-medium outline-none transition-[box-shadow,border-color,background-color] duration-150 focus:border-brand focus:bg-card focus:shadow-[0_0_0_4px_rgba(36,72,201,0.12)]";
+  "h-12 w-full rounded-lg border bg-card px-3.5 text-[15px] font-medium outline-none transition-[box-shadow,border-color,background-color] duration-150 focus:border-brand focus:bg-card focus:shadow-[0_0_0_4px_rgba(201,150,59,0.28)]";
 
 export function FormInput({
   invalid,
@@ -284,8 +284,8 @@ export function PillTabs<T extends string>({
             className={cn(
               "h-8 rounded-md px-3.5 text-[13.5px] font-semibold transition-all duration-200",
               !active && "text-secondary-foreground hover:text-ink",
-              active && style === "solid" && "bg-brand text-white shadow-[0_1px_2px_rgba(14,26,47,0.15)]",
-              active && style === "outline" && "bg-card text-brand shadow-[0_1px_3px_rgba(14,26,47,0.12)]",
+              active && style === "solid" && "bg-brand text-white shadow-[0_1px_2px_rgba(20,20,20,0.15)]",
+              active && style === "outline" && "bg-card text-brand shadow-[0_1px_3px_rgba(20,20,20,0.12)]",
               active && style === "muted" && "bg-brand-100 text-brand",
             )}
           >

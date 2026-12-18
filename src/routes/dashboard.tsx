@@ -90,11 +90,11 @@ export const Route = createFileRoute("/dashboard")({
 const kpiIcons = { plane: Plane, building: Building2, coins: Coins, hourglass: Hourglass };
 const updateIcons = { tag: Tag, doc: FileText, building: Building2 };
 
-const INK = "#2448C9";
-const COBALT = "#F2694B";
-const LIME = "#34D3A6";
-const GRID = "#E9EDF4";
-const TICK = "#8592A8";
+const INK = "#14213D";
+const COBALT = "#C9963B";
+const LIME = "#E0B865";
+const GRID = "#ECEBE6";
+const TICK = "#8F8B82";
 
 const usd = (n: number) => `USD ${n.toLocaleString()}`;
 
@@ -178,7 +178,7 @@ function Segmented<T extends string>({
           onClick={() => onChange(o.value)}
           className={cn(
             "rounded-md px-2.5 py-1 whitespace-nowrap transition-colors",
-            value === o.value ? "bg-card text-brand shadow-[0_1px_2px_rgba(14,26,47,0.12)]" : "text-secondary-foreground hover:text-ink",
+            value === o.value ? "bg-card text-brand shadow-[0_1px_2px_rgba(20,20,20,0.12)]" : "text-secondary-foreground hover:text-ink",
           )}
         >
           {o.label}
@@ -281,7 +281,7 @@ function NextTripCard() {
             <span className="relative flex w-full items-center">
               <span className="size-2.5 rounded-full border-2 border-brand bg-card" />
               <span className="h-0 flex-1 border-t-2 border-dashed border-brand-200" />
-              <span className="flex size-9 items-center justify-center rounded-full bg-brand text-white shadow-[0_6px_14px_-4px_rgba(36,72,201,0.55)] transition-transform duration-500 group-hover:translate-x-3">
+              <span className="flex size-9 items-center justify-center rounded-full bg-brand text-white shadow-[0_6px_14px_-4px_rgba(20,20,20,0.55)] transition-transform duration-500 group-hover:translate-x-3">
                 <Plane className="size-4 rotate-45" />
               </span>
               <span className="h-0 flex-1 border-t-2 border-dashed border-brand-200" />
@@ -405,7 +405,7 @@ function Sparkline({
   chart: "area" | "bar";
   tone: "gold" | "blue" | "grey" | "red";
 }) {
-  const colors = { gold: INK, blue: COBALT, grey: "#B9C3D4", red: "#E2483D" } as const;
+  const colors = { gold: INK, blue: COBALT, grey: "#C9C6BD", red: "#E2483D" } as const;
   const color = colors[tone];
   const rows = data.map((v, i) => ({ i, v }));
   return (

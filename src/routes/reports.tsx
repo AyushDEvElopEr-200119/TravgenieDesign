@@ -63,11 +63,11 @@ export const Route = createFileRoute("/reports")({
 
 /* ------------------------------------------------------------------ data */
 
-const INK = "#2448C9";
-const COBALT = "#F2694B";
-const LIME = "#34D3A6";
-const GRID = "#E9EDF4";
-const TICK = "#8592A8";
+const INK = "#14213D";
+const COBALT = "#C9963B";
+const LIME = "#E0B865";
+const GRID = "#ECEBE6";
+const TICK = "#8F8B82";
 
 type Period = "30d" | "qtd" | "ytd";
 
@@ -157,7 +157,7 @@ const leadTime = [
 const violations = [
   { reason: "Fare above sector cap", count: 3, color: "#E2483D" },
   { reason: "Booked < 7 days ahead", count: 2, color: "#E07B0C" },
-  { reason: "Cabin class exception", count: 1, color: "#F2694B" },
+  { reason: "Cabin class exception", count: 1, color: "#C9963B" },
 ];
 
 const insights = [
@@ -526,7 +526,7 @@ function SpendChart() {
                     rows={[
                       { label: "Flights", value: usd(row.flights), color: LIME },
                       { label: "Hotels", value: usd(row.hotels), color: COBALT },
-                      { label: "Budget", value: usd(row.budget), color: "#B9C3D4" },
+                      { label: "Budget", value: usd(row.budget), color: "#C9C6BD" },
                     ]}
                   />
                 );
@@ -546,7 +546,7 @@ function SpendChart() {
             <Line
               type="stepAfter"
               dataKey="budget"
-              stroke="#B9C3D4"
+              stroke="#C9C6BD"
               strokeWidth={2}
               strokeDasharray="5 4"
               dot={false}
@@ -563,7 +563,7 @@ function SpendChart() {
           <span className="size-2.5 rounded-full bg-cobalt" /> Hotels
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-0 w-4 border-t-2 border-dashed border-[#B9C3D4]" /> Monthly budget
+          <span className="h-0 w-4 border-t-2 border-dashed border-[#C9C6BD]" /> Monthly budget
         </span>
       </div>
     </Panel>
@@ -903,7 +903,7 @@ function LeadTimeCard() {
             />
             <Bar dataKey="trips" radius={[8, 8, 8, 8]} isAnimationActive={false}>
               {leadTime.map((b, i) => (
-                <Cell key={b.bucket} fill={i < 2 ? "#E07B0C" : i === 3 ? INK : "#C7D0DE"} />
+                <Cell key={b.bucket} fill={i < 2 ? "#E07B0C" : i === 3 ? INK : "#D3D0C7"} />
               ))}
             </Bar>
           </BarChart>

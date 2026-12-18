@@ -116,7 +116,7 @@ function Sidebar({
       <div className={cn("flex h-16 shrink-0 items-center border-b border-border", collapsed ? "justify-center px-2" : "px-5")}>
         <Link to="/dashboard" search={{ variant: "A" }} onClick={onNavigate} aria-label="TravGenie home">
           {collapsed ? (
-            <span className="flex size-9 items-center justify-center rounded-lg bg-brand font-display text-[17px] text-white">
+            <span className="flex size-9 items-center justify-center rounded-lg bg-brand font-display text-[17px] text-lime-300">
               T
             </span>
           ) : (
@@ -131,7 +131,7 @@ function Sidebar({
           onClick={onNavigate}
           title="New booking"
           className={cn(
-            "flex h-10 items-center justify-center gap-2 rounded-lg bg-brand text-[13.5px] font-semibold text-white shadow-[0_6px_14px_-6px_rgba(36,72,201,0.6)] transition-colors hover:bg-brand-2",
+            "flex h-10 items-center justify-center gap-2 rounded-lg bg-brand text-[13.5px] font-semibold text-white shadow-[0_6px_14px_-6px_rgba(20,20,20,0.6)] transition-colors hover:bg-brand-2",
             collapsed ? "w-10" : "w-full",
           )}
         >
@@ -165,12 +165,12 @@ function Sidebar({
                         "relative flex h-10 items-center gap-3 rounded-lg text-[13.5px] font-medium transition-colors",
                         collapsed ? "justify-center px-0" : "px-3",
                         isActive
-                          ? "bg-brand-50 text-brand"
+                          ? "bg-brand-50 font-semibold text-ink [&_svg]:text-lime-500"
                           : "text-secondary-foreground hover:bg-surface hover:text-ink",
                       )}
                     >
                       {isActive && !collapsed ? (
-                        <span className="absolute top-2 bottom-2 -left-3 w-[3px] rounded-r-full bg-brand" />
+                        <span className="absolute top-2 bottom-2 -left-3 w-[3px] rounded-r-full bg-lime-400" />
                       ) : null}
                       <item.icon className="size-[17px] shrink-0" />
                       {collapsed ? null : <span className="flex-1 truncate">{item.label}</span>}
@@ -204,7 +204,7 @@ function Sidebar({
             <span className="font-semibold text-ink">31%</span>
           </div>
           <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-muted">
-            <span className="block h-full w-[31%] rounded-full bg-brand" />
+            <span className="block h-full w-[31%] rounded-full bg-lime-400" />
           </span>
         </div>
       )}
@@ -258,7 +258,7 @@ function TopBar({
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
-          <label className="hidden h-9 w-[280px] items-center gap-2 rounded-lg border border-border bg-surface px-3 transition-[border-color,box-shadow,background-color] focus-within:border-brand focus-within:bg-card focus-within:shadow-[0_0_0_4px_rgba(36,72,201,0.12)] md:flex">
+          <label className="hidden h-9 w-[280px] items-center gap-2 rounded-lg border border-border bg-surface px-3 transition-[border-color,box-shadow,background-color] focus-within:border-brand focus-within:bg-card focus-within:shadow-[0_0_0_4px_rgba(201,150,59,0.28)] md:flex">
             <Search className="size-4 shrink-0 text-muted-foreground" />
             <input
               aria-label="Search trips, bookings, travellers"
@@ -296,7 +296,7 @@ function TopBar({
                 {!tab.to ? (
                   <span className="rounded bg-muted px-1 text-[10px] font-semibold text-muted-foreground">Soon</span>
                 ) : null}
-                {isActive ? <span className="absolute inset-x-2 bottom-0 h-[2px] rounded-t-full bg-brand" /> : null}
+                {isActive ? <span className="absolute inset-x-2 bottom-0 h-[2px] rounded-t-full bg-lime-400" /> : null}
               </>
             );
             return tab.to ? (

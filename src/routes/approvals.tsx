@@ -406,7 +406,7 @@ function ApprovalsPage() {
                     type="checkbox"
                     checked={allSelected}
                     onChange={() => setSelected(allSelected ? [] : pendingVisible.map((r) => r.id))}
-                    className="size-4 accent-[#2448C9]"
+                    className="size-4 accent-[#14213D]"
                   />
                   Select all
                 </label>
@@ -550,7 +550,7 @@ function RequestCard({
             aria-label={`Select ${r.id}`}
             checked={selected}
             onChange={onToggleSelect}
-            className="mt-3 size-4 shrink-0 accent-[#2448C9]"
+            className="mt-3 size-4 shrink-0 accent-[#14213D]"
           />
         ) : null}
         <span
@@ -849,7 +849,7 @@ function SlaCard({ pending, urgent }: { pending: number; urgent: number }) {
               cy="50"
               r="40"
               fill="none"
-              stroke="#34D3A6"
+              stroke="#E0B865"
               strokeWidth="10"
               strokeLinecap="round"
               strokeDasharray={`${(onTime / 100) * C} ${C}`}
@@ -1079,7 +1079,7 @@ function WeeklyCard() {
                   textAnchor="middle"
                   fontSize={10.5}
                   fontWeight={index === active ? 800 : 600}
-                  fill={index === active ? "#2448C9" : "#8592A8"}
+                  fill={index === active ? "#14213D" : "#8F8B82"}
                 >
                   {payload.value}
                 </text>
@@ -1087,10 +1087,10 @@ function WeeklyCard() {
               }}
             />
             <Tooltip cursor={false} content={() => null} />
-            <ReferenceLine y={0} stroke="#E1E7F0" strokeWidth={1.5} />
+            <ReferenceLine y={0} stroke="#E6E4DD" strokeWidth={1.5} />
             <Bar dataKey="approved" stackId="d" radius={[8, 8, 8, 8]} isAnimationActive={false}>
               {data.map((w, i) => (
-                <Cell key={w.week} fill={i === active ? "#2448C9" : "#D3DBE8"} />
+                <Cell key={w.week} fill={i === active ? "#14213D" : "#DEDCD5"} />
               ))}
               <LabelList
                 dataKey="approved"
@@ -1104,7 +1104,7 @@ function WeeklyCard() {
                       textAnchor="middle"
                       fontSize={11}
                       fontWeight={800}
-                      fill="#2448C9"
+                      fill="#14213D"
                     >
                       {String(value)}
                     </text>

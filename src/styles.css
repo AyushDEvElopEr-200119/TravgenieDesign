@@ -4,12 +4,12 @@
 
 /*
  * TravGenie — "Horizon" design system (light).
- * Airy white canvas, royal-blue primary ("brand"), mint accent, navy text.
+ * Warm white canvas, deep-navy primary ("brand") and genie-gold accent.
  * DM Sans for UI, Outfit for display. Legacy token names are mapped onto the
  * new palette so every screen stays on-system:
- *   lime-*  -> mint accent scale
- *   ink     -> navy text colour
- *   brand   -> primary fills (buttons, selected states, feature panels)
+ *   lime-*  -> genie-gold accent scale
+ *   ink     -> near-black text colour
+ *   brand   -> deep-navy primary fills; brand-50..200 are gold tints for selection
  */
 
 @theme inline {
@@ -97,36 +97,36 @@
 }
 
 :root {
-  --canvas: #f6f8fc;
+  --canvas: #f7f7f4;
   --card: #ffffff;
-  --surface: #f3f6fb;
-  --muted: #eaeef6;
-  --border: #e1e7f0;
-  --divider: #e9edf4;
+  --surface: #f4f3ef;
+  --muted: #ecebe6;
+  --border: #e6e4dd;
+  --divider: #ecebe6;
 
-  --ink: #0e1a2f;
-  --ink-2: #1a2740;
-  --ink-3: #2b3a57;
-  --text-secondary: #4a5872;
-  --muted-foreground: #8592a8;
+  --ink: #141414;
+  --ink-2: #1f1f1f;
+  --ink-3: #2e2e2e;
+  --text-secondary: #57544d;
+  --muted-foreground: #8f8b82;
 
-  --brand: #2448c9;
-  --brand-2: #1b39a6;
-  --brand-50: #eef2fe;
-  --brand-100: #dce4fd;
-  --brand-200: #b9c8fa;
+  --brand: #14213d;
+  --brand-2: #0b1530;
+  --brand-50: #fbf6ea;
+  --brand-100: #f5e8c8;
+  --brand-200: #e6cc8e;
 
-  --lime-50: #ebfbf5;
-  --lime-100: #d1f6e8;
-  --lime-200: #a6edd4;
-  --lime-300: #6fe0bd;
-  --lime-400: #34d3a6;
-  --lime-500: #0e9a78;
-  --lime-700: #0a6650;
-  --lime-800: #074a3a;
+  --lime-50: #fbf6ea;
+  --lime-100: #f6eacf;
+  --lime-200: #edd6a3;
+  --lime-300: #e0bb6e;
+  --lime-400: #c9963b;
+  --lime-500: #a97c28;
+  --lime-700: #7a5714;
+  --lime-800: #573e0d;
 
-  --cobalt: #f2694b;
-  --cobalt-50: #fef0ec;
+  --cobalt: #c9963b;
+  --cobalt-50: #fbf6ea;
   --coral: #f2694b;
   --coral-50: #fef0ec;
 
@@ -137,12 +137,12 @@
   --warning-bg: #fdf2e3;
   --danger: #e0443a;
   --danger-bg: #fdeae8;
-  --hold: #8592a8;
-  --row-hover: #f5f8fd;
+  --hold: #8f8b82;
+  --row-hover: #f8f7f3;
 
-  --shadow-card: 0 1px 2px rgba(14, 26, 47, 0.04), 0 2px 10px -4px rgba(14, 26, 47, 0.06);
-  --shadow-card-hover: 0 2px 4px rgba(14, 26, 47, 0.04), 0 16px 32px -14px rgba(36, 72, 201, 0.22);
-  --shadow-float: 0 2px 6px rgba(14, 26, 47, 0.05), 0 24px 56px -20px rgba(14, 26, 47, 0.22);
+  --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.04), 0 2px 10px -4px rgba(20, 20, 20, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(20, 20, 20, 0.04), 0 16px 32px -14px rgba(20, 20, 20, 0.18);
+  --shadow-float: 0 2px 6px rgba(20, 20, 20, 0.05), 0 24px 56px -20px rgba(20, 20, 20, 0.22);
   --shadow-gold: none;
 }
 
@@ -184,7 +184,7 @@
     height: 6px;
   }
   ::-webkit-scrollbar-thumb {
-    background: #c7d0de;
+    background: #d3d0c7;
     border-radius: 999px;
   }
 }
@@ -253,8 +253,8 @@
 /* Soft sky wash used behind page heroes. */
 @utility bg-horizon {
   background:
-    radial-gradient(55% 90% at 100% 0%, rgba(52, 211, 166, 0.16), transparent 60%),
-    radial-gradient(65% 100% at 0% 0%, rgba(36, 72, 201, 0.12), transparent 60%),
+    radial-gradient(55% 90% at 100% 0%, rgba(201, 150, 59, 0.16), transparent 60%),
+    radial-gradient(65% 100% at 0% 0%, rgba(20, 20, 20, 0.035), transparent 60%),
     var(--card);
 }
 
@@ -266,7 +266,7 @@
 }
 
 @utility bg-dots {
-  background-image: radial-gradient(rgba(36, 72, 201, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(20, 20, 20, 0.09) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
