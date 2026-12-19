@@ -5,13 +5,13 @@ import {
   ArrowRight,
   CalendarDays,
   ChevronDown,
-  Info,
   PlaneLanding,
   PlaneTakeoff,
   User,
 } from "lucide-react";
 import skyClouds from "@/assets/sky-clouds.jpg";
 import { SearchShell } from "@/components/layout/SearchShell";
+import { TravelPolicyButton } from "@/components/policy/TravelPolicyButton";
 import { Button, Checkbox, PillTabs } from "@/components/ui/primitives";
 
 export const Route = createFileRoute("/flights/")({
@@ -106,9 +106,7 @@ function FlightSearchPage() {
             { value: "multi", label: "Multi City" },
           ]}
         />
-        <button className="flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-[13px] font-semibold text-secondary-foreground transition-colors hover:border-brand hover:text-ink">
-          Travel Policy <Info className="size-4" />
-        </button>
+        <TravelPolicyButton kind="flight" />
       </div>
 
       <div className="relative mt-5 grid gap-px overflow-hidden rounded-[14px] border border-border bg-border lg:grid-cols-[1fr_1fr_1fr_1fr_1.1fr]">

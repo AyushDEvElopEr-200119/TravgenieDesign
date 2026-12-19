@@ -5,8 +5,6 @@ import {
   Bell,
   Briefcase,
   Building2,
-  Bus,
-  Car,
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
@@ -14,12 +12,10 @@ import {
   CircleHelp,
   House,
   Menu,
-  MoreHorizontal,
   Plane,
   Plus,
   Search,
   ShieldCheck,
-  TramFront,
   User,
   X,
 } from "lucide-react";
@@ -87,13 +83,9 @@ const crumbs: Record<NavKey, [string, string]> = {
   profile: ["Account", "My Profile"],
 };
 
-export const serviceTabs: { key: ServiceTab; label: string; icon: typeof Plane; to?: string }[] = [
+export const serviceTabs: { key: ServiceTab; label: string; icon: typeof Plane; to: string }[] = [
   { key: "flight", label: "Flight", icon: Plane, to: "/flights" },
   { key: "hotel", label: "Hotel", icon: Building2, to: "/hotels" },
-  { key: "train", label: "Train", icon: TramFront },
-  { key: "bus", label: "Bus", icon: Bus },
-  { key: "car", label: "Car", icon: Car },
-  { key: "more", label: "More", icon: MoreHorizontal },
 ];
 
 const linkSearch = (to: string) => (to === "/dashboard" ? { variant: "A" } : {}) as any;
@@ -265,9 +257,6 @@ function TopBar({
               placeholder="Search trips, bookings, travellers…"
               className="h-full w-full bg-transparent text-[13px] outline-none placeholder:text-muted-foreground"
             />
-            <kbd className="rounded border border-border bg-card px-1.5 text-[10.5px] font-semibold text-muted-foreground">
-              Ctrl K
-            </kbd>
           </label>
           <button
             title="Help"
@@ -285,28 +274,19 @@ function TopBar({
         <div className="no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-border px-4 lg:px-6">
           {serviceTabs.map((tab) => {
             const isActive = tab.key === service;
-            const cls = cn(
-              "relative flex h-11 shrink-0 items-center gap-2 px-3 text-[13.5px] font-medium transition-colors",
-              isActive ? "text-brand" : tab.to ? "text-secondary-foreground hover:text-ink" : "text-muted-foreground",
-            );
-            const content = (
-              <>
+            return (
+              <Link
+                key={tab.key}
+                to={tab.to}
+                className={cn(
+                  "relative flex h-11 shrink-0 items-center gap-2 px-3 text-[13.5px] font-medium transition-colors",
+                  isActive ? "text-brand" : "text-secondary-foreground hover:text-ink",
+                )}
+              >
                 <tab.icon className="size-[15px]" />
                 {tab.label}
-                {!tab.to ? (
-                  <span className="rounded bg-muted px-1 text-[10px] font-semibold text-muted-foreground">Soon</span>
-                ) : null}
                 {isActive ? <span className="absolute inset-x-2 bottom-0 h-[2px] rounded-t-full bg-lime-400" /> : null}
-              </>
-            );
-            return tab.to ? (
-              <Link key={tab.key} to={tab.to} className={cls}>
-                {content}
               </Link>
-            ) : (
-              <button key={tab.key} className={cls} disabled>
-                {content}
-              </button>
             );
           })}
         </div>
