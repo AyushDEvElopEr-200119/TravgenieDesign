@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
 import {
   Building2,
   CalendarDays,
@@ -8,6 +8,7 @@ import {
   Heart,
   MapPin,
   Presentation,
+  SearchX,
   ShipWheel,
   User,
   Utensils,
@@ -24,27 +25,32 @@ import {
   Stars,
   UnderlineTabs,
 } from "@/components/ui/primitives";
+import { amenityFilters, hotels } from "@/data/travel";
 import {
-  amenityFilters,
-  hotelPolicyFilters,
-  hotels,
-  starFilters,
-} from "@/data/travel";
+  NEAR_ME,
+  PRICE_LIMIT,
+  formatDay,
+  guestsLabel,
+  hotelCities,
+  nightsBetween,
+  validateHotelSearch,
+  type Stop,
+} from "@/lib/hotelSearch";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/hotels/results")({
+  validateSearch: validateHotelSearch,
   head: () => ({
     meta: [
-      { title: "Dubai Hotels | TravGenie Corporate Travel" },
+      { title: "Hotel Results | TravGenie Corporate Travel" },
       {
         name: "description",
-        content:
-          "Company-preferred Dubai hotels for 12–15 Nov 2026 with nightly corporate rates, policy badges and amenities.",
+        content: "Company-preferred hotels with nightly corporate rates, policy badges and amenities.",
       },
-      { property: "og:title", content: "Dubai Hotels | TravGenie" },
+      { property: "og:title", content: "Hotel Results | TravGenie" },
       {
         property: "og:description",
-        content: "In-policy Dubai stays from USD 75 per night.",
+        content: "In-policy business stays at negotiated corporate rates.",
       },
     ],
   }),
@@ -79,7 +85,15 @@ function FilterSection({
   );
 }
 
-function HotelCard({ hotel }: { hotel: (typeof hotels)[number] }) {
+/** Hotels the demo data has for the city of a stop ("Near me" uses the whole list). */
+function hotelsFor(stop: Stop) {
+  if (stop.city === NEAR_ME) return hotels;
+  return hotels.filter((h) => stop.city.toLowerCase().startsWith(h.city.toLowerCase()));
+}
+
+const shortCity = (city: string) => hotelCities.find((c) => c.name === city)?.short ?? city;
+
+function HotelCard({ hotel, nights, rooms }: { hotel: (typeof hotels)[number]; nights: number; rooms: number }) {
   const [fav, setFav] = useState(false);
   return (
     <Card className="group flex flex-col overflow-hidden lift sm:flex-row">
@@ -107,7 +121,7 @@ function HotelCard({ hotel }: { hotel: (typeof hotels)[number] }) {
         <h3 className="font-display text-[24px] leading-[1.02]">{hotel.name}</h3>
         <p className="flex items-center gap-1.5 text-[13.5px] font-medium text-secondary-foreground">
           <MapPin className="size-4" />
-          {hotel.area} · {hotel.distance}
+          {hotel.area} · {hotel.distanceKm} km from centre
         </p>
         <div className="mt-1 flex flex-wrap gap-1.5">
           {hotel.amenities.map((a) => (
@@ -121,6 +135,10 @@ function HotelCard({ hotel }: { hotel: (typeof hotels)[number] }) {
           <p className="text-[11px] font-bold tracking-[0.12em] text-muted-foreground">USD</p>
           <p className="text-[34px] leading-none font-extrabold tracking-[-0.03em]">{hotel.price}</p>
           <p className="mt-1 text-[12px] text-muted-foreground">per night</p>
+          <p className="mt-1.5 text-[12px] font-semibold text-secondary-foreground">
+            USD {(hotel.price * nights * rooms).toLocaleString()} for {nights} night{nights > 1 ? "s" : ""}
+            {rooms > 1 ? `, ${rooms} rooms` : ""}
+          </p>
         </div>
         <Link to="/hotels/book">
           <Button className="w-[140px] sm:w-full">Select Room</Button>
@@ -130,11 +148,67 @@ function HotelCard({ hotel }: { hotel: (typeof hotels)[number] }) {
   );
 }
 
+type SortKey = "recommended" | "price" | "stars" | "distance";
+
 function HotelResultsPage() {
-  const [policies, setPolicies] = useState<string[]>(["within"]);
-  const [stars, setStars] = useState<number[]>([5]);
-  const [price, setPrice] = useState<[number, number]>([0, 500]);
-  const [tab, setTab] = useState("all");
+  const search = Route.useSearch();
+  const navigate = useNavigate();
+  const stop = search.stops[search.stop]!;
+  const nights = Math.max(1, nightsBetween(stop.checkIn, stop.checkOut));
+
+  const [policies, setPolicies] = useState<string[]>(() =>
+    [search.inPolicy && "within", search.preferred && "preferred"].filter((x): x is string => !!x),
+  );
+  const [stars, setStars] = useState<number[]>(search.stars);
+  const [price, setPrice] = useState<[number, number]>([0, search.maxPrice]);
+  const [tab, setTab] = useState(search.mode === "near" ? "near" : "all");
+  const [sort, setSort] = useState<SortKey>(search.mode === "near" ? "distance" : "recommended");
+
+  const cityHotels = useMemo(() => hotelsFor(stop), [stop]);
+
+  // Every filter except the tab, so tab counts reflect the sidebar filters.
+  const filtered = useMemo(
+    () =>
+      cityHotels.filter((h) => {
+        if (policies.includes("within") && h.policy !== "within") return false;
+        if (policies.includes("preferred") && !h.preferred) return false;
+        if (stars.length && !stars.includes(h.stars)) return false;
+        return h.price >= price[0] && h.price <= price[1];
+      }),
+    [cityHotels, policies, stars, price],
+  );
+
+  const tabCount = {
+    all: filtered.length,
+    preferred: filtered.filter((h) => h.preferred).length,
+    near: filtered.filter((h) => h.distanceKm <= 5).length,
+  };
+
+  const shown = useMemo(() => {
+    const list = filtered.filter((h) =>
+      tab === "preferred" ? h.preferred : tab === "near" ? h.distanceKm <= 5 : true,
+    );
+    const by: Record<SortKey, (a: (typeof hotels)[number], b: (typeof hotels)[number]) => number> = {
+      recommended: (a, b) => Number(!!b.preferred) - Number(!!a.preferred) || b.rating - a.rating,
+      price: (a, b) => a.price - b.price,
+      stars: (a, b) => b.stars - a.stars || a.price - b.price,
+      distance: (a, b) => a.distanceKm - b.distanceKm,
+    };
+    return [...list].sort(by[sort]);
+  }, [filtered, tab, sort]);
+
+  const policyOptions = [
+    { id: "within", label: "Within Policy", count: cityHotels.filter((h) => h.policy === "within").length },
+    { id: "preferred", label: "Company Preferred", count: cityHotels.filter((h) => h.preferred).length },
+  ];
+  const starOptions = [5, 4, 3].map((n) => ({ stars: n, count: cityHotels.filter((h) => h.stars === n).length }));
+
+  const clearFilters = () => {
+    setPolicies([]);
+    setStars([]);
+    setPrice([0, PRICE_LIMIT]);
+    setTab("all");
+  };
 
   return (
     <AppShell active="hotels" service="hotel" user={{ initials: "RR", name: "Richard" }}>
@@ -146,27 +220,61 @@ function HotelResultsPage() {
               <MapPin className="size-5" />
             </span>
             <span>
-              <span className="eyebrow block text-[10px] text-white/50">Hotel Search</span>
+              <span className="eyebrow block text-[10px] text-white/50">
+                {search.mode === "multi" ? `Hotel Search · City ${search.stop + 1} of ${search.stops.length}` : "Hotel Search"}
+              </span>
               <span className="font-display block text-[30px] leading-none sm:text-[34px]">
-                Dubai, United Arab Emirates
+                {stop.city === NEAR_ME ? "Hotels near you" : stop.city}
               </span>
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2 text-[13px] font-semibold">
             <span className="flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-white/80">
-              <CalendarDays className="size-4" /> Tue, 12 Nov 2026
+              <CalendarDays className="size-4" /> {formatDay(stop.checkIn)}
             </span>
             <span className="flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-white/80">
-              <CalendarDays className="size-4" /> Fri, 15 Nov 2026
+              <CalendarDays className="size-4" /> {formatDay(stop.checkOut)}
             </span>
             <span className="flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-white/80">
-              <User className="size-4" /> 1 Room, 1 Guest
+              {nights} night{nights > 1 ? "s" : ""}
             </span>
+            <span className="flex items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-white/80">
+              <User className="size-4" /> {guestsLabel(search)}
+            </span>
+            {search.business ? (
+              <span className="rounded-full bg-lime-400 px-3 py-1.5 text-ink">Business trip</span>
+            ) : null}
           </div>
-          <Link to="/hotels" className="ml-auto">
+          <Link to="/hotels" search={search} className="ml-auto">
             <Button variant="lime">Modify Search</Button>
           </Link>
         </div>
+
+        {search.mode === "multi" ? (
+          <div className="relative mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Cities in this trip">
+            {search.stops.map((s, i) => (
+              <button
+                key={i}
+                role="tab"
+                aria-selected={i === search.stop}
+                onClick={() => navigate({ to: "/hotels/results", search: { ...search, stop: i } })}
+                className={cn(
+                  "rounded-full border px-4 py-2 text-left text-[13px] transition-colors",
+                  i === search.stop
+                    ? "border-lime-400 bg-lime-400 text-ink"
+                    : "border-white/15 text-white/80 hover:border-white/40",
+                )}
+              >
+                <span className="font-semibold">
+                  {i + 1}. {shortCity(s.city)}
+                </span>
+                <span className="ml-2 opacity-70">
+                  {formatDay(s.checkIn, "d MMM")} – {formatDay(s.checkOut, "d MMM")}
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : null}
       </section>
 
       <div className="mt-6 flex flex-col gap-6 lg:flex-row">
@@ -174,11 +282,7 @@ function HotelResultsPage() {
           <div className="flex items-center justify-between">
             <h2 className="font-display text-[21px] leading-none">Filter Results</h2>
             <button
-              onClick={() => {
-                setPolicies([]);
-                setStars([]);
-                setPrice([0, 500]);
-              }}
+              onClick={clearFilters}
               className="text-[13px] font-semibold text-secondary-foreground hover:text-ink"
             >
               Clear All
@@ -187,7 +291,7 @@ function HotelResultsPage() {
 
           <FilterSection title="Company Policy">
             <ul className="space-y-3">
-              {hotelPolicyFilters.map((p) => (
+              {policyOptions.map((p) => (
                 <li key={p.id} className="flex items-center justify-between gap-2">
                   <Checkbox
                     checked={policies.includes(p.id)}
@@ -210,12 +314,12 @@ function HotelResultsPage() {
             <p className="text-[13px] font-semibold">
               USD {price[0]} – USD {price[1]}
             </p>
-            <RangeSlider label="Price per night" min={0} max={500} value={price} onChange={setPrice} />
+            <RangeSlider label="Price per night" min={0} max={PRICE_LIMIT} value={price} onChange={setPrice} />
           </FilterSection>
 
           <FilterSection title="Star Rating">
             <ul className="space-y-3">
-              {starFilters.map((s) => (
+              {starOptions.map((s) => (
                 <li key={s.stars} className="flex items-center justify-between gap-2">
                   <Checkbox
                     checked={stars.includes(s.stars)}
@@ -261,9 +365,9 @@ function HotelResultsPage() {
               value={tab}
               onChange={setTab}
               options={[
-                { value: "all", label: "All Hotels (312)" },
-                { value: "preferred", label: "Company Preferred (48)" },
-                { value: "near", label: "Near Me (52)" },
+                { value: "all", label: `All Hotels (${tabCount.all})` },
+                { value: "preferred", label: `Company Preferred (${tabCount.preferred})` },
+                { value: "near", label: `Within 5 km (${tabCount.near})` },
               ]}
             />
             <div className="flex items-center gap-2">
@@ -271,22 +375,60 @@ function HotelResultsPage() {
               <span className="relative">
                 <select
                   aria-label="Sort by"
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as SortKey)}
                   className="h-10 appearance-none rounded-full bg-muted pr-9 pl-4 text-[13.5px] font-semibold outline-none"
                 >
-                  <option>Recommended</option>
-                  <option>Price (low to high)</option>
-                  <option>Star rating</option>
+                  <option value="recommended">Recommended</option>
+                  <option value="price">Price (low to high)</option>
+                  <option value="stars">Star rating</option>
+                  <option value="distance">Distance</option>
                 </select>
                 <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-secondary-foreground" />
               </span>
             </div>
           </div>
 
-          <div className="mt-4 space-y-3">
-            {hotels.map((h) => (
-              <HotelCard key={h.id} hotel={h} />
-            ))}
-          </div>
+          {shown.length ? (
+            <div className="mt-4 space-y-3">
+              <p className="px-2 text-[13px] text-muted-foreground">
+                {shown.length} hotel{shown.length > 1 ? "s" : ""} for {nights} night{nights > 1 ? "s" : ""}
+              </p>
+              {shown.map((h) => (
+                <HotelCard key={h.id} hotel={h} nights={nights} rooms={search.rooms} />
+              ))}
+            </div>
+          ) : (
+            <Card className="mt-4 flex flex-col items-center p-10 text-center">
+              <span className="flex size-14 items-center justify-center rounded-2xl bg-muted">
+                <SearchX className="size-6 text-secondary-foreground" />
+              </span>
+              {cityHotels.length ? (
+                <>
+                  <h3 className="mt-4 font-display text-[22px] text-ink">No hotels match these filters</h3>
+                  <p className="mt-1.5 max-w-[380px] text-[14px] text-secondary-foreground">
+                    Try widening the price range, adding star ratings or turning off a policy filter.
+                  </p>
+                  <Button variant="outline" className="mt-5" onClick={clearFilters}>
+                    Clear all filters
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <h3 className="mt-4 font-display text-[22px] text-ink">
+                    No company hotels in {shortCity(stop.city)} yet
+                  </h3>
+                  <p className="mt-1.5 max-w-[400px] text-[14px] text-secondary-foreground">
+                    Your travel desk hasn't added negotiated properties here. Try another city, or contact the
+                    travel desk to request a booking.
+                  </p>
+                  <Link to="/hotels" search={search} className="mt-5">
+                    <Button variant="outline">Change destination</Button>
+                  </Link>
+                </>
+              )}
+            </Card>
+          )}
         </div>
       </div>
     </AppShell>

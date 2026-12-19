@@ -133,6 +133,8 @@ export type Hotel = {
   rating: number;
   reviews: number;
   price: number;
+  /** Distance from the city centre / business district, in km. */
+  distanceKm: number;
   preferred?: boolean;
   policy: PolicyKind;
   image: string;
@@ -149,6 +151,7 @@ export const hotels: Hotel[] = [
     rating: 8.8,
     reviews: 1420,
     price: 246,
+    distanceKm: 1.2,
     preferred: true,
     policy: "within",
     image: hotelDowntown,
@@ -163,6 +166,7 @@ export const hotels: Hotel[] = [
     rating: 8.6,
     reviews: 980,
     price: 285,
+    distanceKm: 6.8,
     preferred: true,
     policy: "within",
     image: hotelCreek,
@@ -177,6 +181,7 @@ export const hotels: Hotel[] = [
     rating: 8.1,
     reviews: 640,
     price: 142,
+    distanceKm: 3.4,
     policy: "within",
     image: hotelIbis,
     amenities: ["Free WiFi", "Restaurant", "Metro Access"],
@@ -190,6 +195,7 @@ export const hotels: Hotel[] = [
     rating: 9.2,
     reviews: 2100,
     price: 490,
+    distanceKm: 0.8,
     policy: "approval",
     image: hotelDowntown,
     amenities: ["Burj View", "Luxury Spa", "Infinity Pool", "Fine Dining"],
