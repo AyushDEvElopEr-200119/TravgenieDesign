@@ -16,10 +16,10 @@ interface UserProfileMenuProps {
 
 export function UserProfileMenu({
   user = {
-    initials: "AZ",
-    name: "Azim",
+    initials: "RR",
+    name: "Richard",
     empId: "EMP001",
-    email: "azim@dcbank.com",
+    email: "richard@dcbank.com",
   },
   className,
 }: UserProfileMenuProps) {
@@ -56,7 +56,7 @@ export function UserProfileMenu({
         aria-haspopup="true"
         aria-label="User account menu"
       >
-        <span className="flex size-8 items-center justify-center rounded-full bg-lime-400 text-[12px] font-extrabold text-ink">
+        <span className="flex size-8 items-center justify-center rounded-full bg-brand text-[12px] font-bold text-lime-300">
           {user.initials}
         </span>
         <span className="hidden text-[13.5px] font-bold whitespace-nowrap text-ink sm:inline">{user.name}</span>
@@ -67,16 +67,16 @@ export function UserProfileMenu({
 
       {isOpen && (
         <div className="absolute top-full right-0 z-50 mt-3 w-[260px] origin-top-right overflow-hidden rounded-[14px] border border-border bg-card shadow-float animate-in fade-in zoom-in-95 duration-150">
-          <div className="flex items-center gap-3 bg-brand p-4 text-white">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-lime-400 text-[16px] font-extrabold text-ink">
+          <div className="flex items-center gap-3 border-b border-border bg-brand-50 p-4">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand text-[16px] font-bold text-lime-300">
               {user.initials}
             </span>
             <div className="min-w-0 flex-1">
-              <h4 className="truncate text-[15px] leading-tight font-bold">{user.name}</h4>
-              <p className="mt-0.5 text-[11.5px] font-semibold tracking-wider text-lime-400">
+              <h4 className="truncate text-[15px] leading-tight font-semibold text-ink">{user.name}</h4>
+              <p className="mt-0.5 text-[11.5px] font-semibold tracking-wider text-lime-500">
                 {user.empId || "EMP001"}
               </p>
-              <p className="mt-0.5 truncate text-[11.5px] text-white/55">{user.email || "azim@dcbank.com"}</p>
+              <p className="mt-0.5 truncate text-[11.5px] text-secondary-foreground">{user.email || "richard@dcbank.com"}</p>
             </div>
           </div>
 
@@ -84,7 +84,7 @@ export function UserProfileMenu({
             <Link
               to="/profile"
               onClick={() => setIsOpen(false)}
-              className="group flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-[14px] font-semibold text-ink transition-colors hover:bg-surface"
+              className="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-[14px] font-semibold text-ink transition-colors hover:bg-surface"
             >
               <span className="flex size-8 items-center justify-center rounded-xl bg-muted">
                 <User className="size-4" />
@@ -96,7 +96,7 @@ export function UserProfileMenu({
                 setIsOpen(false);
                 setIsLogoutModalOpen(true);
               }}
-              className="group flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2.5 text-[14px] font-semibold text-destructive transition-colors hover:bg-danger-bg"
+              className="group flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-[14px] font-semibold text-destructive transition-colors hover:bg-danger-bg"
             >
               <span className="flex size-8 items-center justify-center rounded-xl bg-danger-bg">
                 <LogOut className="size-4 transition-transform group-hover:translate-x-0.5" />

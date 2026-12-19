@@ -125,7 +125,7 @@ function FlightBookPage() {
   };
 
   return (
-    <AppShell active="flights" service="flight" user={{ initials: "RP", name: "Richard" }}>
+    <AppShell active="flights" service="flight" user={{ initials: "RR", name: "Richard" }}>
       <PageHeader eyebrow="Flight Booking" title={<>Muscat <em className="text-brand">to</em> Dubai</>} />
       <div className="pb-6">
         <Stepper

@@ -125,7 +125,7 @@ const departments = [
 ];
 
 const topTravellers = [
-  { name: "Azim Robario", initials: "AR", dept: "Management", trips: 9, spend: 4820, compliance: 100 },
+  { name: "Richard Robario", initials: "RR", dept: "Management", trips: 9, spend: 4820, compliance: 100 },
   { name: "John Mathew", initials: "JM", dept: "Sales", trips: 7, spend: 3960, compliance: 86 },
   { name: "Sara Khan", initials: "SK", dept: "Sales", trips: 6, spend: 2710, compliance: 83 },
   { name: "Ravi Menon", initials: "RM", dept: "Engineering", trips: 5, spend: 1980, compliance: 100 },

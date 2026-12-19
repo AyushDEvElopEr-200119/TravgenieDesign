@@ -243,7 +243,7 @@ export const recentBookings: Booking[] = [
   {
     id: "TG264875",
     type: "Flight",
-    traveller: "Azim Robario",
+    traveller: "Richard Robario",
     route: "MCT → DXB",
     date: "12 Nov 2026",
     amount: "USD 420",
@@ -252,7 +252,7 @@ export const recentBookings: Booking[] = [
   {
     id: "TG264874",
     type: "Hotel",
-    traveller: "Azim Robario",
+    traveller: "Richard Robario",
     route: "Rove Downtown Dubai",
     date: "12 Nov – 15 Nov 2026",
     amount: "USD 246",
@@ -270,7 +270,7 @@ export const recentBookings: Booking[] = [
   {
     id: "TG264872",
     type: "Hotel",
-    traveller: "Azim Robario",
+    traveller: "Richard Robario",
     route: "Hyatt Regency Dubai",
     date: "10 Jan – 12 Jan 2027",
     amount: "USD 1,280",
