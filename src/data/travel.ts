@@ -19,6 +19,7 @@ export type Flight = {
   price: number;
 };
 
+/** Demo inventory: Muscat ⇄ Dubai area, both directions. */
 export const flights: Flight[] = [
   {
     id: "WY611",
@@ -90,6 +91,90 @@ export const flights: Flight[] = [
     cabinBag: "7 kg",
     price: 245,
   },
+  {
+    id: "G9121",
+    airline: "Air Arabia",
+    code: "G9",
+    depart: "08:05",
+    departCode: "MCT",
+    arrive: "09:25",
+    arriveCode: "SHJ",
+    duration: "1h 20m",
+    stops: "Direct",
+    checkedBag: "20 kg",
+    cabinBag: "7 kg",
+    price: 118,
+  },
+  {
+    id: "WY612",
+    airline: "Oman Air",
+    code: "WY",
+    depart: "07:40",
+    departCode: "DXB",
+    arrive: "09:10",
+    arriveCode: "MCT",
+    duration: "1h 30m",
+    stops: "Direct",
+    checkedBag: "25 kg",
+    cabinBag: "7 kg",
+    price: 189,
+  },
+  {
+    id: "EK866",
+    airline: "Emirates",
+    code: "EK",
+    depart: "12:15",
+    departCode: "DXB",
+    arrive: "13:45",
+    arriveCode: "MCT",
+    duration: "1h 30m",
+    stops: "Direct",
+    checkedBag: "30 kg",
+    cabinBag: "7 kg",
+    price: 219,
+  },
+  {
+    id: "FZ047",
+    airline: "flydubai",
+    code: "FZ",
+    depart: "16:30",
+    departCode: "DXB",
+    arrive: "18:05",
+    arriveCode: "MCT",
+    duration: "1h 35m",
+    stops: "Direct",
+    checkedBag: "20 kg",
+    cabinBag: "7 kg",
+    price: 162,
+  },
+  {
+    id: "WY614",
+    airline: "Oman Air",
+    code: "WY",
+    depart: "18:40",
+    departCode: "DXB",
+    arrive: "20:10",
+    arriveCode: "MCT",
+    duration: "1h 30m",
+    stops: "Direct",
+    checkedBag: "25 kg",
+    cabinBag: "7 kg",
+    price: 205,
+  },
+  {
+    id: "G9122",
+    airline: "Air Arabia",
+    code: "G9",
+    depart: "20:00",
+    departCode: "SHJ",
+    arrive: "21:20",
+    arriveCode: "MCT",
+    duration: "1h 20m",
+    stops: "Direct",
+    checkedBag: "20 kg",
+    cabinBag: "7 kg",
+    price: 118,
+  },
 ];
 
 export const stopFilters = [
@@ -133,6 +218,8 @@ export type Hotel = {
   rating: number;
   reviews: number;
   price: number;
+  /** Distance from the city centre / business district, in km. */
+  distanceKm: number;
   preferred?: boolean;
   policy: PolicyKind;
   image: string;
@@ -149,6 +236,7 @@ export const hotels: Hotel[] = [
     rating: 8.8,
     reviews: 1420,
     price: 246,
+    distanceKm: 1.2,
     preferred: true,
     policy: "within",
     image: hotelDowntown,
@@ -163,6 +251,7 @@ export const hotels: Hotel[] = [
     rating: 8.6,
     reviews: 980,
     price: 285,
+    distanceKm: 6.8,
     preferred: true,
     policy: "within",
     image: hotelCreek,
@@ -177,6 +266,7 @@ export const hotels: Hotel[] = [
     rating: 8.1,
     reviews: 640,
     price: 142,
+    distanceKm: 3.4,
     policy: "within",
     image: hotelIbis,
     amenities: ["Free WiFi", "Restaurant", "Metro Access"],
@@ -190,6 +280,7 @@ export const hotels: Hotel[] = [
     rating: 9.2,
     reviews: 2100,
     price: 490,
+    distanceKm: 0.8,
     policy: "approval",
     image: hotelDowntown,
     amenities: ["Burj View", "Luxury Spa", "Infinity Pool", "Fine Dining"],
