@@ -4,6 +4,7 @@ const marks: Record<string, { fg: string; label: string }> = {
   flydubai: { fg: "#F58220", label: "FZ" },
   "Qatar Airways": { fg: "#5C0632", label: "QR" },
   IndiGo: { fg: "#14225A", label: "6E" },
+  "Air Arabia": { fg: "#C8102E", label: "G9" },
 };
 
 /** Airline mark: typographic monogram on a neutral tile with a brand-colour rule. */

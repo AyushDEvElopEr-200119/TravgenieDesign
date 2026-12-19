@@ -1,7 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { startOfDay } from "date-fns";
-import type { DateRange } from "react-day-picker";
 import {
   ArrowRight,
   CalendarDays,
@@ -9,19 +8,25 @@ import {
   CircleAlert,
   LocateFixed,
   MapPin,
-  Minus,
   Plus,
   RotateCcw,
-  Search,
   Star,
   Trash2,
   User,
-  X,
 } from "lucide-react";
 import hotelRoom from "@/assets/hotel-room.jpg";
 import { SearchShell } from "@/components/layout/SearchShell";
 import { TravelPolicyButton } from "@/components/policy/TravelPolicyButton";
-import { Calendar } from "@/components/ui/calendar";
+import {
+  CellBody,
+  Counter,
+  DateRangePicker,
+  PlacePicker,
+  cellCls,
+  popoverCls,
+  popoverPlacement,
+  type PlaceOption,
+} from "@/components/search/SearchFields";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Button, Checkbox, PillTabs, Select } from "@/components/ui/primitives";
 import {
@@ -32,7 +37,6 @@ import {
   defaultSearch,
   defaultStop,
   formatDay,
-  guestsLabel,
   hotelCities,
   nightsBetween,
   parseDay,
@@ -65,49 +69,9 @@ export const Route = createFileRoute("/hotels/")({
   component: HotelSearchPage,
 });
 
-const popoverCls = "w-auto rounded-[14px] border border-border bg-card p-0 shadow-float";
+/* ------------------------------------------------------------------ Fields */
 
-/* ------------------------------------------------------------------ Cells */
-
-function CellBody({
-  label,
-  icon,
-  value,
-  sub,
-  trailing,
-  placeholder,
-}: {
-  label: string;
-  icon: ReactNode;
-  value: string;
-  sub?: string | undefined;
-  trailing?: ReactNode;
-  placeholder?: boolean;
-}) {
-  return (
-    <>
-      <span className="eyebrow flex items-center gap-1.5 text-[10px] text-muted-foreground [&>svg]:size-3.5">
-        {icon}
-        {label}
-      </span>
-      <span className="flex min-w-0 items-center gap-2.5">
-        <span
-          className={cn(
-            "truncate text-[18px] font-bold tracking-[-0.02em]",
-            placeholder && "font-semibold text-muted-foreground",
-          )}
-        >
-          {value}
-        </span>
-        {trailing}
-      </span>
-      {sub ? <span className="text-[12px] text-muted-foreground">{sub}</span> : null}
-    </>
-  );
-}
-
-const cellCls =
-  "flex min-w-0 flex-1 flex-col justify-center gap-1.5 bg-card px-5 py-4 text-left transition-colors hover:bg-surface data-[state=open]:bg-surface";
+const cityOptions: PlaceOption[] = hotelCities.map((c) => ({ value: c.name, title: c.short, sub: c.country }));
 
 function DestinationField({
   value,
@@ -116,95 +80,21 @@ function DestinationField({
 }: {
   value: string;
   onChange: (city: string) => void;
-  invalid?: boolean;
+  invalid?: boolean | undefined;
 }) {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const matches = hotelCities.filter((c) => c.name.toLowerCase().includes(query.trim().toLowerCase()));
-
+  const city = hotelCities.find((c) => c.name === value);
   return (
-    <Popover
-      open={open}
-      onOpenChange={(o) => {
-        setOpen(o);
-        if (o) setQuery("");
-      }}
-    >
-      <PopoverTrigger className={cn(cellCls, invalid && "bg-danger-bg")} aria-label="Choose destination">
-        <CellBody
-          label="Destination"
-          icon={<MapPin />}
-          value={value || "Where are you going?"}
-          placeholder={!value}
-          trailing={
-            value ? (
-              <span
-                role="button"
-                tabIndex={0}
-                aria-label="Clear destination"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onChange("");
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    onChange("");
-                  }
-                }}
-                className="shrink-0 rounded-full p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground"
-              >
-                <X className="size-4" />
-              </span>
-            ) : null
-          }
-        />
-      </PopoverTrigger>
-      <PopoverContent align="start" className={cn(popoverCls, "w-[340px]")}>
-        <div className="flex items-center gap-2 border-b border-border px-4">
-          <Search className="size-4 text-muted-foreground" />
-          <input
-            autoFocus
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search city"
-            aria-label="Search city"
-            className="h-12 w-full bg-transparent text-[14px] outline-none placeholder:text-muted-foreground"
-          />
-        </div>
-        <ul className="max-h-[280px] overflow-y-auto p-1.5" role="listbox">
-          {matches.length ? (
-            matches.map((c) => (
-              <li key={c.name}>
-                <button
-                  role="option"
-                  aria-selected={c.name === value}
-                  onClick={() => {
-                    onChange(c.name);
-                    setOpen(false);
-                  }}
-                  className={cn(
-                    "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-surface",
-                    c.name === value && "bg-brand-50",
-                  )}
-                >
-                  <span className="flex size-8 items-center justify-center rounded-lg bg-muted">
-                    <MapPin className="size-4" />
-                  </span>
-                  <span>
-                    <span className="block text-[14px] font-semibold text-ink">{c.short}</span>
-                    <span className="block text-[12px] text-muted-foreground">{c.country}</span>
-                  </span>
-                </button>
-              </li>
-            ))
-          ) : (
-            <li className="px-3 py-6 text-center text-[13px] text-muted-foreground">No matching cities</li>
-          )}
-        </ul>
-      </PopoverContent>
-    </Popover>
+    <PlacePicker
+      label="Destination"
+      icon={<MapPin />}
+      value={city?.short ?? value}
+      sub={city ? city.name.split(", ").slice(1).join(", ") || city.country : undefined}
+      placeholder="Where to?"
+      searchLabel="Search city"
+      options={cityOptions}
+      onChange={onChange}
+      invalid={invalid}
+    />
   );
 }
 
@@ -217,96 +107,40 @@ function DatesField({
   stop: Stop;
   onChange: (checkIn: string, checkOut: string) => void;
   minDate: Date;
-  invalid?: boolean;
+  invalid?: boolean | undefined;
 }) {
-  const [open, setOpen] = useState(false);
-  const [range, setRange] = useState<DateRange | undefined>();
   const nights = nightsBetween(stop.checkIn, stop.checkOut);
-
   return (
-    <Popover
-      open={open}
-      onOpenChange={(o) => {
-        setOpen(o);
-        setRange(o ? { from: parseDay(stop.checkIn), to: parseDay(stop.checkOut) } : undefined);
-      }}
-    >
-      <PopoverTrigger
-        className={cn("grid gap-px bg-border text-left lg:col-span-2 sm:grid-cols-2", invalid && "[&>span]:bg-danger-bg")}
-        aria-label="Choose check-in and check-out dates"
-      >
-        <span className={cellCls}>
-          <CellBody label="Check-in" icon={<CalendarDays />} value={formatDay(stop.checkIn)} />
-        </span>
-        <span className={cellCls}>
-          <CellBody
-            label="Check-out"
-            icon={<CalendarDays />}
-            value={formatDay(stop.checkOut)}
-            sub={nights > 0 ? `${nights} night${nights > 1 ? "s" : ""}` : undefined}
-          />
-        </span>
-      </PopoverTrigger>
-      <PopoverContent align="start" className={popoverCls}>
-        <Calendar
-          mode="range"
-          numberOfMonths={2}
-          defaultMonth={range?.from ?? minDate}
-          selected={range}
-          disabled={{ before: minDate }}
-          onSelect={(r, day) => {
-            // Start a fresh range when a full range is already picked.
-            const next = range?.from && range?.to ? { from: day, to: undefined } : r;
-            setRange(next);
-            if (next?.from && next?.to && next.to > next.from) {
-              onChange(toISO(next.from), toISO(next.to));
-              setOpen(false);
-            }
-          }}
-        />
-        <p className="border-t border-border px-4 py-2.5 text-[12.5px] text-muted-foreground">
-          {range?.from && !range?.to ? "Now pick your check-out date." : "Pick your check-in date."}
-        </p>
-      </PopoverContent>
-    </Popover>
-  );
-}
-
-function Stepper({
-  label,
-  sub,
-  value,
-  min,
-  max,
-  onChange,
-}: {
-  label: string;
-  sub: string;
-  value: number;
-  min: number;
-  max: number;
-  onChange: (n: number) => void;
-}) {
-  const btn =
-    "flex size-8 items-center justify-center rounded-full border border-border text-ink transition-colors hover:border-brand disabled:cursor-not-allowed disabled:opacity-40";
-  return (
-    <div className="flex items-center justify-between gap-6 py-3">
-      <div>
-        <p className="text-[14px] font-semibold text-ink">{label}</p>
-        <p className="text-[12px] text-muted-foreground">{sub}</p>
-      </div>
-      <div className="flex items-center gap-3">
-        <button className={btn} disabled={value <= min} onClick={() => onChange(value - 1)} aria-label={`Fewer ${label}`}>
-          <Minus className="size-3.5" />
-        </button>
-        <span className="w-5 text-center text-[15px] font-bold" aria-live="polite">
-          {value}
-        </span>
-        <button className={btn} disabled={value >= max} onClick={() => onChange(value + 1)} aria-label={`More ${label}`}>
-          <Plus className="size-3.5" />
-        </button>
-      </div>
-    </div>
+    <DateRangePicker
+      from={parseDay(stop.checkIn)}
+      to={parseDay(stop.checkOut)}
+      minDate={minDate}
+      onChange={(a, b) => onChange(toISO(a), toISO(b))}
+      ariaLabel="Choose check-in and check-out dates"
+      hintStart="Pick your check-in date"
+      hintEnd="Now pick your check-out date"
+      className={cn("grid gap-px bg-border text-left sm:grid-cols-2 lg:col-span-2", invalid && "[&>span]:bg-danger-bg")}
+      trigger={
+        <>
+          <span className={cellCls}>
+            <CellBody
+              label="Check-in"
+              icon={<CalendarDays />}
+              value={formatDay(stop.checkIn, "EEE, d MMM")}
+              sub={formatDay(stop.checkIn, "yyyy")}
+            />
+          </span>
+          <span className={cellCls}>
+            <CellBody
+              label="Check-out"
+              icon={<CalendarDays />}
+              value={formatDay(stop.checkOut, "EEE, d MMM")}
+              sub={nights > 0 ? `${nights} night${nights > 1 ? "s" : ""}` : formatDay(stop.checkOut, "yyyy")}
+            />
+          </span>
+        </>
+      }
+    />
   );
 }
 
@@ -318,19 +152,21 @@ function GuestsField({
   onChange: (v: Pick<HotelSearch, "rooms" | "adults" | "children">) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const guests = value.adults + value.children;
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger className={cellCls} aria-label="Choose rooms and guests">
         <CellBody
           label="Rooms & Guests"
           icon={<User />}
-          value={guestsLabel(value)}
-          trailing={<ChevronDown className="size-4 shrink-0 text-secondary-foreground" />}
+          value={`${guests} Guest${guests > 1 ? "s" : ""}`}
+          sub={`${value.rooms} Room${value.rooms > 1 ? "s" : ""}${value.children ? ` · ${value.children} child${value.children > 1 ? "ren" : ""}` : ""}`}
+          trailing={<ChevronDown className="ml-auto size-4 shrink-0 text-secondary-foreground" />}
         />
       </PopoverTrigger>
-      <PopoverContent align="end" className={cn(popoverCls, "w-[300px] px-5 pt-2 pb-4")}>
+      <PopoverContent {...popoverPlacement} align="end" className={cn(popoverCls, "w-[300px] px-5 pt-2 pb-4")}>
         <div className="divide-y divide-divider">
-          <Stepper
+          <Counter
             label="Rooms"
             sub="Max 5"
             value={value.rooms}
@@ -338,7 +174,7 @@ function GuestsField({
             max={Math.min(5, value.adults)}
             onChange={(rooms) => onChange({ ...value, rooms })}
           />
-          <Stepper
+          <Counter
             label="Adults"
             sub="Age 12+"
             value={value.adults}
@@ -346,7 +182,7 @@ function GuestsField({
             max={10}
             onChange={(adults) => onChange({ ...value, adults })}
           />
-          <Stepper
+          <Counter
             label="Children"
             sub="Age 0–11"
             value={value.children}
